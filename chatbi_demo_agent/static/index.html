@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatBI Demo Agent</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --panel: #ffffff;
+      --ink: #1d1d1f;
+      --muted: #7a7a7a;
+      --accent: #0066cc;
+      --accent-soft: #e8f0fb;
+      --hairline: #e0e0e0;
+      --ok: #1a7f37;
+      --warn: #b35900;
+      --err: #c0362c;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: "SF Pro Text", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    header {
+      padding: 14px 24px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    header h1 { font-size: 18px; font-weight: 600; margin: 0; letter-spacing: -0.2px; }
+    header .sub { font-size: 13px; color: var(--muted); }
+    .layout { flex: 1; display: flex; min-height: 0; }
+    .chat {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      border-right: 1px solid var(--hairline);
+    }
+    .messages { flex: 1; overflow-y: auto; padding: 20px 24px; }
+    .msg { margin-bottom: 16px; max-width: 80%; }
+    .msg.user { margin-left: auto; }
+    .msg .bubble {
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 15px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .msg.user .bubble { background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
+    .msg.agent .bubble { background: var(--panel); border: 1px solid var(--hairline); border-bottom-left-radius: 4px; }
+    .msg .who { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .composer {
+      border-top: 1px solid var(--hairline);
+      padding: 14px 24px;
+      background: var(--panel);
+    }
+    .composer .row { display: flex; gap: 10px; align-items: flex-end; }
+    textarea {
+      flex: 1;
+      resize: none;
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font: inherit;
+      font-size: 15px;
+      max-height: 140px;
+      min-height: 44px;
+      outline: none;
+    }
+    textarea:focus { border-color: var(--accent); }
+    button.send {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 9999px;
+      padding: 0 22px;
+      height: 44px;
+      font-size: 15px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    button.send:disabled { opacity: 0.5; cursor: not-allowed; }
+    .opts { margin-top: 8px; font-size: 13px; color: var(--muted); display: flex; gap: 16px; align-items: center; }
+    .opts label { cursor: pointer; user-select: none; }
+    .panel {
+      width: 42%;
+      min-width: 340px;
+      max-width: 620px;
+      overflow-y: auto;
+      padding: 20px;
+      background: var(--bg);
+    }
+    .panel h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin: 0 0 12px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .card h3 { font-size: 14px; margin: 0 0 8px; font-weight: 600; }
+    .kv { font-size: 13px; line-height: 1.7; }
+    .kv .k { color: var(--muted); }
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 9999px; font-size: 12px; font-weight: 600; }
+    .badge.success { background: #e6f4ea; color: var(--ok); }
+    .badge.no_data { background: #fff4e5; color: var(--warn); }
+    .badge.not_a_report { background: #eef; color: #3a3aa0; }
+    .badge.needs_clarification { background: #fff4e5; color: var(--warn); }
+    .badge.error { background: #fdeceb; color: var(--err); }
+    a.link { color: var(--accent); text-decoration: none; word-break: break-all; }
+    a.link:hover { text-decoration: underline; }
+    pre.sql {
+      background: #1d1d1f; color: #e6e6e6; border-radius: 8px; padding: 12px;
+      font-size: 12px; overflow-x: auto; line-height: 1.5; margin: 0;
+      font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      max-height: 260px; overflow-y: auto;
+    }
+    table.preview { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.preview th, table.preview td { border: 1px solid var(--hairline); padding: 4px 8px; text-align: left; }
+    table.preview th { background: #fafafc; position: sticky; top: 0; }
+    .preview-wrap { max-height: 280px; overflow: auto; }
+    .steps { list-style: none; padding: 0; margin: 0; font-size: 13px; }
+    .steps li { padding: 5px 0; display: flex; gap: 8px; align-items: center; color: var(--muted); }
+    .steps li .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--hairline); flex-shrink: 0; }
+    .steps li.done { color: var(--ink); }
+    .steps li.done .dot { background: var(--ok); }
+    .steps li.active { color: var(--accent); }
+    .steps li.active .dot { background: var(--accent); animation: pulse 1s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+    .empty { color: var(--muted); font-size: 13px; padding: 20px 0; text-align: center; }
+    .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.4); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ChatBI Demo Agent</h1>
+    <span class="sub">自然语言 → Superset 数据集 / 图表 / 看板</span>
+  </header>
+
+  <div class="layout">
+    <section class="chat">
+      <div class="messages" id="messages">
+        <div class="msg agent">
+          <div class="who">Agent</div>
+          <div class="bubble">你好，我可以把你的自然语言需求变成 Superset 报表。例如：
+「连上 PRD 数据库，统计近七天不同检查模态下的检查单数量和报告单数量，用折线图展示」</div>
+        </div>
+      </div>
+
+      <div class="composer">
+        <div class="row">
+          <textarea id="input" placeholder="描述你想要的报表… (Enter 发送，Shift+Enter 换行)" rows="1"></textarea>
+          <button class="send" id="send">发送</button>
+        </div>
+        <div class="opts">
+          <label><input type="checkbox" id="readonly" /> 只读模式（不写入 Superset）</label>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel" id="panel">
+      <h2>运行结果</h2>
+      <div class="empty" id="panel-empty">发送一个请求后，这里会显示数据集、SQL、预览数据和报表链接。</div>
+      <div id="panel-content"></div>
+    </aside>
+  </div>
+
+  <script>
+    const messagesEl = document.getElementById("messages");
+    const inputEl = document.getElementById("input");
+    const sendBtn = document.getElementById("send");
+    const readonlyEl = document.getElementById("readonly");
+    const panelEmpty = document.getElementById("panel-empty");
+    const panelContent = document.getElementById("panel-content");
+
+    const WORKFLOW_STEPS = [
+      "解析需求", "发现/构建数据集", "校验过滤条件", "生成并预览 SQL", "生成图表", "发布图表/看板"
+    ];
+
+    function escapeHtml(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => (
+        { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+      ));
+    }
+
+    function addMessage(who, text) {
+      const wrap = document.createElement("div");
+      wrap.className = "msg " + who;
+      wrap.innerHTML =
+        `<div class="who">${who === "user" ? "你" : "Agent"}</div>` +
+        `<div class="bubble">${escapeHtml(text)}</div>`;
+      messagesEl.appendChild(wrap);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      return wrap;
+    }
+
+    function autoGrow() {
+      inputEl.style.height = "auto";
+      inputEl.style.height = Math.min(inputEl.scrollHeight, 140) + "px";
+    }
+    inputEl.addEventListener("input", autoGrow);
+
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        submit();
+      }
+    });
+    sendBtn.addEventListener("click", submit);
+
+    let running = false;
+    let stepTimer = null;
+
+    function startStepIndicator() {
+      panelEmpty.style.display = "none";
+      panelContent.innerHTML =
+        `<div class="card"><h3>工作流进度</h3><ul class="steps" id="steps">` +
+        WORKFLOW_STEPS.map((s, i) => `<li id="step-${i}"><span class="dot"></span>${s}</li>`).join("") +
+        `</ul></div>`;
+      // We don't have real streaming yet, so animate an approximate progression
+      // so the long-running request doesn't feel frozen. Real per-node progress
+      // is a future SSE upgrade; this is purely cosmetic.
+      let i = 0;
+      const advance = () => {
+        document.querySelectorAll(".steps li").forEach((li, idx) => {
+          li.classList.toggle("done", idx < i);
+          li.classList.toggle("active", idx === i);
+        });
+        if (i < WORKFLOW_STEPS.length - 1) {
+          i++;
+          stepTimer = setTimeout(advance, 3500);
+        }
+      };
+      advance();
+    }
+
+    function stopStepIndicator() {
+      if (stepTimer) { clearTimeout(stepTimer); stepTimer = null; }
+    }
+
+    async function submit() {
+      if (running) return;
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      addMessage("user", text);
+      inputEl.value = "";
+      autoGrow();
+
+      running = true;
+      sendBtn.disabled = true;
+      sendBtn.innerHTML = '<span class="spinner"></span>';
+      startStepIndicator();
+
+      try {
+        const resp = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ request: text, read_only: readonlyEl.checked }),
+        });
+        const data = await resp.json();
+        stopStepIndicator();
+
+        if (!resp.ok) {
+          addMessage("agent", data.error || "请求失败");
+          renderPanelError(data);
+          return;
+        }
+        addMessage("agent", data.final_message || "(无返回消息)");
+        renderPanel(data);
+      } catch (err) {
+        stopStepIndicator();
+        addMessage("agent", "网络错误：" + err.message);
+      } finally {
+        running = false;
+        sendBtn.disabled = false;
+        sendBtn.textContent = "发送";
+      }
+    }
+
+    function renderPanelError(data) {
+      panelEmpty.style.display = "none";
+      panelContent.innerHTML =
+        `<div class="card"><h3>出错了</h3>` +
+        `<div class="kv">${escapeHtml(data.error || "未知错误")}</div>` +
+        (data.detail ? `<div class="kv" style="margin-top:8px;color:var(--muted)">${escapeHtml(data.detail)}</div>` : "") +
+        `</div>`;
+    }
+
+    function firstUrl(pub) {
+      return pub && (pub.dashboard_url || pub.chart_url || pub.explore_url);
+    }
+
+    function renderPanel(data) {
+      panelEmpty.style.display = "none";
+      const parts = [];
+
+      // Outcome badge
+      const outcome = data.outcome || "success";
+      parts.push(
+        `<div class="card"><h3>状态</h3>` +
+        `<span class="badge ${escapeHtml(outcome)}">${escapeHtml(outcome)}</span>` +
+        `<div class="kv" style="margin-top:8px"><span class="k">flow_mode：</span>${escapeHtml(data.flow_mode || "-")}</div>` +
+        `</div>`
+      );
+
+      // Publish links (already rewritten to public origin server-side)
+      const pub = data.publish_result;
+      if (pub && (pub.explore_url || pub.chart_url || pub.dashboard_url || pub.chart_id || pub.dashboard_id)) {
+        const linkRows = [];
+        if (pub.dashboard_url) linkRows.push(`<div class="kv"><span class="k">看板：</span><a class="link" href="${escapeHtml(pub.dashboard_url)}" target="_blank" rel="noopener">${escapeHtml(pub.dashboard_url)}</a></div>`);
+        if (pub.chart_url) linkRows.push(`<div class="kv"><span class="k">图表：</span><a class="link" href="${escapeHtml(pub.chart_url)}" target="_blank" rel="noopener">${escapeHtml(pub.chart_url)}</a></div>`);
+        if (pub.explore_url) linkRows.push(`<div class="kv"><span class="k">Explore：</span><a class="link" href="${escapeHtml(pub.explore_url)}" target="_blank" rel="noopener">${escapeHtml(pub.explore_url)}</a></div>`);
+        if (pub.chart_id != null) linkRows.push(`<div class="kv"><span class="k">Chart ID：</span>${escapeHtml(pub.chart_id)}</div>`);
+        if (pub.dashboard_id != null) linkRows.push(`<div class="kv"><span class="k">Dashboard ID：</span>${escapeHtml(pub.dashboard_id)}</div>`);
+        if (linkRows.length) parts.push(`<div class="card"><h3>报表链接</h3>${linkRows.join("")}</div>`);
+      }
+
+      // Chart plan
+      if (data.chart_plan) {
+        const cp = data.chart_plan;
+        const metrics = (cp.metrics && cp.metrics.length ? cp.metrics : []).map(m => m.label || m.name).join("、");
+        parts.push(
+          `<div class="card"><h3>图表方案</h3>` +
+          `<div class="kv"><span class="k">标题：</span>${escapeHtml(cp.title || "-")}</div>` +
+          `<div class="kv"><span class="k">类型：</span>${escapeHtml(cp.viz_type || "-")}</div>` +
+          (metrics ? `<div class="kv"><span class="k">指标：</span>${escapeHtml(metrics)}</div>` : "") +
+          (cp.group_by && cp.group_by.length ? `<div class="kv"><span class="k">分组：</span>${escapeHtml(cp.group_by.join("、"))}</div>` : "") +
+          (cp.time_column ? `<div class="kv"><span class="k">时间列：</span>${escapeHtml(cp.time_column)}</div>` : "") +
+          `</div>`
+        );
+      }
+
+      // SQL preview data table
+      const rows = extractRows(data.sql_preview);
+      if (rows.length) {
+        const cols = Object.keys(rows[0]);
+        const head = cols.map(c => `<th>${escapeHtml(c)}</th>`).join("");
+        const body = rows.slice(0, 50).map(r =>
+          `<tr>${cols.map(c => `<td>${escapeHtml(r[c])}</td>`).join("")}</tr>`
+        ).join("");
+        parts.push(
+          `<div class="card"><h3>数据预览 (前 ${Math.min(rows.length, 50)} / ${rows.length} 行)</h3>` +
+          `<div class="preview-wrap"><table class="preview"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>` +
+          `</div>`
+        );
+      }
+
+      // SQL
+      if (data.sql_plan && data.sql_plan.sql) {
+        parts.push(
+          `<div class="card"><h3>生成的 SQL</h3><pre class="sql">${escapeHtml(data.sql_plan.sql)}</pre></div>`
+        );
+      }
+
+      panelContent.innerHTML = parts.join("");
+    }
+
+    function extractRows(sqlPreview) {
+      if (!sqlPreview) return [];
+      if (Array.isArray(sqlPreview.rows)) return sqlPreview.rows;
+      const stmts = sqlPreview.statements;
+      if (Array.isArray(stmts) && stmts.length) {
+        const data = stmts[stmts.length - 1].data;
+        if (data && Array.isArray(data.rows)) return data.rows;
+      }
+      return [];
+    }
+  </script>
+</body>
+</html>

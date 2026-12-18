@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.venv/
+.uv-bin/
+__pycache__/
+*.pyc
+e2e_*.json
+e2e_*.json.err
+e2e_err.txt
+probe_*_result.json

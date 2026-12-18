@@ -1,0 +1,14 @@
+.venv
+.uv-bin
+**/__pycache__
+*.pyc
+.env
+e2e_*.json
+e2e_*.json.err
+e2e_err.txt
+e2e_result.json*
+run_e2e.sh
+debug_mcp_connect.py
+probe_adapter.py
+.git
+probe_*_result.json

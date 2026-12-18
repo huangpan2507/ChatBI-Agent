@@ -1,0 +1,20 @@
+# Single-container deployment. Superset + its MCP service run separately
+# (e.g. https://superset.example.com/mcp); this only packages the ChatBI agent + web UI.
+#
+# Usage:
+#   cp .env.example .env   # fill in OPENAI_API_KEY etc.
+#   docker compose up --build
+#   open http://localhost:8000
+services:
+  chatbi-agent:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      # Point at the real remote Superset MCP and its browser-reachable origin.
+      # These override .env if set here; otherwise .env values are used.
+      SUPERSET_MCP_URL: ${SUPERSET_MCP_URL:-https://superset.example.com/mcp}
+      SUPERSET_PUBLIC_BASE_URL: ${SUPERSET_PUBLIC_BASE_URL:-https://superset.example.com}
+    restart: unless-stopped
