@@ -1,265 +1,221 @@
-# 002: chatbi-superset-mcp-demo-agent
+# ChatBI-Agent
 
-## Data Agent · 医保影像云
+ChatBI 把自然语言问题转成业务解释、数据查询、带证据的核对结果或 Superset 图表。可以在网页提问，也可以通过命令行和 HTTP API 调用同一套工作流。
 
-[架构决策](data_agent/ARCHITECTURE.md) · [Doris 迁移与运行说明](examples/data_agent/README.md) · [实跑讲解](examples/data_agent/index.html)
+项目提供两种在线用法。**通用 BI** 面向已有的 Superset 数据集和数据库。**医保影像云** 演示如何让大模型利用 Semantica 读取的业务本体规划查询，经 Superset MCP 在 Apache Doris 上取数，再按业务规则核对证据。仓库中的医院、单据和检查记录均为合成教学数据。
 
-原路由保持默认行为。配置 `DATA_AGENT_RELEASE` 后，通过 `--evidence-view` 或请求字段 `evidence_view` 回放通过校验的教学快照。迁移、归纳和发布在离线进程执行。
+[快速开始](#快速开始) · [运行架构](#运行架构) · [在线配置](#在线配置) · [部署与调用](#部署与调用) · [测试与排查](#测试与排查) · [四条路径逐步讲解](examples/data_agent_live/README.md)
 
-## 医保影像云 · 本体探索（只读）
+## 功能与实跑结果
 
-[对照实跑](examples/imaging_compare/index.html) · [普通表结构与 Semantica 的提示词、SQL 和结果](examples/imaging_compare/transcript.md) · [复验步骤](examples/imaging_compare/README.md)
+下表来自同一批医保影像云数据的四次独立请求。点击路径可查看该次请求的完整提示词、模型回复、SQL、工具参数和返回值。
 
-[实跑讲解](examples/imaging_explore/index.html) · [每轮提示词、模型输出、SQL 和结果](examples/imaging_explore/transcript.md) · [控制器](chatbi_demo_agent/imaging_explore.py) · [实体与字段绑定](chatbi_demo_agent/imaging_bindings.json)
+| 路径 | 用户问题 | 实跑结果 | Superset MCP 业务工具 |
+| --- | --- | --- | --- |
+| [业务问答](examples/data_agent_live/run1/knowledge.json) | 核对冲退时，为什么不能拿原单的所有检查？ | 解释如何从冲退行追到被冲销的原费用行，再找到申请和检查 | 无需查库 |
+| [数据查询](examples/data_agent_live/run1/query.json) | 各院各模态检查多少次？其中多少次有二审时间？ | 3 家医院、12 组，共 171 次检查，其中 30 次有二审时间 | `list_databases`、`execute_sql` |
+| [复杂推理](examples/data_agent_live/run1/reasoning.json) | 江南瑞和医院最近一笔单行部分冲退是否配平？对应哪项检查？ | 从 4 笔中选出最近一笔，核实原费用行 80 元与冲退行 −80 元配平，定位到右髋 DR | `list_databases`、两次 `execute_sql` |
+| [报表展示](examples/data_agent_live/run1/report.json) | 用柱状图展示各模态实际归档的影像对象数量 | 共 8,669 个对象，CT 最多，共 6,522 个。预览与回读结果一致 | 查库取数后调用 `get_chart_type_schema`、`create_virtual_dataset`、`generate_chart`、`get_chart_data` |
 
-在网页勾选「本体探索（只读）」、CLI 加 `--explore` 或向 `/api/chat` 传 `{"request":"你的问题","explore":true}`。开启后跳过下方退费任务的分类和计划校验。Semantica 从第二讲 OWL 读取关系，ChatBI 补充允许访问的表列、连接键和工具。模型每轮选择查询、回答或澄清。ChatBI 检查 SQL，将结果或校验错误交给下一轮。最多 8 轮，每轮最多返回 100 行，结果截断时停止。工具权限只开放 `execute_sql`，不会发布报表。未开启时沿用原流程。
+这一批记录包含 13 次模型调用、11 次 MCP 业务工具调用。工具发现单独计数。可对照 [Superset 查询历史](examples/data_agent_live/superset-history.json) 和 [独立 SQL 复核结果](examples/data_agent_live/verified.json)。新提问的计划、SQL 和调用次数可能不同。
 
-1. 按下方安装项目依赖，配置可用的模型和 Superset MCP。用 `python examples/imaging_explore/snapshot.py /tmp/explore.sqlite --source /path/to/imaging.sqlite` 从合成教学库复制 5 张表的 27 个字段。目标须是新文件。
-2. 在 Superset 中将副本登记成独立的只读 SQLite 数据库，服务进程须能读取该路径。演示使用 `sqlite:///file:/tmp/chatbi-native/explore.sqlite?mode=ro&uri=true`，禁用 DML、CTAS、CVAS。将实际数据库 ID 赋给 `IMAGING_EXPLORE_DATABASE_ID`，设 `IMAGING_SCHEMA=main`。原有 `IMAGING_DATABASE_ID` 继续指向退费演示库。
-3. 在项目根目录用以下命令重跑。第三条只在单独的实验进程中隐藏一条关系，最后一条独立扫描原库复算。模型服务会接收问题、映射和查询结果。记录含完整提示词与数据，请只在获授权的合成教学环境使用。
+## 快速开始
+
+### 只看演示
+
+下载或克隆仓库后，用浏览器直接打开 [examples/data_agent_live/index.html](examples/data_agent_live/index.html)。选择任一路径，展开每一步即可查看输入和输出。这个页面可以离线查看，GitHub 文件页只展示 HTML 源码。
+
+### 安装并回放一笔冲退
+
+下面以 Bash 和 Python 3.12 为例。首次安装需联网下载依赖，包括 [requirements.txt](requirements.txt) 中固定到指定提交的 Semantica。
 
 ```bash
-python -m chatbi_demo_agent --explore --json '有二审时间的报告所对应的检查中，哪种模态的影像对象合计占用字节最多？在排名第一的模态内，哪家医院平均每次检查占用字节最多？请列出各模态及第一名模态下各医院的检查数、对象数、总字节和每次平均字节（保留两位小数），并列第一都保留。'
-python -m chatbi_demo_agent --explore --json '各模态分别有多少次检查、多少个序列？每次检查平均有几个序列，保留两位小数。'
-python -m examples.imaging_explore.omit_relation seriesOf '各模态分别有多少次检查、多少个序列？每次检查平均有几个序列，保留两位小数。'
-python examples/imaging_explore/verify.py --source /path/to/imaging.sqlite
-python -m unittest test_imaging_explore test_imaging_guard test_imaging test_imaging_model test_routes
+git clone https://github.com/huangpan2507/ChatBI-Agent.git
+cd ChatBI-Agent
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+
+export DATA_AGENT_RELEASE="$PWD/examples/data_agent/release"
+python -m chatbi_demo_agent --evidence-view current \
+  'R12320411467389527W_2026061061000101 对应哪项检查？'
 ```
 
-校验覆盖 SQL 结构、允许的列及本体连接键。去重粒度、业务统计方式和最终文字仍可能出错。这个模式只支持当前映射和受限 SQLite 语法，对未映射的数据需要补充接入信息。
+成功时输出以「教学回放」开头，并列出检查及单据引用。将 `current` 换成 `before_ingest` 可查看证据入库前的结论，换成 `correction` 可查看撤回证据后的变化。回放读取仓库附带的[教学发布包](examples/data_agent/release)，无需模型密钥、MCP 或运行中的数据库。此处的固定退费键与上表实时查询选中的退费键不同。
 
-## 医保影像云 · 四条主流程
+## 运行架构
 
-[大模型实跑讲解](examples/imaging_llm/index.html) · [逐轮提示词和输出](examples/imaging_llm/transcript.md) · [上一版固定规则演示](examples/imaging_routes/index.html)
+网页和 HTTP 请求进入 [FastAPI](chatbi_demo_agent/server.py)，[CLI](chatbi_demo_agent/cli.py) 直接调用 [DemoAgentWorkflow.run](chatbi_demo_agent/workflow.py)。LangGraph 从 `_route_request` 开始，根据显式选项和服务端配置选择执行路径。
 
-网页和 CLI 共用 `DemoAgentWorkflow.run`。同时配置 `OPENAI_API_KEY` 和 `IMAGING_DATABASE_ID` 后，LangGraph 的 `route_request` 优先调用大模型。Semantica 从第二讲的 `imaging.ttl` 读取业务关系。模型看到问题、指标定义和允许的关系，返回结构化意图。通用 BI 问题仍走已有数据集或自定义 SQL 流程。未同时配置这两项时，已覆盖的医保问法保留固定规则路径。模型调用失败会报告错误，不会切换到旧分类器或 SQL 模板。
-
-1. [imaging_model.py](chatbi_demo_agent/imaging_model.py) 定义意图、计划和 SQL 的提示词及输出契约。模型决定所需指标、医院范围、操作目标、关联和查询写法。应用规定可用操作、依赖关系、可见字段和可用图形，本体核验操作所引用的业务关系。口径问答和打开已有看板无需生成 SQL。
-2. [imaging_guard.py](chatbi_demo_agent/imaging_guard.py) 用 SQLGlot 检查只读语法树、表列、结果别名和参数。模型生成带命名参数的 SQLite 语句。应用绑定医院名和上一轮缺口键。校验未通过会把错误交给模型修正。只读权限仍须由数据库和 Superset 强制执行。
-3. [imaging_routes.py](chatbi_demo_agent/imaging_routes.py) 调用真实 MCP，核对分子、分母和百分比，按需查询源端明细。原始明细不需要送回模型。Python 核对原费用引用、项目、量价和金额，Semantica 推出检查位置和待核查结论。报表用 `query_dataset` 比较已登记数据集和模型查询的逐院结果，一致才申请预览链接。
-
-| 任务 | 问题示例 | Superset MCP 业务工具 |
-|---|---|---|
-| 业务问答 | 本次冲退关联率怎么算？ | 无，直接读本体和口径 |
-| 数据查询 | 各医院的原缴费关联率和本次冲退关联率分别是多少？ | `execute_sql` |
-| 复杂推理 | 为什么常州明澜医院的本次冲退关联率只有 85.71%？是不是医院漏传？ | 先查汇总，有缺口再查缺口单，每笔再查一次来源证据，本例共三次 `execute_sql` |
-| 报表展示 | 按医院展示原缴费关联率和本次冲退关联率对比图 | `execute_sql` → `get_dataset_info` → `query_dataset` → `get_chart_type_schema` → `generate_explore_link` |
-| 报表展示 · 已有看板 | 打开医保影像云关联率看板 | `list_dashboards` → `get_dashboard_info` |
-
-本次实测的 Superset 网关通过 `tools/list` 暴露入口。适配器执行两次 `search_tools`，按返回的 `inputSchema` 将业务参数直接放入 `call_tool.arguments` 或嵌入 `arguments.request`。详情见 `steps`，`tool_traces` 单独统计业务工具。知识问答不初始化 MCP。演示记录包含合成流水和 SQL，使用其他数据库时请控制这些输出的访问权限。
-
-### 复现
-
-在仓库根目录安装 `requirements.txt`。本次使用 Python 3.12 和课程指定的 Semantica 提交。前端“执行步骤”与 CLI 的 `--json` 返回实际应用提示词、JSON Schema、模型回复、服务上报的用量与校验结果。记录中可能包含输入原文和业务键，仅用于获授权的环境。本次保存的都是合成数据。
-
-```bash
-python -m chatbi_demo_agent '本次冲退关联率怎么算？' --json
-python -m unittest test_imaging test_routes test_imaging_model test_imaging_guard
-python -m examples.imaging_llm.verify /path/to/complete-imaging.sqlite
+```mermaid
+flowchart TD
+    Web["网页或 HTTP API"] --> API["FastAPI /api/chat"]
+    API --> Entry["LangGraph · route_request"]
+    CLI["命令行"] --> Entry
+    Entry -->|evidence_view| Snapshot["读取已校验的历史证据"]
+    Entry -->|explore| Explore["SQLite 只读本体探索"]
+    Entry -->|配置 DATA_AGENT_DATABASE| Live["医保影像云实时流程"]
+    Entry -->|其余请求| Other["既有医保路由或通用 BI"]
+    Release["发布包 · OWL 与字段映射"] --> Catalog["Semantica 提取概念和关系"]
+    Catalog --> Live
+    Live --> Plan["大模型选择路线和下一步操作"]
+    Plan -->|定义或回答| Answer["返回回答、证据或图表"]
+    Plan -->|查询或取证| Guard["校验逻辑 SQL 并展开物理投影"]
+    Guard --> MCP["Superset MCP Server"]
+    Plan -->|图表预览| MCP
+    Other -->|按需| MCP
+    Explore --> MCP
+    MCP --> Superset["Superset 数据源与图表服务"]
+    Superset --> DB[("Doris 或其他已登记的数据源")]
+    MCP -->|实时路径的查询或预览结果| Plan
+    MCP -->|单笔冲退明细| Proof["Python 核对证据与 Semantica 规则推理"]
+    Proof -->|事实与引用| Plan
+    Snapshot --> Answer
 ```
 
-1. 用 `python examples/imaging_routes/snapshot.py /tmp/imaging-gap.sqlite --source /path/to/imaging.sqlite` 从合成教学库创建隔离副本。目标须为新文件。脚本只复制六张表的必要列，在副本的接收表中去掉明澜的一行。用另一个目标文件加 `--complete` 可生成未去行的对照批次。
-2. 在隔离的 Superset 实例中把副本登记成只读数据源，保证 MCP 账号可以在该库执行查询。复制 `.env.example` 为 `.env`，填写 `SUPERSET_MCP_URL`、所需鉴权、`IMAGING_DATABASE_ID` 和 `IMAGING_SCHEMA`。SQLite 的 schema 为 `main`。ID 由实际 Superset 实例分配。
-3. 填写 `OPENAI_API_KEY`、`OPENAI_MODEL`，按实际服务设置 `OPENAI_BASE_URL` 和 `OPENAI_USE_RESPONSES_API`。本次用已配置的兼容服务，返回模型名为 `gpt-5.6-sol`，关闭响应存储。用 `--require-model` 可在无密钥时直接停止。
-4. 如需 Explore 链接，用下方第一条命令输出的 SQL 在同库登记参考数据集，填写 `IMAGING_DATASET_ID`。每家医院一行，院名唯一。单院筛选、未绑定数据集或 `DEMO_READ_ONLY=true` 时仅展示本地预览。医保分支不自动保存图表和看板。
-5. 启动网页或运行演示。已有看板检索可选，传入 `--dashboard 医保影像云关联率` 前需有可访问的同名看板。预览和看板 URL 仅在相应 Superset 实例和权限下可用。
+### 医保影像云如何处理一次请求
+
+1. **读取业务定义。** [实时入口](data_agent/live.py) 校验发布文件和审核记录，调用 Semantica 的 `ExtractionSchema.from_owl` 提取 11 个业务类和 13 条关系，用[投影映射](examples/data_agent/release/projections.json) 绑定 Doris 字段。在线查询不读取回放案件的答案。
+2. **规划和生成 SQL。** 模型先返回意图、计划和关系，再根据前一轮结果选择查询、冲退取证、制图、回答或澄清，最多执行 8 轮操作。[SQL 校验器](data_agent/live_guard.py) 检查只读语法、表列和行数，将模型使用的业务类展开为 Doris 查询。
+3. **调用工具。** [MCP 适配器](chatbi_demo_agent/mcp_adapter.py) 支持直接调用工具，也支持网关模式。网关通过 `tools/list` 和 `search_tools` 发现工具，经 `call_tool` 转发。ChatBI 按[工具契约](chatbi_demo_agent/tool_contract.py) 组织参数，Superset 执行查询或生成预览。
+4. **按需核对证据。** [取证代码](data_agent/live_truth.py) 校验原始字段，[业务规则](data_agent/grounding.py) 检查单据、量价和关联。Semantica 管理时间快照、推导依赖和引用。当前核验覆盖单行部分冲退，已配平也不足以断定医院是否漏传数据。
+
+业务定义、物理映射、允许的操作和核对规则由人维护。模型选择查询路径、粒度、连接与过滤条件。SQL 能执行仍可能存在口径偏差，具体例子见[实跑讲解](examples/data_agent_live/README.md)。
+
+### 通用 BI 如何出报表
+
+- **已有数据集** `existing_dataset` 搜索并选择 Superset 数据集，按需查询实际过滤值，预览 SQL 和图表。缺少合适的数据集时可转入自定义 SQL。
+- **自定义 SQL** `custom_sql` 选择数据库，查看表和字段，生成并试跑 SQL，按错误反馈修正。允许写入时，先把查询登记为虚拟数据集再制图。
+
+显式指定的证据回放与只读探索互斥，优先于环境配置。设置 `DATA_AGENT_DATABASE` 后，普通请求都进入 Doris 实时流程。留空时，既有医保路由会先处理支持的问题，其余请求进入通用 BI。
+
+## 在线配置
+
+在仓库根目录复制模板并编辑 `.env`。已有配置时保留原文件。[配置加载器](chatbi_demo_agent/config.py) 优先使用进程环境变量。修改后重启服务。
 
 ```bash
-python -c 'from chatbi_demo_agent.imaging import ImagingOntology; print(ImagingOntology().rate_sql())'
-python -m examples.imaging_routes.demo --require-model
-python -m examples.imaging_routes.demo --require-model --dashboard 医保影像云关联率
+test -f .env || cp .env.example .env
+```
+
+| 变量 | 填写说明 |
+| --- | --- |
+| `OPENAI_API_KEY`、`OPENAI_MODEL` | 填写模型服务密钥和可用模型名。兼容服务按需设置 `OPENAI_BASE_URL` 和 `OPENAI_USE_RESPONSES_API` |
+| `SUPERSET_MCP_URL` | ChatBI 服务端可访问的 Streamable HTTP 端点，例如 `http://127.0.0.1:5008/mcp` |
+| `SUPERSET_MCP_HEADERS_JSON` | MCP 需要认证时填写 JSON 请求头。无需额外请求头时使用 `{}` |
+| `SUPERSET_PUBLIC_BASE_URL` | 用户浏览器可以打开的 Superset 地址，含实际部署前缀。这个地址用于报表链接 |
+| `DEMO_READ_ONLY` | 初次接入建议设为 `true`，禁止创建虚拟数据集和发布图表、看板 |
+| `DEMO_AUTO_PUBLISH` | 建议保留 `false`。通用 BI 在允许写入且模型识别到明确发布请求时，仍可发布 |
+| `DEMO_PREVIEW_LIMIT` | 预览行数，模板值为 100。Doris 实时流程每轮最多返回 100 行 |
+
+### 接入已有 Superset
+
+单独部署 Superset 和 MCP Server，确保 MCP 身份可以访问目标数据源和所需工具。按上表填写模型和 MCP 配置，保留 `DATA_AGENT_DATABASE`、`IMAGING_DATABASE_ID` 为空即可试用通用 BI。将例子中的数据集和字段替换为自己的名称。
+
+```bash
+python -m chatbi_demo_agent --read-only --json '按销售数据集中的地区汇总销售额，按金额降序排列'
+```
+
+### 接入 Doris 医保影像云
+
+先在 Superset 登记与发布包一致的 Doris 库 `imaging_cloud`，建议使用仅具备查询权限的数据库账户。确认 Web 和 MCP 容器都能连接 Doris，MCP 可调用 `list_databases` 和 `execute_sql`。在通用配置基础上添加以下两项。
+
+```dotenv
+DATA_AGENT_DATABASE=Doris_Imaging_Cloud
+DATA_AGENT_RELEASE=examples/data_agent/release
+```
+
+`DATA_AGENT_DATABASE` 填写 **Superset 数据库连接的显示名**。ChatBI 按名称匹配唯一连接，运行时获取 ID。示例中的数据库 ID 和数据集 ID 无需照抄。
+
+```bash
+python -m chatbi_demo_agent --read-only --json '各医院不同检查模态分别做了多少次检查？'
+```
+
+**图表预览会写入 Superset 元数据库。** 如需完整复跑四条路径，将 `DEMO_READ_ONLY` 设为 `false`，允许创建虚拟数据集，并授予表中列出的报表工具权限。Doris 实时路径使用 `save_chart=false`，保留虚拟数据集，不保存图表或发布看板。
+
+```bash
+python -m examples.data_agent_live.run --out /tmp/chatbi-live
+```
+
+[运行脚本](examples/data_agent_live/run.py) 通过 FastAPI 测试客户端调用应用，实际请求模型和 MCP，按问题保存 JSON。只需复跑查询时可在命令末尾添加 `query`。
+
+<details>
+<summary>首次准备 Doris 或复现早期 SQLite 演示</summary>
+
+仓库提供教学发布包和迁移工具，原始 `imaging.sqlite` 及课程源文件需另外准备。已有已迁移数据库时可跳过建库。
+
+- [compose.doris.yml](compose.doris.yml) 只启动单节点 Doris，MySQL 协议端口为本机 9030。首次使用修正版 SQLite 源库，按[迁移与验收说明](examples/data_agent/README.md) 依次运行 `plan`、`apply` 和 `verify`。目标为 10 张物理表和 6 张视图。已有同名库时跳过 `apply`。重新构建本体还需课程的映射和 TTL 文件。
+- [本机注册脚本](examples/data_agent_live/register.py) 依赖特定容器名、Docker 网络及首次创建的账户。其他部署可直接在 Superset 中登记连接，详见[接入说明](examples/data_agent_live/README.md)。
+- 早期退费演示使用 [SQLite 副本脚本](examples/imaging_routes/snapshot.py)，清空 `DATA_AGENT_DATABASE`，配置 `IMAGING_DATABASE_ID`、`IMAGING_SCHEMA=main` 和可选的 `IMAGING_DATASET_ID`。参见[模型运行记录](examples/imaging_llm/transcript.md)。
+- 显式 `--explore` 使用[独立只读副本](examples/imaging_explore/snapshot.py)，设置 `IMAGING_EXPLORE_DATABASE_ID` 和 `IMAGING_SCHEMA=main`，只开放 SQL 查询。参见[本体与数据字典对照](examples/imaging_compare/README.md)。
+
+</details>
+
+## 部署与调用
+
+### 本地 Web 服务
+
+激活虚拟环境并完成上述配置，在仓库根目录运行以下命令。
+
+```bash
 python -m uvicorn chatbi_demo_agent.server:app --host 127.0.0.1 --port 8000
 ```
 
-当前覆盖整批退费笔数、两种结算关联率及单院冲退缺口核查。第二讲的 `imaging.ttl` 约束关系，`imaging.py` 提供字段映射、统计口径、对账条件和 R1、R2。Semantica 在每笔缺口内维护证明。跨请求会重新取证，不持久化推理历史。多次 SQL 应使用同一稳定批次，汇总与缺口不一致时停止推断。缺少源端证据时保留“无法确认”的结论。
-
-## 原有通用 BI 流程
-
-## Question
-Given a Superset MCP service exposed over HTTP, when we build a report-focused demo agent, then it should drive a single fixed workflow (instead of a free-running tool loop) whose write side — persisting charts/dashboards — is gated by a single `DEMO_READ_ONLY` switch.
-
-## Brief
-This spike turns the earlier architecture recommendation into a concrete skeleton. It intentionally favors a controlled workflow over a pure autonomous agent so we can validate a report-oriented Superset MCP demo before committing to a larger production build.
-
-> **2026-07-15 更新**:在原骨架基础上补齐了三处能力(虚拟数据集 / 多指标 / SQL 纠错回路),并**真连 PRD(`Doris医保PRD`)端到端跑通**——从自然语言直达 chart + dashboard 落库。Verdict 由 `PARTIAL` 升级为 `VERIFIED`。中文复盘见仓库根目录 `chatbi-spike-002-改造复盘.md`。
-
-## Approach
-- Use `LangGraph` to encode a fixed workflow. 现有两条主路径:
-  - **existing_dataset**(原路径):`parse_request -> discover_datasets -> choose_dataset -> resolve_filters -> preview_sql -> preview_chart -> publish_assets? -> finalize`
-  - **custom_sql**(新增,面向未注册裸表):`parse_request -> build_virtual_dataset -> preview_chart -> publish_assets? -> finalize`
-- Use `langchain-openai` only for structured decisions.
-- Use `langchain-mcp-adapters` only as the transport layer to the remote Superset MCP server.
-- Keep all MCP tool-shape assumptions in one file so the integration can be adjusted quickly if the real server differs from the current MVP draft.
-- Single workflow with all tools available; `DEMO_READ_ONLY` controls only whether the write side runs:
-  - `DEMO_READ_ONLY=false`(默认):完整出图/看板,调 `generate_chart` / `generate_dashboard` 落库。
-  - `DEMO_READ_ONLY=true`:只读探查,止步于数据集 + SQL 预览 + 建议型图表方案,不调任何写入工具、不落库。
-
-## 三处改造(2026-07-15)
-
-| # | 改造点 | 解决的问题 | 主要落点 |
-|---|---|---|---|
-| ① | **custom_sql 模式 + `create_virtual_dataset`** | Agent 只能用已注册数据集;PRD 里的目标表未注册 | `workflow._build_virtual_dataset`、`tool_contract`、`models` |
-| ② | **多指标 `ChartPlan.metrics`** | 原模型 `metric` 单数,无法"检查单量+报告单量"双指标同图 | `models.ChartPlan` / `ChartMetric`、`tool_contract._build_xy_chart_config` |
-| ③ | **SQL 纠错回路 `_author_sql_with_fixloop`** | 一次性生成 SQL 遇脏数据必翻车 | `workflow._author_sql_with_fixloop` |
-
-custom_sql 分支内含完整探查链:
-`list_databases -> 选库 -> SHOW TABLES -> 选表 -> DESCRIBE -> 授权 SQL(带纠错回路) -> create_virtual_dataset`。
-
-## Assumptions
-This skeleton assumes a single set of MCP tools, with `DEMO_READ_ONLY` gating only the write side.
-
-### 只读开关(`DEMO_READ_ONLY`)
-
-`DEMO_READ_ONLY=true` 时工作流止步于只读能力,只需:
-
-1. `list_datasets`
-2. `get_dataset` or `get_dataset_info`
-3. `execute_sql_preview` or `execute_sql`
-
-这足以完成数据集选择 + SQL 预览 + 建议型图表方案(不落库)。
-
-### 完整工具假设(`DEMO_READ_ONLY=false`,默认)
-
-The Superset MCP service is assumed to expose reporting-oriented tools close to the observed local instance:
-
-1. `list_datasets`
-2. `get_dataset_info`
-3. `execute_sql`
-4. `get_chart_type_schema`
-5. `generate_explore_link` or `generate_chart`
-6. `generate_chart`
-7. `generate_dashboard` or `add_chart_to_existing_dashboard`
-8. `list_databases`(custom_sql 模式:发现目标库)
-9. `create_virtual_dataset`(custom_sql 模式:把自定义 SQL 存成虚拟数据集)
-
-It also assumes:
-- the remote endpoint is reachable as streamable HTTP MCP, for example `http://host:5008/mcp`
-- the LangChain MCP adapter still supports `MultiServerMCPClient`
-- each tool accepts JSON inputs close to the MVP draft or the local observed report-tool semantics
-
-If the real MCP contract differs, update `chatbi_demo_agent/tool_contract.py` first.
-
-## Files
-- `chatbi_demo_agent/config.py`: environment-driven configuration(新增 `DEMO_READ_ONLY` / `DEMO_SQL_FIX_MAX_ATTEMPTS` / `DEMO_RESOLVE_FILTERS` / `DEMO_DISTINCT_SAMPLE_LIMIT`)
-- `chatbi_demo_agent/models.py`: structured request, plan, and result models(新增 `ChartMetric`/`VirtualDatasetPlan`/`DatabaseSummary`/`FilterResolution` 等,`ChartPlan` 支持多指标;`UserIntent.mode`/`is_report_request`、`DemoAgentResult.outcome`)
-- `chatbi_demo_agent/tool_contract.py`: centralized MCP tool names and payload builders(单一 `report` profile,`DEMO_READ_ONLY` 只切换 `report_focus`;新增 `list_databases`/`create_virtual_dataset`/`SHOW TABLES`/`DESCRIBE` 等 builder)
-- `chatbi_demo_agent/mcp_adapter.py`: remote Superset MCP adapter
-- `chatbi_demo_agent/workflow.py`: fixed LangGraph workflow(按 mode 分流 + custom_sql 分支 + SQL 纠错回路;非报表请求早退、空结果 no_data、单值直答、选不到合适数据集时降级现建虚拟数据集;复用路径新增 `resolve_filters` 过滤值归一/展开/回问;custom_sql 路径在 fix-loop 空分支补反应式采样自愈假阴性)
-- `chatbi_demo_agent/cli.py`: simple CLI entrypoint(`--json` / `--read-only`)
-- `chatbi_demo_agent/server.py`: FastAPI web shell(薄传输层,复用 `workflow.run`,把 Superset 内网链接改写成 `SUPERSET_PUBLIC_BASE_URL`)
-- `chatbi_demo_agent/static/index.html`: 单页聊天界面(前后端不分离,同进程静态托管)
-- `Dockerfile` / `docker-compose.yml`: 单容器打包 agent + UI(Superset MCP 单独跑)
-
-## Run
-Install dependencies in an isolated environment, then run:
+打开 [ChatBI 网页](http://127.0.0.1:8000) 输入问题，或在另一个终端调用 API。网页的执行步骤可展开查看 SQL 和工具返回。
 
 ```bash
-cd ChatBI-Agent
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env
-python -m chatbi_demo_agent "请帮我生成一个华东区域月销售额趋势图的预览"
+curl -fsS http://127.0.0.1:8000/api/health
+
+curl -sS http://127.0.0.1:8000/api/chat \
+  -H 'Content-Type: application/json' \
+  -d '{"request":"各医院不同检查模态分别做了多少次检查？","read_only":true}'
 ```
 
-Required for the general LLM workflow:
-- `OPENAI_API_KEY`
-- `OPENAI_MODEL`
-- `SUPERSET_MCP_URL`
+第二条命令以 Doris 实时模式为例。仅配置了教学包时，可把请求体换成下方内容。
 
-Optional:
-- `OPENAI_BASE_URL`
-- `SUPERSET_MCP_HEADERS_JSON`
-- `DEMO_READ_ONLY`(true=只读探查,不落库;false=完整出图/看板,默认 false)
-- `DEMO_AUTO_PUBLISH`
-- `DEMO_SQL_FIX_MAX_ATTEMPTS`(SQL 纠错回路最大重试次数,代码默认 3;`.env.example` 里给到 4)
-- `SUPERSET_PUBLIC_BASE_URL`(Web UI 用:把 Superset 返回的容器内网链接 `http://0.0.0.0:8080` 替换成浏览器可达地址,如 `https://superset.example.com`)
+```json
+{
+  "request": "R12320411467389527W_2026061061000101 对应哪项检查？",
+  "evidence_view": "current"
+}
+```
 
-## Web UI
+先查看响应中的 `outcome` 和 `final_message`。需要复核过程时，查看 `route`、`steps`、`tool_traces`、`sql_preview` 和 `chart_preview`。HTTP 200 仍可能对应 `needs_clarification`、`no_data` 或 `error`。健康检查只反映应用状态及配置，端到端连通性需用一次实际查询验证。
 
-CLI 之外还提供一个 FastAPI + 单页聊天界面(前后端不分离,单进程同时服务 API 与静态页)。
-工作流逻辑零改动,web 层(`server.py` + `static/index.html`)只是把请求转成 HTTP、把
-`DemoAgentResult` 转成 JSON,并把 Superset 内网链接改写成 `SUPERSET_PUBLIC_BASE_URL`。
+### Docker Compose
 
-本地起服务:
+[Dockerfile](Dockerfile) 和 [docker-compose.yml](docker-compose.yml) 打包 ChatBI 后端及网页。模型服务、Superset、MCP Server 和业务数据库单独运行。容器内的 `127.0.0.1` 指向容器自身。若 MCP 在宿主机运行，请使用容器可达的宿主机地址或同一 Docker 网络内的服务名。
+
+以下命令使用已有 `.env`，只向本机开放 8000 端口，并将镜像未包含的教学发布包只读挂载到容器。容器内的 `DATA_AGENT_RELEASE` 使用 `/app/examples/data_agent/release`。如果刚在宿主机执行了快速开始里的 `export`，可直接用下方 `-e` 覆盖该路径。
 
 ```bash
-pip install -r requirements.txt   # 已加入 fastapi + uvicorn
-cp .env.example .env              # 填 OPENAI_API_KEY / SUPERSET_MCP_URL / SUPERSET_PUBLIC_BASE_URL
-uvicorn chatbi_demo_agent.server:app --host 0.0.0.0 --port 8000
-# 浏览器打开 http://localhost:8000
+docker compose run --rm --build -p 127.0.0.1:8000:8000 \
+  -v "$PWD/examples/data_agent/release:/app/examples/data_agent/release:ro" \
+  -e DATA_AGENT_RELEASE=/app/examples/data_agent/release \
+  chatbi-agent
 ```
 
-Docker 部署(Superset MCP 单独跑,这里只打包 agent + UI,单容器):
+仅运行通用 BI 时也可用 `docker compose up --build -d`，通过 `docker compose logs -f chatbi-agent` 查看日志，用 `docker compose down` 停止。默认 Compose 将 8000 映射到所有主机接口。**Web 服务未内置用户鉴权**，共享部署前应限制网络访问、配置认证，并分别控制 MCP 和数据库权限。模型可能接收问题、业务定义和查询结果，运行记录也可能包含业务标识。请勿提交 `.env` 或未经脱敏的真实数据。
+
+## 测试与排查
+
+在仓库根目录的虚拟环境中运行回归测试。缺少外部教学库或课程映射时，部分迁移和本体测试会跳过。
 
 ```bash
-cp .env.example .env
-docker compose up --build
-# 浏览器打开 http://localhost:8000
+python -m unittest \
+  data_agent.live_test data_agent.live_guard_test data_agent.live_truth_test \
+  data_agent.evidence_test data_agent.migration_test data_agent.grounding_test \
+  data_agent.ontology_test test_imaging_guard test_imaging test_imaging_model \
+  test_routes test_imaging_explore
 ```
 
-接口:
-- `GET /api/health` — 健康检查,回显 `SUPERSET_PUBLIC_BASE_URL`
-- `POST /api/chat` — body `{"request": "...", "read_only": false}`,返回完整 `DemoAgentResult`(链接已改写)
+若已准备相同批次的 Doris 数据，执行 `python -m examples.data_agent_live.verify examples/data_agent_live/run1` 可使用[独立物理表 SQL](examples/data_agent_live/checks.sql) 复核仓库中的查询、推理和图表记录。该脚本直接连接 Doris，从进程环境读取 `DORIS_HOST`、`DORIS_PORT`、`DORIS_USER`、`DORIS_PASSWORD` 和 `DORIS_DATABASE`。
 
-> 注意:custom_sql 全链路耗时数十秒,当前为同步请求,前端显示近似进度条。真实的
-> 逐节点进度(LangGraph `astream_events` + SSE)是后续增强项,不影响现在的闭环。
+| 现象 | 优先检查 |
+| --- | --- |
+| 问普通 BI 问题却进入医保流程 | 清空 `DATA_AGENT_DATABASE`，检查进程环境是否覆盖 `.env`，重启进程 |
+| 发布包校验失败 | 确认目录中有 `release.json`，审核记录、投影与本体来自同一批次，容器路径已挂载 |
+| 找不到数据源或调用工具失败 | 从 ChatBI 所在网络检查 MCP 地址、请求头、工具列表、数据库显示名及账号权限 |
+| 查数成功但报表失败 | 查看 `DEMO_READ_ONLY`、虚拟数据集创建权限、图表工具及 `steps` 中的错误 |
+| Explore 链接打不开 | 检查浏览器可达的 `SUPERSET_PUBLIC_BASE_URL`、登录状态和临时表单键是否过期。仓库记录中的临时键已脱敏 |
 
-只读 vs 落库示例(单一工作流,`DEMO_READ_ONLY` 控制是否写入 Superset):
-
-```bash
-# 默认:完整出图,落库 chart/dashboard
-python -m chatbi_demo_agent "帮我做一个销售趋势 dashboard 并返回报表链接"
-# 只读探查:数据集发现 + SQL 预览 + 图表方案建议,不写入任何 Superset 对象
-DEMO_READ_ONLY=true python -m chatbi_demo_agent "帮我做一个销售趋势报表预览"
-# 也可用 CLI flag 单次覆盖:
-python -m chatbi_demo_agent "帮我做一个销售趋势报表预览" --read-only
-```
-
-custom_sql 端到端示例(真连 PRD,需 `DEMO_AUTO_PUBLISH=true` 才会落库 chart/dashboard):
-
-```bash
-SUPERSET_MCP_URL=https://superset.example.com/mcp \
-DEMO_AUTO_PUBLISH=true \
-python -m chatbi_demo_agent \
-  "连上PRD数据库，统计近七天不同检查模态下的检查单数量和报告单数量，用折线图进行展示" \
-  --json
-```
-
-> 注意:返回 URL 里的 `0.0.0.0:8080` 是 Superset 容器内网地址,浏览器打开需替换为对外可达的域名/IP,再拼上 `slice_id` / `dashboard/<id>`。
-
-## Evidence
-- The code is structured so the domain workflow does not depend on MCP transport details.
-- The MCP contract is isolated behind one adapter boundary.
-- A single report-capable tool profile is used; `DEMO_READ_ONLY` gates only whether the write side (chart/dashboard publishing) runs.
-- The spike compiles locally with `python3 -m py_compile`.
-- **端到端已验证**(2026-07-15,真连 `Doris医保PRD`):完整工具序列
-  `list_databases → SHOW TABLES → DESCRIBE×2 → execute_sql → create_virtual_dataset → get_chart_type_schema → generate_chart → generate_dashboard`,
-  产出 `Chart ID=15`、`Dashboard ID=1`,双指标(检查单量/报告单量)按 `chk_modality` 分组的折线图。
-
-## Verdict: VERIFIED
-
-### What worked
-- The workflow-first architecture is now concrete and inspectable.
-- The code isolates likely change points: MCP tool payloads, LLM prompts, and publish policy.
-- custom_sql 分支让 Agent 能处理**未注册的裸表**,并通过 fix-loop 在脏数据上纠错自愈。
-- 真连 PRD 端到端跑通,自然语言直达 chart + dashboard 落库。
-
-### 验证中发现并修复的 5 个真实 bug
-1. **`SHOW TABLES`/`DESCRIBE` 被强加 `LIMIT`** → Doris 语法报错。元数据语句不再传 limit。
-2. **中文列别名撞 Superset `ColumnRef` 的 ASCII 正则** → `validation_system_error`。prompt 强制 ASCII snake_case 别名。
-3. **`group_by` 分组维度丢失** + **chart_id/dashboard_id 嵌套字段取错**(实际在 `chart.id`,原代码取顶层 `id`)。两个确定性 bug 均已修。
-4. **`time_range` 被塞入中文短语** → custom_sql 模式清空(时间窗已由 SQL 负责)。
-5. **时间轴日期格式"一会对一会错"** → 图表 config 层无格式旋钮(实测 `x_axis_time_format` 等字段均不透传),唯一变量是 SQL 列类型:真 `DATE` 列被 Superset 当 temporal 套 `smart_date`(`Fri 10`/`Jul 12` 错乱),字符串列则原样渲染 `2026-07-09`(正确)。双层根治:prompt 强制日期列用 `DATE_FORMAT(...,'%Y-%m-%d')` 输出 ISO 字符串 + 确定性守卫 `_date_column_is_formatted` 静态扫描 SQL、未格式化即回喂 fix-loop 重写(格式错乱不报错,故必须有守卫拦截,否则会复发)。
-
-详见仓库根目录 `chatbi-spike-002-改造复盘.md`。
-
-### What didn't / 已知限制
-- `generate_chart` 偶发服务端 `validation_system_error`(同 payload 换时刻即成),已加轻量重试兜底。
-- LLM(经 codeproxy)偶发空响应,`_invoke_json_model` 已有 3 次重试;极端情况下仍可能整轮失败。
-- 数据集重名会失败,已用时间戳后缀规避,但非全局唯一保证。
-
-### Recommendation for the real build
-- existing_dataset 路径先验证:`list_datasets -> get_dataset/get_dataset_info -> execute_sql`。
-- custom_sql / 本地报表路径验证:`list_databases -> SHOW TABLES/DESCRIBE -> execute_sql(fix-loop) -> create_virtual_dataset -> generate_chart -> generate_dashboard`。
-- Keep this workflow-first structure unless real user scenarios prove that free-form agent autonomy is necessary.
+更多实现细节见 [Data Agent 架构决策](data_agent/ARCHITECTURE.md)、[业务本体与跨部门复核](examples/imaging_scope_owl/README.md) 和 [四条路径的逐步输入输出](examples/data_agent_live/README.md)。

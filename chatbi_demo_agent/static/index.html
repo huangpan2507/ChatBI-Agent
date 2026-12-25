@@ -154,6 +154,12 @@
     .track span { display: block; background: var(--accent); height: 10px; }
     .bar-row + .bar-row .track span { background: #008273; }
     .bar-row > span:last-child { text-align: right; }
+    .bars { display: flex; overflow-x: auto; padding: 28px 0 32px; }
+    .bars > div { flex: 1; min-width: 58px; height: 145px; display: grid; justify-items: center;
+      align-items: end; position: relative; border-bottom: 1px solid var(--hairline); }
+    .bars b { display: block; background: var(--accent); width: min(65%, 60px); position: relative; }
+    .bars span { position: absolute; font-size: 12px; white-space: nowrap; bottom: -22px; }
+    .bars b span { left: 50%; transform: translateX(-50%); bottom: 100%; }
     .panel-link { display: none; }
     @media (max-width: 800px) {
       body { height: auto; }
@@ -242,18 +248,18 @@
     }
 
     showExamples().then(() => {
-    for (const [name, example] of Object.values(routes)) {
-      if (!example) continue;
-      const button = document.createElement("button");
-      button.textContent = name;
-      button.title = example;
-      button.addEventListener("click", () => {
-        inputEl.value = example;
-        autoGrow();
-        inputEl.focus();
-      });
-      document.getElementById("examples").appendChild(button);
-    }
+      for (const [name, example] of Object.values(routes)) {
+        if (!example) continue;
+        const button = document.createElement("button");
+        button.textContent = name;
+        button.title = example;
+        button.addEventListener("click", () => {
+          inputEl.value = example;
+          autoGrow();
+          inputEl.focus();
+        });
+        document.getElementById("examples").appendChild(button);
+      }
     });
 
     function escapeHtml(s) {
@@ -357,16 +363,18 @@
       ).join("") + "</section>";
     }
 
-    function barPreview(plan, rows) {
-      const dimension = plan.group_by[0];
-      const metric = plan.metrics[0].name;
+    function barPreview(plan, spec) {
+      const rows = spec?.data?.values;
+      if (spec?.mark !== "bar" || !Array.isArray(rows) || !rows.length) return "";
+      const dimension = spec.encoding.x.field;
+      const metric = spec.encoding.y.field;
       const values = rows.map(row => Number(row[metric]));
       if (!values.every(n => Number.isFinite(n) && n >= 0)) return "";
       const max = Math.max(1, ...values);
-      return '<section class="card"><h3>' + escapeHtml(plan.title) + '</h3>' +
-        rows.map((row, i) => `<div class="bar-row"><span>${escapeHtml(row[dimension])}</span>
-          <span class="track" aria-hidden="true"><span style="width:${values[i] / max * 100}%"></span></span>
-          <span>${values[i].toLocaleString()}</span></div>`).join("") + "</section>";
+      return '<section class="card"><h3>' + escapeHtml(plan.title) + '</h3><div class="bars">' +
+        rows.map((row, i) => `<div><span>${escapeHtml(row[dimension])}</span>
+          <b style="height:${values[i] / max * 100}%"><span>${values[i].toLocaleString()}</span></b></div>`
+        ).join("") + "</div></section>";
     }
 
     function detail(index, name, input, output, outputLabel) {
@@ -443,9 +451,8 @@
 
       // SQL preview data table
       const rows = extractRows(data.sql_preview);
-      if (rows.length && data.chart_preview?.form_data_key && data.chart_plan?.viz_type === "bar" &&
-          data.chart_plan.metrics?.length === 1 && data.chart_plan.group_by?.length === 1) {
-        parts.push(barPreview(data.chart_plan, rows));
+      if (data.chart_plan?.viz_type === "bar" && data.chart_plan.metrics?.length === 1) {
+        parts.push(barPreview(data.chart_plan, data.chart_preview?.previews?.vega_lite?.specification));
       }
       if (rows.length) {
         const cols = Object.keys(rows[0]);

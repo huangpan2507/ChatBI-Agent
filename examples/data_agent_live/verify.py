@@ -62,6 +62,17 @@ def verify(cur, directory):
             columns = ("hospital_name", "modality", "study_count", "second_reviewed_study_count")
         actual = [tuple(row[c] for c in columns) for row in out["sql_preview"]["rows"]]
         compare(route, sorted(actual), sorted(rows))
+        if route == "report":
+            chart = out["chart_preview"]["previews"]["vega_lite"]["specification"]
+            x, y = (chart["encoding"][axis]["field"] for axis in ("x", "y"))
+            compare("图表配置", (chart["mark"], x, y), ("bar", dimension, f'MAX({measure["name"]})'))
+            compare("图表数据", sorted((r[x], r[y]) for r in chart["data"]["values"]), sorted(rows))
+            readback, = [s["output"]["data"] for s in out["steps"] if s["step"] == "MCP · get_chart_data"]
+            points = [(r[x].removeprefix("<UNTRUSTED-CONTENT>\n").removesuffix("\n</UNTRUSTED-CONTENT>"),
+                       r[y]) for r in readback]
+            compare("MCP 回读", sorted(points), sorted(rows))
+            results["chart"] = {"dataset_id": out["tool_traces"][-2]["payload"]["dataset_id"],
+                                "vega_lite": "matched", "get_chart_data": "matched"}
         results[route] = rows
     return results
 

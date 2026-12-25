@@ -35,12 +35,12 @@ def preview(out):
     x = plan["group_by"][0]
     metrics = [m["name"] for m in plan["metrics"]]
     source = "execute_sql 的返回行"
-    for s in reversed(out["steps"]):
-        if s["step"] == "MCP · get_chart_data":
-            data = s["output"].get("data")
-            if data and all(isinstance(r, dict) and {x, *metrics} <= r.keys() for r in data):
-                rows, source = data, "get_chart_data 的返回行"
-                break
+    spec = ((out.get("chart_preview") or {}).get("previews") or {}).get("vega_lite", {}).get("specification")
+    if spec and spec.get("mark") == "bar":
+        x = spec["encoding"]["x"]["field"]
+        metrics = [spec["encoding"]["y"]["field"]]
+        rows = spec["data"]["values"]
+        source = "Superset generate_chart 返回的 Vega-Lite 数据"
     if not rows:
         return ""
     bars = ""
@@ -48,11 +48,12 @@ def preview(out):
         for metric in metrics:
             values = [float(r[metric]) for r in rows]
             if all(math.isfinite(v) and v >= 0 for v in values):
-                bars += f'<h4>{text(metric)}</h4>'
+                bars += f'<h4>{text(metric)}</h4><div class="plot">'
                 for row, value in zip(rows, values):
-                    width = value / (max(values) or 1) * 100
-                    bars += (f'<div class="bar"><span>{text(row[x])}</span>'
-                             f'<div><b style="width:{width:.4f}%"></b></div><strong>{value:,g}</strong></div>')
+                    height = value / (max(values) or 1) * 100
+                    bars += (f'<div class="bar"><b style="height:{height:.4f}%"><strong>{value:,g}</strong></b>'
+                             f'<span>{text(row[x])}</span></div>')
+                bars += '</div>'
     return (f'<h3>{title}</h3><p class="hint">按 {source} 与图表配置离线绘制。Superset 的预览响应保留在下方工具步骤中。</p>'
             f'{bars}<details><summary>查看作图数据</summary>{table(rows)}</details>')
 
@@ -108,7 +109,7 @@ def panel(key, log):
       <article>
         <h2>{text(log['input']['request'])}</h2>
         <div class="tags"><span>模型识别为 {text(out['route'])}</span><span>模型请求 {len(llm)} 次</span><span>MCP 业务工具 {len(tools)} 次</span></div>
-        {preview(out)}
+{preview(out)}
         <h3>最终回答</h3><div class="answer">{text(out['final_message'])}</div>
       </article>
       <div class="line"><h3>执行轨迹 · {len(steps)} 步</h3><button type="button">展开全部步骤</button></div>
@@ -141,9 +142,12 @@ button{background:#fff;border:1px solid #c5d3ea;color:#0756aa;border-radius:8px;
 .raw{margin-top:20px;padding:4px 16px}pre{font:13px/1.7 ui-monospace,Consolas,monospace;color:#eff6ff;background:#16273e;padding:14px;border-radius:10px;white-space:pre-wrap;overflow:auto;max-height:66vh;overflow-wrap:anywhere}
 .scroll{overflow:auto;border:1px solid #e0e5ee;border-radius:10px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}
 th,td{padding:8px 12px;text-align:left}th{background:#edf4fe;color:#094f91}tr:nth-child(even){background:#f7f9fc}
-.bar{display:grid;align-items:center;grid-template-columns:minmax(48px,15%) 1fr minmax(64px,12%);gap:10px;margin:8px 0}
-.bar div,.bar b{display:block;background:#eef3fc;border-radius:5px;height:22px}.bar b{background:#1069c9}
-strong{text-align:right;font-variant-numeric:tabular-nums}
+.plot{display:flex;align-items:end;gap:5%;height:212px;padding:0 5%;margin:50px 0 36px;
+background:repeating-linear-gradient(to top,#e7eff8 0 1px,transparent 1px 25%);border-bottom:1px solid #b9cde1}
+.bar{flex:1;height:100%;display:flex;align-items:end;justify-content:center;position:relative}
+.bar b{position:relative;width:74%;max-width:96px;background:#2073c7;border-radius:4px 4px 0 0}
+.bar:first-child b{background:#09478d}.bar span,.bar strong{position:absolute;white-space:nowrap}
+.bar span{bottom:-30px}.bar strong{top:-28px;left:50%;transform:translateX(-50%);font-variant-numeric:tabular-nums}
 </style>
 <main><header><small>CHATBI　/　DORIS　/　SUPERSET MCP</small><h1>医保影像云 · Data Agent 实跑轨迹</h1>
 <p class="hint">合成教学数据　·　四次独立请求　·　离线查看。选择路径，展开步骤检查完整提示词、生成的 SQL、证据与工具返回。</p></header>

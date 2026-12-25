@@ -38,7 +38,6 @@ _INTERNAL_ORIGINS = [
     "https://0.0.0.0:8080",
     "http://127.0.0.1:8080",
     "http://localhost:8080",
-    "http://localhost:9001",
 ]
 
 
@@ -67,6 +66,10 @@ def _rewrite_url(value: Any, public_base: str) -> Any:
     pass through untouched."""
     if not public_base or not isinstance(value, str):
         return value
+    # The local MCP and the frontend dev server both use root-mounted Explore.
+    for origin in ("http://localhost:8888", "http://localhost:9001"):
+        if value.startswith(origin + "/"):
+            return public_base + value[len(origin):]
     for origin in _INTERNAL_ORIGINS:
         if value.startswith(origin):
             return public_base + _normalize_path(value[len(origin):])
