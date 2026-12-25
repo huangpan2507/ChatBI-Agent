@@ -1,0 +1,398 @@
+@prefix : <https://example.org/imaging/draft/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+: a owl:Ontology ;
+    rdfs:label "GeneratedOntology" ;
+    owl:versionInfo "1.0" .
+
+:applicationId a owl:DatatypeProperty ;
+    rdfs:label "applicationId" ;
+    rdfs:domain :Application ;
+    rdfs:range xsd:string .
+
+:applyingDoctorCode a owl:DatatypeProperty ;
+    rdfs:label "applyingDoctorCode" ;
+    rdfs:domain :Application ;
+    rdfs:range xsd:string .
+
+:billedOn a owl:ObjectProperty ;
+    rdfs:label "billedOn" ;
+    rdfs:domain :Feeline ;
+    rdfs:range :Settlement .
+
+:billedonKey a owl:DatatypeProperty ;
+    rdfs:label "billedonKey" ;
+    rdfs:domain :Feeline ;
+    rdfs:range xsd:string .
+
+:billingSystem a owl:DatatypeProperty ;
+    rdfs:label "billingSystem" ;
+    rdfs:domain :Settlement ;
+    rdfs:range xsd:string .
+
+:cancelled a owl:DatatypeProperty ;
+    rdfs:label "cancelled" ;
+    rdfs:domain :Visit ;
+    rdfs:range xsd:integer .
+
+:criticalFlag a owl:DatatypeProperty ;
+    rdfs:label "criticalFlag" ;
+    rdfs:domain :Report ;
+    rdfs:range xsd:integer .
+
+:department a owl:DatatypeProperty ;
+    rdfs:label "department" ;
+    rdfs:domain :Visit ;
+    rdfs:range xsd:string .
+
+:deviceCode a owl:DatatypeProperty ;
+    rdfs:label "deviceCode" ;
+    rdfs:domain :Study ;
+    rdfs:range xsd:string .
+
+:examName a owl:DatatypeProperty ;
+    rdfs:label "examName" ;
+    rdfs:domain :Study ;
+    rdfs:range xsd:string .
+
+:examPartCode a owl:DatatypeProperty ;
+    rdfs:label "examPartCode" ;
+    rdfs:domain :Study ;
+    rdfs:range xsd:string .
+
+:feeItem a owl:DatatypeProperty ;
+    rdfs:label "feeItem" ;
+    rdfs:domain :Feeline ;
+    rdfs:range xsd:string .
+
+:feeSerial a owl:DatatypeProperty ;
+    rdfs:label "feeSerial" ;
+    rdfs:domain :Feeline ;
+    rdfs:range xsd:string .
+
+:fixedProviderCode a owl:DatatypeProperty ;
+    rdfs:label "fixedProviderCode" ;
+    rdfs:domain :Hospital ;
+    rdfs:range xsd:string .
+
+:forApplication a owl:ObjectProperty ;
+    rdfs:label "forApplication" ;
+    rdfs:domain :Feeline ;
+    rdfs:range :Application .
+
+:forPatient a owl:ObjectProperty ;
+    rdfs:label "forPatient" ;
+    rdfs:domain :Visit ;
+    rdfs:range :Patient .
+
+:forapplicationKey a owl:DatatypeProperty ;
+    rdfs:label "forapplicationKey" ;
+    rdfs:domain :Feeline ;
+    rdfs:range xsd:string .
+
+:forpatientKey a owl:DatatypeProperty ;
+    rdfs:label "forpatientKey" ;
+    rdfs:domain :Visit ;
+    rdfs:range xsd:string .
+
+:hospitalName a owl:DatatypeProperty ;
+    rdfs:label "hospitalName" ;
+    rdfs:domain :Hospital ;
+    rdfs:range xsd:string .
+
+:imageCount a owl:DatatypeProperty ;
+    rdfs:label "imageCount" ;
+    rdfs:domain :Sery ;
+    rdfs:range xsd:integer .
+
+:imageTotal a owl:DatatypeProperty ;
+    rdfs:label "imageTotal" ;
+    rdfs:domain :Study ;
+    rdfs:range xsd:integer .
+
+:imagingSystem a owl:DatatypeProperty ;
+    rdfs:label "imagingSystem" ;
+    rdfs:domain :Study ;
+    rdfs:range xsd:string .
+
+:inVisit a owl:ObjectProperty ;
+    rdfs:label "inVisit" ;
+    rdfs:domain :Application ;
+    rdfs:range :Visit .
+
+:instanceIndex a owl:DatatypeProperty ;
+    rdfs:label "instanceIndex" ;
+    rdfs:domain :Storedimage ;
+    rdfs:range xsd:integer .
+
+:insured a owl:DatatypeProperty ;
+    rdfs:label "insured" ;
+    rdfs:domain :Settlement ;
+    rdfs:range xsd:integer .
+
+:invisitKey a owl:DatatypeProperty ;
+    rdfs:label "invisitKey" ;
+    rdfs:domain :Application ;
+    rdfs:range xsd:string .
+
+:lineCount a owl:DatatypeProperty ;
+    rdfs:label "lineCount" ;
+    rdfs:domain :Settlement ;
+    rdfs:range xsd:integer .
+
+:lineFen a owl:DatatypeProperty ;
+    rdfs:label "lineFen" ;
+    rdfs:domain :Feeline ;
+    rdfs:range xsd:integer .
+
+:localNumber a owl:DatatypeProperty ;
+    rdfs:label "localNumber" ;
+    rdfs:domain :Settlement ;
+    rdfs:range xsd:string .
+
+:modality a owl:DatatypeProperty ;
+    rdfs:label "modality" ;
+    rdfs:domain :Study ;
+    rdfs:range xsd:string .
+
+:name a owl:DatatypeProperty ;
+    rdfs:label "name" ;
+    rdfs:domain :Application,
+        :Feeline,
+        :Hospital,
+        :Patient,
+        :Refund,
+        :Report,
+        :Sery,
+        :Settlement,
+        :Storedimage,
+        :Study,
+        :Visit ;
+    rdfs:range xsd:string .
+
+:objectBytes a owl:DatatypeProperty ;
+    rdfs:label "objectBytes" ;
+    rdfs:domain :Storedimage ;
+    rdfs:range xsd:integer .
+
+:original a owl:ObjectProperty ;
+    rdfs:label "original" ;
+    rdfs:domain :Refund ;
+    rdfs:range :Settlement .
+
+:originalKey a owl:DatatypeProperty ;
+    rdfs:label "originalKey" ;
+    rdfs:domain :Refund ;
+    rdfs:range xsd:string .
+
+:priceFen a owl:DatatypeProperty ;
+    rdfs:label "priceFen" ;
+    rdfs:domain :Feeline ;
+    rdfs:range xsd:integer .
+
+:quantity a owl:DatatypeProperty ;
+    rdfs:label "quantity" ;
+    rdfs:domain :Feeline ;
+    rdfs:range xsd:integer .
+
+:recordedAt a owl:DatatypeProperty ;
+    rdfs:label "recordedAt" ;
+    rdfs:domain :Settlement ;
+    rdfs:range xsd:date .
+
+:registeredAt a owl:ObjectProperty ;
+    rdfs:label "registeredAt" ;
+    rdfs:domain :Patient ;
+    rdfs:range :Hospital .
+
+:registeredatKey a owl:DatatypeProperty ;
+    rdfs:label "registeredatKey" ;
+    rdfs:domain :Patient ;
+    rdfs:range xsd:string .
+
+:registrationNumber a owl:DatatypeProperty ;
+    rdfs:label "registrationNumber" ;
+    rdfs:domain :Visit ;
+    rdfs:range xsd:string .
+
+:reportStatus a owl:DatatypeProperty ;
+    rdfs:label "reportStatus" ;
+    rdfs:domain :Report ;
+    rdfs:range xsd:string .
+
+:reportingDoctorCode a owl:DatatypeProperty ;
+    rdfs:label "reportingDoctorCode" ;
+    rdfs:domain :Report ;
+    rdfs:range xsd:string .
+
+:reportsStudy a owl:ObjectProperty ;
+    rdfs:label "reportsStudy" ;
+    rdfs:domain :Report ;
+    rdfs:range :Study .
+
+:reportsstudyKey a owl:DatatypeProperty ;
+    rdfs:label "reportsstudyKey" ;
+    rdfs:domain :Report ;
+    rdfs:range xsd:string .
+
+:requestNumber a owl:DatatypeProperty ;
+    rdfs:label "requestNumber" ;
+    rdfs:domain :Application ;
+    rdfs:range xsd:string .
+
+:requestsStudy a owl:ObjectProperty ;
+    rdfs:label "requestsStudy" ;
+    rdfs:domain :Application ;
+    rdfs:range :Study .
+
+:requestsstudyKey a owl:DatatypeProperty ;
+    rdfs:label "requestsstudyKey" ;
+    rdfs:domain :Application ;
+    rdfs:range xsd:string .
+
+:resultId a owl:DatatypeProperty ;
+    rdfs:label "resultId" ;
+    rdfs:domain :Report ;
+    rdfs:range xsd:string .
+
+:reversal a owl:ObjectProperty ;
+    rdfs:label "reversal" ;
+    rdfs:domain :Refund ;
+    rdfs:range :Settlement .
+
+:reversalFlag a owl:DatatypeProperty ;
+    rdfs:label "reversalFlag" ;
+    rdfs:domain :Settlement ;
+    rdfs:range xsd:integer .
+
+:reversalKey a owl:DatatypeProperty ;
+    rdfs:label "reversalKey" ;
+    rdfs:domain :Refund ;
+    rdfs:range xsd:string .
+
+:reversesLine a owl:ObjectProperty ;
+    rdfs:label "reversesLine" ;
+    rdfs:domain :Feeline ;
+    rdfs:range :Feeline .
+
+:reverseslineKey a owl:DatatypeProperty ;
+    rdfs:label "reverseslineKey" ;
+    rdfs:domain :Feeline ;
+    rdfs:range xsd:string .
+
+:risNumber a owl:DatatypeProperty ;
+    rdfs:label "risNumber" ;
+    rdfs:domain :Study ;
+    rdfs:range xsd:string .
+
+:secondReviewTime a owl:DatatypeProperty ;
+    rdfs:label "secondReviewTime" ;
+    rdfs:domain :Report ;
+    rdfs:range xsd:string .
+
+:seriesNumber a owl:DatatypeProperty ;
+    rdfs:label "seriesNumber" ;
+    rdfs:domain :Sery ;
+    rdfs:range xsd:string .
+
+:seriesOf a owl:ObjectProperty ;
+    rdfs:label "seriesOf" ;
+    rdfs:domain :Series ;
+    rdfs:range :Study .
+
+:seriesofKey a owl:DatatypeProperty ;
+    rdfs:label "seriesofKey" ;
+    rdfs:domain :Sery ;
+    rdfs:range xsd:string .
+
+:settlesVisit a owl:ObjectProperty ;
+    rdfs:label "settlesVisit" ;
+    rdfs:domain :Settlement ;
+    rdfs:range :Visit .
+
+:settlesvisitKey a owl:DatatypeProperty ;
+    rdfs:label "settlesvisitKey" ;
+    rdfs:domain :Settlement ;
+    rdfs:range xsd:string .
+
+:source a owl:DatatypeProperty ;
+    rdfs:label "source" ;
+    rdfs:domain :Application,
+        :Feeline,
+        :Hospital,
+        :Patient,
+        :Refund,
+        :Report,
+        :Sery,
+        :Settlement,
+        :Storedimage,
+        :Study,
+        :Visit ;
+    rdfs:range xsd:string .
+
+:storedIn a owl:ObjectProperty ;
+    rdfs:label "storedIn" ;
+    rdfs:domain :Storedimage ;
+    rdfs:range :Series .
+
+:storedinKey a owl:DatatypeProperty ;
+    rdfs:label "storedinKey" ;
+    rdfs:domain :Storedimage ;
+    rdfs:range xsd:string .
+
+:totalFen a owl:DatatypeProperty ;
+    rdfs:label "totalFen" ;
+    rdfs:domain :Settlement ;
+    rdfs:range xsd:integer .
+
+:visitNumber a owl:DatatypeProperty ;
+    rdfs:label "visitNumber" ;
+    rdfs:domain :Visit ;
+    rdfs:range xsd:string .
+
+:Hospital a owl:Class ;
+    rdfs:label "Hospital" ;
+    rdfs:comment "Class representing hospital entities" .
+
+:Patient a owl:Class ;
+    rdfs:label "Patient" ;
+    rdfs:comment "Class representing patient entities" .
+
+:Sery a owl:Class ;
+    rdfs:label "Sery" ;
+    rdfs:comment "Class representing sery entities" .
+
+:Refund a owl:Class ;
+    rdfs:label "Refund" ;
+    rdfs:comment "Class representing refund entities" .
+
+:Storedimage a owl:Class ;
+    rdfs:label "Storedimage" ;
+    rdfs:comment "Class representing storedimage entities" .
+
+:Report a owl:Class ;
+    rdfs:label "Report" ;
+    rdfs:comment "Class representing report entities" .
+
+:Application a owl:Class ;
+    rdfs:label "Application" ;
+    rdfs:comment "Class representing application entities" .
+
+:Visit a owl:Class ;
+    rdfs:label "Visit" ;
+    rdfs:comment "Class representing visit entities" .
+
+:Study a owl:Class ;
+    rdfs:label "Study" ;
+    rdfs:comment "Class representing study entities" .
+
+:Feeline a owl:Class ;
+    rdfs:label "Feeline" ;
+    rdfs:comment "Class representing feeline entities" .
+
+:Settlement a owl:Class ;
+    rdfs:label "Settlement" ;
+    rdfs:comment "Class representing settlement entities" .
+

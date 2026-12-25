@@ -1,0 +1,35 @@
+{
+  "entities": {
+    "dwd_dp_apply_info": {
+      "key": "primary_key", "label": "影像申请",
+      "description": "申请唯一键来自卫健侧四列主键摘要。院内申请单号用于对接医保。",
+      "fields": {"primary_key":"申请主键","link_id":"检查键","organ_code":"机构代码","rpt_no":"申请单号","apply_dt":"申请时间","app_dpt_name":"申请科室"}
+    },
+    "dwd_dp_study_info": {
+      "key": "link_id", "label": "影像检查",
+      "description": "检查主键为 link_id。系统内 RIS 号不跨系统唯一。",
+      "fields": {"link_id":"检查键","organ_code":"机构代码","organ_name":"检查机构名称","chk_modality":"模态","proj_name":"项目名称","img_count":"总图像数","chk_dt":"检查时间"}
+    },
+    "dwd_dp_report_info": {
+      "key": "primary_key", "label": "检查报告",
+      "description": "保留报告身份和审核状态。二审字段可缺省。",
+      "fields": {"primary_key":"报告主键","link_id":"检查键","organ_code":"机构代码","rpt_dt":"报告时间","rv_dt":"审核时间","rv2_dt":"二审时间"}
+    },
+    "dwd_dp_series_info": {
+      "key": "primary_key", "label": "影像序列",
+      "description": "检查下的序列，使用四列主键摘要标识。",
+      "fields": {"primary_key":"序列主键","link_id":"检查键","organ_code":"机构代码","image_count":"序列张数"}
+    },
+    "dwd_dp_oss_image_info": {
+      "key": "object_key", "label": "影像存储对象",
+      "description": "仅使用 OSS 元数据。",
+      "fields": {"object_key":"对象主键","series_key":"序列键","object_size":"文件字节数","instance_num":"图像序号"}
+    }
+  },
+  "relations": {
+    "fk_report_study": {"from":"dwd_dp_report_info","to":"dwd_dp_study_info","keys":[["organ_code","organ_code"],["link_id","link_id"]],"label":"报告对应检查"},
+    "fk_apply_study": {"from":"dwd_dp_apply_info","to":"dwd_dp_study_info","keys":[["organ_code","organ_code"],["link_id","link_id"]],"label":"申请的检查"},
+    "fk_series_study": {"from":"dwd_dp_series_info","to":"dwd_dp_study_info","keys":[["organ_code","organ_code"],["link_id","link_id"]],"label":"序列所属检查"},
+    "fk_image_series": {"from":"dwd_dp_oss_image_info","to":"dwd_dp_series_info","keys":[["series_key","primary_key"]],"label":"对象所属序列"}
+  }
+}

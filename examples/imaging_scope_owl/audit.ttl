@@ -1,0 +1,16 @@
+@prefix i: <https://example.org/imaging/ontology/> .
+@prefix a: <https://example.org/imaging/audit/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# 任一来源即可入选。两个来源同时命中时优先。
+a:RefundedStudy rdfs:subClassOf a:InScopeStudy .
+a:ReviewedStudy rdfs:subClassOf a:InScopeStudy .
+a:PriorityStudy owl:intersectionOf ( a:RefundedStudy a:ReviewedStudy ) .
+
+i:Report rdfs:subClassOf a:Material .
+i:reportsStudy rdfs:subPropertyOf a:aboutStudy .
+a:ReviewItem owl:intersectionOf ( a:Material
+    [ a owl:Restriction ; owl:onProperty a:aboutStudy ; owl:someValuesFrom a:InScopeStudy ] ) .
+a:PriorityItem owl:intersectionOf ( a:ReviewItem
+    [ a owl:Restriction ; owl:onProperty a:aboutStudy ; owl:someValuesFrom a:PriorityStudy ] ) .

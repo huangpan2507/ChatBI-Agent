@@ -1,0 +1,7 @@
+@prefix i: <https://example.org/imaging/ontology/> .
+@prefix a: <https://example.org/imaging/audit/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# 稽核部门的通用约束，独立于任何具体设备或免复核方案。
+a:PriorityItem owl:disjointWith a:ExemptItem .

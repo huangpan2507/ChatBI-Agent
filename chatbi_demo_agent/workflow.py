@@ -10,6 +10,8 @@ from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel
 
 from .config import DemoAgentConfig
+from .imaging_routes import ImagingRun, Request, classify, ontology
+from .imaging_model import ImagingPlanner
 from .mcp_adapter import SupersetMcpAdapter
 from .models import (
     ChartPlan,
@@ -48,6 +50,12 @@ from .tool_contract import (
 
 class WorkflowState(TypedDict, total=False):
     user_request: str
+    explore: bool
+    evidence_view: str | None
+    imaging_request: Request
+    planner: ImagingPlanner
+    route: str
+    steps: list[dict[str, Any]]
     adapter: SupersetMcpAdapter
     tool_profile: str
     intent: UserIntent
@@ -88,21 +96,23 @@ class DemoAgentWorkflow:
             use_responses_api=config.openai_use_responses_api,
             store=config.openai_store,
             temperature=0,
-        )
+        ) if config.openai_api_key else None
 
-    async def run(self, user_request: str) -> DemoAgentResult:
-        adapter = await SupersetMcpAdapter.create(self._config)
+    async def run(self, user_request: str, *, explore: bool = False, evidence_view: str | None = None) -> DemoAgentResult:
         graph = self._build_graph().compile()
         state = await graph.ainvoke(
             {
                 "user_request": user_request,
-                "adapter": adapter,
+                "explore": explore,
+                "evidence_view": evidence_view,
                 "tool_profile": self._tool_profile.name,
                 "tool_traces": [],
             }
         )
         return DemoAgentResult(
             flow_mode=self._tool_profile.name,
+            route=state.get("route"),
+            steps=state.get("steps", []),
             dataset=self._result_dataset(state),
             sql_plan=state.get("sql_plan"),
             sql_preview=state.get("sql_preview", {}),
@@ -116,6 +126,11 @@ class DemoAgentWorkflow:
 
     def _build_graph(self) -> StateGraph:
         graph = StateGraph(WorkflowState)
+        graph.add_node("route_request", self._route_request)
+        routes = ("knowledge", "query", "reasoning", "report")
+        for route in routes:
+            graph.add_node(route, self._imaging_task)
+            graph.add_edge(route, END)
         graph.add_node("parse_request", self._parse_request)
         graph.add_node("discover_datasets", self._discover_datasets)
         graph.add_node("choose_dataset", self._choose_dataset)
@@ -129,7 +144,9 @@ class DemoAgentWorkflow:
         graph.add_node("publish_assets", self._publish_assets)
         graph.add_node("finalize", self._finalize)
 
-        graph.add_edge(START, "parse_request")
+        graph.add_edge(START, "route_request")
+        graph.add_conditional_edges("route_request", self._after_routing,
+                                    {key: key for key in (*routes, "parse_request", END)})
         # Route by mode: custom_sql skips dataset discovery and builds a virtual dataset.
         graph.add_conditional_edges(
             "parse_request",
@@ -173,6 +190,47 @@ class DemoAgentWorkflow:
         graph.add_edge("publish_assets", "finalize")
         graph.add_edge("finalize", END)
         return graph
+
+    async def _route_request(self, state: WorkflowState) -> WorkflowState:
+        if state.get("evidence_view"):
+            from data_agent.evidence import answer
+            return answer(state["user_request"], self._config.data_agent_release, state["evidence_view"])
+        if state.get("explore"):
+            from .imaging_explore import explore
+            return await explore(state["user_request"], self._config, self._invoke_json_model)
+        if self._config.data_agent_database:
+            from data_agent.live import run
+            return await run(state["user_request"], self._config, self._invoke_json_model)
+        if self._llm is not None and self._config.imaging_database_id is not None:
+            planner = ImagingPlanner(ontology(), self._invoke_json_model)
+            try:
+                intent = await planner.intent(state["user_request"])
+            except ValueError as exc:
+                return {"outcome": "error", "steps": planner.steps, "final_message": str(exc)}
+            if intent.route != "generic":
+                request = Request(intent.route, tuple(intent.metrics), intent.hospital, intent.dashboard,
+                                  intent.chart, intent.clarify)
+                return {"imaging_request": request, "planner": planner, "steps": planner.steps}
+            if not self._config.superset_mcp_url:
+                return {"outcome": "error", "steps": planner.steps, "final_message": "请配置 SUPERSET_MCP_URL。"}
+            return {"adapter": await SupersetMcpAdapter.create(self._config), "steps": planner.steps}
+        request = classify(state["user_request"])
+        if request is not None:
+            return {"imaging_request": request}
+        if self._llm is None or not self._config.superset_mcp_url:
+            return {"outcome": "needs_clarification",
+                    "final_message": "此问题超出已配置的医保口径。通用 BI 查询需要 OPENAI_API_KEY 和 SUPERSET_MCP_URL。"}
+        return {"adapter": await SupersetMcpAdapter.create(self._config)}
+
+    def _after_routing(self, state: WorkflowState) -> str:
+        if "final_message" in state:
+            return END
+        request = state.get("imaging_request")
+        return request.route if request else "parse_request"
+
+    async def _imaging_task(self, state: WorkflowState) -> WorkflowState:
+        task = ImagingRun(self._config, state["imaging_request"], state["user_request"], state.get("planner"))
+        return await task.run()
 
     def _route_after_parse(self, state: WorkflowState) -> str:
         if state.get("stop_reason"):
@@ -318,6 +376,16 @@ schema "{schema_name}" 下的表清单：
             if fix_clarifications:
                 out["filter_clarifications"] = fix_clarifications
             return out
+
+        # A read-only preview must not register a virtual dataset.
+        if self._config.read_only:
+            return {
+                "sql_plan": SqlPlan(sql=vds_plan.sql, title=vds_plan.dataset_name,
+                                    limit=self._config.preview_limit, reason=vds_plan.reason),
+                "sql_preview": sql_preview, "tool_traces": traces,
+                "dataset_detail": {"table_name": vds_plan.dataset_name,
+                                   "columns": sql_preview.get("columns", [])},
+            }
 
         # --- 4. create the virtual dataset ----------------------------------
         # Append a short unique suffix so re-runs don't collide on dataset name.
@@ -1385,24 +1453,35 @@ SQL 预览返回：
     def _to_pretty_json(value: Any) -> str:
         return json.dumps(value, ensure_ascii=False, indent=2, default=str)
 
-    async def _invoke_json_model(self, schema: type[ModelT], prompt: str) -> ModelT:
+    async def _invoke_json_model(self, schema: type[ModelT], prompt: str, *,
+                                 steps: list | None = None, label: str = "") -> ModelT:
         schema_json = json.dumps(schema.model_json_schema(), ensure_ascii=False, indent=2)
         errors: list[str] = []
         for attempt in range(3):
-            response = await self._llm.ainvoke(
-                "\n\n".join(
-                    part
-                    for part in [
-                        prompt,
-                        "只返回一个 JSON 对象，不要使用 Markdown 代码块，不要添加额外说明。",
-                        f"JSON schema:\n{schema_json}",
-                        "上一次输出为空或不合法；这一次请只输出一个合法 JSON 对象。" if attempt else "",
-                    ]
-                    if part
-                )
-            )
+            message = "\n\n".join(part for part in [
+                prompt,
+                "只返回一个 JSON 对象，不要使用 Markdown 代码块，不要添加额外说明。",
+                f"JSON schema:\n{schema_json}",
+                "上一次输出为空或不合法；这一次请只输出一个合法 JSON 对象。" if attempt else "",
+            ] if part)
+            output = {}
+            if steps is not None:
+                steps.append({"step": "LLM · " + label + (f"（重试 {attempt}）" if attempt else ""),
+                              "input": {"model": self._config.openai_model, "prompt": message}, "output": output})
+            try:
+                response = await self._llm.ainvoke(message)
+            except Exception as exc:
+                if steps is None:
+                    raise
+                output["error"] = type(exc).__name__
+                raise ValueError(f"模型调用失败（{type(exc).__name__}），已停止本次任务。") from exc
             raw_text = self._message_text(response.content)
+            if steps is not None:
+                meta = getattr(response, "response_metadata", {}) or {}
+                output.update(response=raw_text, model=meta.get("model_name") or self._config.openai_model,
+                              usage=getattr(response, "usage_metadata", None) or {})
             if not raw_text.strip():
+                output["error"] = "empty response"
                 errors.append("empty response")
                 continue
             try:
@@ -1412,7 +1491,10 @@ SQL 预览返回：
                 )
                 return schema.model_validate(payload)
             except Exception as exc:
+                output["error"] = type(exc).__name__
                 errors.append(f"{type(exc).__name__}: {exc}")
+        if steps is not None:
+            raise ValueError(f"{label}未能返回符合约定的 JSON，已停止本次任务。")
         raise ValueError(f"Failed to parse {schema.__name__} after retries: {' | '.join(errors)}")
 
     @staticmethod

@@ -1,0 +1,5 @@
+PREFIX a: <https://example.org/imaging/audit/>
+SELECT DISTINCT ?study ?item ?priority WHERE {
+  ?item a a:ReviewItem ; a:aboutStudy ?study .
+  BIND(EXISTS { ?item a a:PriorityItem } AS ?priority)
+}

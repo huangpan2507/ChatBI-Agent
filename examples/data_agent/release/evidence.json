@@ -1,0 +1,328 @@
+{
+  "case": "R12320411467389527W_2026061061000101",
+  "policy": "单行部分冲退教学规则 v1，未获生产审批",
+  "rules": [
+    {
+      "rule_id": "F1",
+      "name": "部分冲退行已配平",
+      "conditions": [
+        "partial(R)",
+        "offset(R)"
+      ],
+      "conclusion": "balanced(R)"
+    },
+    {
+      "rule_id": "I1",
+      "name": "部分冲退已定位到检查",
+      "conditions": [
+        "balanced(R)",
+        "study(R)"
+      ],
+      "conclusion": "traced(R)"
+    }
+  ],
+  "supports": [
+    {
+      "source": "R12320411467389527W_2026061061000101",
+      "target": "12320411467389527W_HIS1_2026061061000101",
+      "type": "header",
+      "valid_from": "2026-06-10T13:29:50+08:00",
+      "recorded_at": "2026-06-10T13:30:06.370000+08:00",
+      "metadata": {
+        "keys": [
+          "R12320411467389527W_2026061061000101",
+          "12320411467389527W_HIS1_2026061061000100",
+          "12320411467389527W_HIS1_2026061061000101"
+        ],
+        "citation": "原单 2026061061000100 合计 27000 分，冲退单 2026061061000101 合计 -8000 分。",
+        "truth_maintenance": {
+          "support_id": "header",
+          "fact": "partial(R)"
+        }
+      }
+    },
+    {
+      "source": "R12320411467389527W_2026061061000101",
+      "target": "12320411467389527W_HIS1_3204220260610150001012",
+      "type": "line",
+      "valid_from": "2026-06-10T13:29:50+08:00",
+      "recorded_at": "2026-06-10T13:30:06.370000+08:00",
+      "metadata": {
+        "keys": [
+          "12320411467389527W_HIS1_2026061061000100",
+          "12320411467389527W_HIS1_2026061061000101",
+          "12320411467389527W_HIS1_3204220260610150001002",
+          "6b67f1c105266c558aeae55c67efac18",
+          "12320411467389527W_HIS1_3204220260610150001012"
+        ],
+        "citation": "明细 3204220260610150001012 冲销 3204220260610150001002，项目 X线摄影成像，数量 -2，单价 4000 分。",
+        "truth_maintenance": {
+          "support_id": "line",
+          "fact": "offset(R)"
+        }
+      }
+    },
+    {
+      "source": "R12320411467389527W_2026061061000101",
+      "target": "0b05c8a072117035255c45abf41d592c",
+      "type": "exam",
+      "valid_from": "2026-06-10T14:50:50+08:00",
+      "recorded_at": "2026-06-10T15:01:43+08:00",
+      "metadata": {
+        "keys": [
+          "12320411467389527W_HIS1_3204220260610150001012",
+          "6b67f1c105266c558aeae55c67efac18",
+          "0b05c8a072117035255c45abf41d592c"
+        ],
+        "citation": "申请 jz26061000102 对应检查 0b05c8a072117035255c45abf41d592c，项目 DR右髋关节正侧位。",
+        "truth_maintenance": {
+          "support_id": "exam",
+          "fact": "study(R)"
+        }
+      }
+    }
+  ],
+  "proof": [
+    {
+      "fact": "balanced(R)",
+      "active": true,
+      "explicit_support_ids": [],
+      "derivations": [
+        {
+          "rule_id": "F1",
+          "conclusion": "balanced(R)",
+          "premises": [
+            "partial(R)",
+            "offset(R)"
+          ],
+          "bindings": []
+        }
+      ]
+    },
+    {
+      "fact": "offset(R)",
+      "active": true,
+      "explicit_support_ids": [
+        "line"
+      ],
+      "derivations": []
+    },
+    {
+      "fact": "partial(R)",
+      "active": true,
+      "explicit_support_ids": [
+        "header"
+      ],
+      "derivations": []
+    },
+    {
+      "fact": "study(R)",
+      "active": true,
+      "explicit_support_ids": [
+        "exam"
+      ],
+      "derivations": []
+    },
+    {
+      "fact": "traced(R)",
+      "active": true,
+      "explicit_support_ids": [],
+      "derivations": [
+        {
+          "rule_id": "I1",
+          "conclusion": "traced(R)",
+          "premises": [
+            "balanced(R)",
+            "study(R)"
+          ],
+          "bindings": []
+        }
+      ]
+    }
+  ],
+  "valid_at": "2026-06-10T14:50:50+08:00",
+  "known_at": "2026-06-10T15:01:43+08:00",
+  "facts": [
+    "balanced(R)",
+    "offset(R)",
+    "partial(R)",
+    "study(R)",
+    "traced(R)"
+  ],
+  "context": "[b1] 本次为部分冲退，对应原费用行与冲退行配平。 (sources: [c1], [c2])\n\n[b2] 该冲退行可以经申请定位到检查。 (sources: [c2], [c3])\n\nSources:\n[c1] 原单 2026061061000100 合计 27000 分，冲退单 2026061061000101 合计 -8000 分。\n[c2] 明细 3204220260610150001012 冲销 3204220260610150001002，项目 X线摄影成像，数量 -2，单价 4000 分。\n[c3] 申请 jz26061000102 对应检查 0b05c8a072117035255c45abf41d592c，项目 DR右髋关节正侧位。",
+  "citations": [
+    {
+      "label": "c1",
+      "artifact_id": "header",
+      "content": "原单 2026061061000100 合计 27000 分，冲退单 2026061061000101 合计 -8000 分。",
+      "support_ids": [
+        "header"
+      ]
+    },
+    {
+      "label": "c2",
+      "artifact_id": "line",
+      "content": "明细 3204220260610150001012 冲销 3204220260610150001002，项目 X线摄影成像，数量 -2，单价 4000 分。",
+      "support_ids": [
+        "line"
+      ]
+    },
+    {
+      "label": "c3",
+      "artifact_id": "exam",
+      "content": "申请 jz26061000102 对应检查 0b05c8a072117035255c45abf41d592c，项目 DR右髋关节正侧位。",
+      "support_ids": [
+        "exam"
+      ]
+    }
+  ],
+  "excluded": [],
+  "history": {
+    "before_exam": {
+      "valid_at": "2026-06-10T13:29:50+08:00",
+      "known_at": "2026-06-10T15:01:43+08:00",
+      "facts": [
+        "balanced(R)",
+        "offset(R)",
+        "partial(R)"
+      ],
+      "context": "[b1] 本次为部分冲退，对应原费用行与冲退行配平。 (sources: [c1], [c2])\n\nSources:\n[c1] 原单 2026061061000100 合计 27000 分，冲退单 2026061061000101 合计 -8000 分。\n[c2] 明细 3204220260610150001012 冲销 3204220260610150001002，项目 X线摄影成像，数量 -2，单价 4000 分。",
+      "citations": [
+        {
+          "label": "c1",
+          "artifact_id": "header",
+          "content": "原单 2026061061000100 合计 27000 分，冲退单 2026061061000101 合计 -8000 分。",
+          "support_ids": [
+            "header"
+          ]
+        },
+        {
+          "label": "c2",
+          "artifact_id": "line",
+          "content": "明细 3204220260610150001012 冲销 3204220260610150001002，项目 X线摄影成像，数量 -2，单价 4000 分。",
+          "support_ids": [
+            "line"
+          ]
+        }
+      ],
+      "excluded": [
+        {
+          "object_id": "imaging",
+          "reason": "missing_fact"
+        }
+      ]
+    },
+    "before_ingest": {
+      "valid_at": "2026-06-10T14:50:50+08:00",
+      "known_at": "2026-06-10T15:01:42.999999+08:00",
+      "facts": [
+        "balanced(R)",
+        "offset(R)",
+        "partial(R)"
+      ],
+      "context": "[b1] 本次为部分冲退，对应原费用行与冲退行配平。 (sources: [c1], [c2])\n\nSources:\n[c1] 原单 2026061061000100 合计 27000 分，冲退单 2026061061000101 合计 -8000 分。\n[c2] 明细 3204220260610150001012 冲销 3204220260610150001002，项目 X线摄影成像，数量 -2，单价 4000 分。",
+      "citations": [
+        {
+          "label": "c1",
+          "artifact_id": "header",
+          "content": "原单 2026061061000100 合计 27000 分，冲退单 2026061061000101 合计 -8000 分。",
+          "support_ids": [
+            "header"
+          ]
+        },
+        {
+          "label": "c2",
+          "artifact_id": "line",
+          "content": "明细 3204220260610150001012 冲销 3204220260610150001002，项目 X线摄影成像，数量 -2，单价 4000 分。",
+          "support_ids": [
+            "line"
+          ]
+        }
+      ],
+      "excluded": [
+        {
+          "object_id": "imaging",
+          "reason": "missing_fact"
+        }
+      ]
+    },
+    "as_known_then": {
+      "valid_at": "2026-06-10T14:50:50+08:00",
+      "known_at": "2026-06-10T15:01:43+08:00",
+      "facts": [
+        "balanced(R)",
+        "offset(R)",
+        "partial(R)",
+        "study(R)",
+        "traced(R)"
+      ],
+      "context": "[b1] 本次为部分冲退，对应原费用行与冲退行配平。 (sources: [c1], [c2])\n\n[b2] 该冲退行可以经申请定位到检查。 (sources: [c2], [c3])\n\nSources:\n[c1] 原单 2026061061000100 合计 27000 分，冲退单 2026061061000101 合计 -8000 分。\n[c2] 明细 3204220260610150001012 冲销 3204220260610150001002，项目 X线摄影成像，数量 -2，单价 4000 分。\n[c3] 申请 jz26061000102 对应检查 0b05c8a072117035255c45abf41d592c，项目 DR右髋关节正侧位。",
+      "citations": [
+        {
+          "label": "c1",
+          "artifact_id": "header",
+          "content": "原单 2026061061000100 合计 27000 分，冲退单 2026061061000101 合计 -8000 分。",
+          "support_ids": [
+            "header"
+          ]
+        },
+        {
+          "label": "c2",
+          "artifact_id": "line",
+          "content": "明细 3204220260610150001012 冲销 3204220260610150001002，项目 X线摄影成像，数量 -2，单价 4000 分。",
+          "support_ids": [
+            "line"
+          ]
+        },
+        {
+          "label": "c3",
+          "artifact_id": "exam",
+          "content": "申请 jz26061000102 对应检查 0b05c8a072117035255c45abf41d592c，项目 DR右髋关节正侧位。",
+          "support_ids": [
+            "exam"
+          ]
+        }
+      ],
+      "excluded": []
+    }
+  },
+  "events": [
+    {
+      "event": "入库",
+      "added": [
+        "balanced(R)",
+        "offset(R)",
+        "partial(R)",
+        "study(R)",
+        "traced(R)"
+      ]
+    },
+    {
+      "event": "模拟迟到更正",
+      "retracted": "line",
+      "removed": [
+        "balanced(R)",
+        "offset(R)",
+        "traced(R)"
+      ],
+      "valid_at": "2026-06-10T14:50:50+08:00",
+      "known_at": "2026-06-10T15:06:43+08:00",
+      "facts": [
+        "partial(R)",
+        "study(R)"
+      ],
+      "context": "",
+      "citations": [],
+      "excluded": [
+        {
+          "object_id": "finance",
+          "reason": "missing_fact"
+        },
+        {
+          "object_id": "imaging",
+          "reason": "missing_fact"
+        }
+      ]
+    }
+  ]
+}

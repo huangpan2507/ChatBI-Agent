@@ -165,6 +165,8 @@ class ToolTrace(BaseModel):
 
 class DemoAgentResult(BaseModel):
     flow_mode: str
+    route: Literal["knowledge", "query", "reasoning", "report", "explore"] | None = None
+    steps: list[dict[str, Any]] = Field(default_factory=list)
     # Machine-readable status for --json consumers. final_message stays the
     # human-facing (friendly, Chinese) text.
     outcome: str = "success"  # success | no_data | not_a_report | error

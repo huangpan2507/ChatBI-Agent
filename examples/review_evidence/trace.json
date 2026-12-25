@@ -1,0 +1,966 @@
+{
+  "rows": {
+    "pair": {
+      "organ_code": "12320411467389527W",
+      "organ_name": "常州明澜医院",
+      "system_id": "HIS1",
+      "setl_hos_id": "2026061061000101",
+      "init_setl_hos_id": "2026061061000100",
+      "refund": "3204220260610150001012",
+      "original": "3204220260610150001002",
+      "refund_apply": "jz26061000102",
+      "original_apply": "jz26061000102",
+      "hilist_name": "X线摄影成像",
+      "cnt": -2,
+      "old_cnt": 2,
+      "pric": 40,
+      "amount": -80,
+      "old_amount": 80,
+      "matched": 1
+    },
+    "direct": {
+      "rpt_no": "jz26061000102",
+      "link_id": "0b05c8a072117035255c45abf41d592c",
+      "proj_name": "DR右髋关节正侧位",
+      "system_id": "pacs1",
+      "ris_study_id": "36170010",
+      "img_count": "2"
+    },
+    "via_old": {
+      "rpt_no": "jz26061000102",
+      "link_id": "0b05c8a072117035255c45abf41d592c",
+      "proj_name": "DR右髋关节正侧位",
+      "system_id": "pacs1",
+      "ris_study_id": "36170010",
+      "img_count": "2"
+    },
+    "reports": [
+      {
+        "source": "emr",
+        "result_id": "BG202606101002782"
+      },
+      {
+        "source": "yb",
+        "result_id": "BG202606101002782"
+      }
+    ],
+    "images": [
+      {
+        "pacs_series_id": "10021021",
+        "series_description": "HIP AP",
+        "image_count": "1",
+        "object_key": "6e761628a6c3eb47e5c46b8de6c0e7be",
+        "object_size": 15002998
+      },
+      {
+        "pacs_series_id": "10021022",
+        "series_description": "HIP LAT",
+        "image_count": "1",
+        "object_key": "6148ca470b388510fd2c49de248ba625",
+        "object_size": 15003274
+      }
+    ]
+  },
+  "steps": [
+    {
+      "stage": "T0",
+      "version": 1,
+      "add": {
+        "pair": "matched(F1012, F1002)",
+        "org": "refundAt(F1012, ML)",
+        "direct": "lineStudy(F1012, DR)",
+        "via_old": "lineStudy(F1002, DR)",
+        "views": "requiredViews(DR, AP, LAT)",
+        "ap": "listed(AP)",
+        "lat": "listed(LAT)",
+        "emr": "reportIndex(DR, BG202606101002782)",
+        "yb": "reportIndex(DR, BG202606101002782)"
+      },
+      "withdraw": [],
+      "removed_supports": {},
+      "added": [
+        "imagesFor(F1012, DR)",
+        "imagesIndexed(DR)",
+        "indexReady(F1012)",
+        "lineStudy(F1002, DR)",
+        "lineStudy(F1012, DR)",
+        "listed(AP)",
+        "listed(LAT)",
+        "located(F1012, DR)",
+        "matched(F1012, F1002)",
+        "refundAt(F1012, ML)",
+        "reportFor(F1012, DR, BG202606101002782)",
+        "reportIndex(DR, BG202606101002782)",
+        "requiredViews(DR, AP, LAT)",
+        "reviewQueue(ML, F1012)"
+      ],
+      "removed": [],
+      "sources": {
+        "lineStudy(F1002, DR)": [
+          "via_old"
+        ],
+        "lineStudy(F1012, DR)": [
+          "direct"
+        ],
+        "listed(AP)": [
+          "ap"
+        ],
+        "listed(LAT)": [
+          "lat"
+        ],
+        "matched(F1012, F1002)": [
+          "pair"
+        ],
+        "refundAt(F1012, ML)": [
+          "org"
+        ],
+        "reportIndex(DR, BG202606101002782)": [
+          "emr",
+          "yb"
+        ],
+        "requiredViews(DR, AP, LAT)": [
+          "views"
+        ]
+      },
+      "derivations": {
+        "imagesFor(F1012, DR)": [
+          [
+            "R5",
+            [
+              "located(F1012, DR)",
+              "imagesIndexed(DR)"
+            ]
+          ]
+        ],
+        "imagesIndexed(DR)": [
+          [
+            "R4",
+            [
+              "requiredViews(DR, AP, LAT)",
+              "listed(AP)",
+              "listed(LAT)"
+            ]
+          ]
+        ],
+        "indexReady(F1012)": [
+          [
+            "R6",
+            [
+              "reportFor(F1012, DR, BG202606101002782)",
+              "imagesFor(F1012, DR)"
+            ]
+          ]
+        ],
+        "located(F1012, DR)": [
+          [
+            "R1",
+            [
+              "matched(F1012, F1002)",
+              "lineStudy(F1012, DR)"
+            ]
+          ],
+          [
+            "R2",
+            [
+              "matched(F1012, F1002)",
+              "lineStudy(F1002, DR)"
+            ]
+          ]
+        ],
+        "reportFor(F1012, DR, BG202606101002782)": [
+          [
+            "R3",
+            [
+              "located(F1012, DR)",
+              "reportIndex(DR, BG202606101002782)"
+            ]
+          ]
+        ],
+        "reviewQueue(ML, F1012)": [
+          [
+            "R7",
+            [
+              "indexReady(F1012)",
+              "refundAt(F1012, ML)"
+            ]
+          ]
+        ]
+      },
+      "queued": true,
+      "python_queued": true
+    },
+    {
+      "stage": "T1",
+      "version": 2,
+      "add": {},
+      "withdraw": [
+        "yb"
+      ],
+      "removed_supports": {
+        "yb": "reportIndex(DR, BG202606101002782)"
+      },
+      "added": [],
+      "removed": [],
+      "sources": {
+        "lineStudy(F1002, DR)": [
+          "via_old"
+        ],
+        "lineStudy(F1012, DR)": [
+          "direct"
+        ],
+        "listed(AP)": [
+          "ap"
+        ],
+        "listed(LAT)": [
+          "lat"
+        ],
+        "matched(F1012, F1002)": [
+          "pair"
+        ],
+        "refundAt(F1012, ML)": [
+          "org"
+        ],
+        "reportIndex(DR, BG202606101002782)": [
+          "emr"
+        ],
+        "requiredViews(DR, AP, LAT)": [
+          "views"
+        ]
+      },
+      "derivations": {
+        "imagesFor(F1012, DR)": [
+          [
+            "R5",
+            [
+              "located(F1012, DR)",
+              "imagesIndexed(DR)"
+            ]
+          ]
+        ],
+        "imagesIndexed(DR)": [
+          [
+            "R4",
+            [
+              "requiredViews(DR, AP, LAT)",
+              "listed(AP)",
+              "listed(LAT)"
+            ]
+          ]
+        ],
+        "indexReady(F1012)": [
+          [
+            "R6",
+            [
+              "reportFor(F1012, DR, BG202606101002782)",
+              "imagesFor(F1012, DR)"
+            ]
+          ]
+        ],
+        "located(F1012, DR)": [
+          [
+            "R1",
+            [
+              "matched(F1012, F1002)",
+              "lineStudy(F1012, DR)"
+            ]
+          ],
+          [
+            "R2",
+            [
+              "matched(F1012, F1002)",
+              "lineStudy(F1002, DR)"
+            ]
+          ]
+        ],
+        "reportFor(F1012, DR, BG202606101002782)": [
+          [
+            "R3",
+            [
+              "located(F1012, DR)",
+              "reportIndex(DR, BG202606101002782)"
+            ]
+          ]
+        ],
+        "reviewQueue(ML, F1012)": [
+          [
+            "R7",
+            [
+              "indexReady(F1012)",
+              "refundAt(F1012, ML)"
+            ]
+          ]
+        ]
+      },
+      "queued": true,
+      "python_queued": true
+    },
+    {
+      "stage": "T2",
+      "version": 3,
+      "add": {},
+      "withdraw": [
+        "direct"
+      ],
+      "removed_supports": {
+        "direct": "lineStudy(F1012, DR)"
+      },
+      "added": [],
+      "removed": [
+        "lineStudy(F1012, DR)"
+      ],
+      "sources": {
+        "lineStudy(F1002, DR)": [
+          "via_old"
+        ],
+        "listed(AP)": [
+          "ap"
+        ],
+        "listed(LAT)": [
+          "lat"
+        ],
+        "matched(F1012, F1002)": [
+          "pair"
+        ],
+        "refundAt(F1012, ML)": [
+          "org"
+        ],
+        "reportIndex(DR, BG202606101002782)": [
+          "emr"
+        ],
+        "requiredViews(DR, AP, LAT)": [
+          "views"
+        ]
+      },
+      "derivations": {
+        "imagesFor(F1012, DR)": [
+          [
+            "R5",
+            [
+              "located(F1012, DR)",
+              "imagesIndexed(DR)"
+            ]
+          ]
+        ],
+        "imagesIndexed(DR)": [
+          [
+            "R4",
+            [
+              "requiredViews(DR, AP, LAT)",
+              "listed(AP)",
+              "listed(LAT)"
+            ]
+          ]
+        ],
+        "indexReady(F1012)": [
+          [
+            "R6",
+            [
+              "reportFor(F1012, DR, BG202606101002782)",
+              "imagesFor(F1012, DR)"
+            ]
+          ]
+        ],
+        "located(F1012, DR)": [
+          [
+            "R2",
+            [
+              "matched(F1012, F1002)",
+              "lineStudy(F1002, DR)"
+            ]
+          ]
+        ],
+        "reportFor(F1012, DR, BG202606101002782)": [
+          [
+            "R3",
+            [
+              "located(F1012, DR)",
+              "reportIndex(DR, BG202606101002782)"
+            ]
+          ]
+        ],
+        "reviewQueue(ML, F1012)": [
+          [
+            "R7",
+            [
+              "indexReady(F1012)",
+              "refundAt(F1012, ML)"
+            ]
+          ]
+        ]
+      },
+      "queued": true,
+      "python_queued": true
+    },
+    {
+      "stage": "T3",
+      "version": 4,
+      "add": {},
+      "withdraw": [
+        "emr"
+      ],
+      "removed_supports": {
+        "emr": "reportIndex(DR, BG202606101002782)"
+      },
+      "added": [],
+      "removed": [
+        "indexReady(F1012)",
+        "reportFor(F1012, DR, BG202606101002782)",
+        "reportIndex(DR, BG202606101002782)",
+        "reviewQueue(ML, F1012)"
+      ],
+      "sources": {
+        "lineStudy(F1002, DR)": [
+          "via_old"
+        ],
+        "listed(AP)": [
+          "ap"
+        ],
+        "listed(LAT)": [
+          "lat"
+        ],
+        "matched(F1012, F1002)": [
+          "pair"
+        ],
+        "refundAt(F1012, ML)": [
+          "org"
+        ],
+        "requiredViews(DR, AP, LAT)": [
+          "views"
+        ]
+      },
+      "derivations": {
+        "imagesFor(F1012, DR)": [
+          [
+            "R5",
+            [
+              "located(F1012, DR)",
+              "imagesIndexed(DR)"
+            ]
+          ]
+        ],
+        "imagesIndexed(DR)": [
+          [
+            "R4",
+            [
+              "requiredViews(DR, AP, LAT)",
+              "listed(AP)",
+              "listed(LAT)"
+            ]
+          ]
+        ],
+        "located(F1012, DR)": [
+          [
+            "R2",
+            [
+              "matched(F1012, F1002)",
+              "lineStudy(F1002, DR)"
+            ]
+          ]
+        ]
+      },
+      "queued": false,
+      "python_queued": false
+    },
+    {
+      "stage": "T4",
+      "version": 5,
+      "add": {},
+      "withdraw": [
+        "lat"
+      ],
+      "removed_supports": {
+        "lat": "listed(LAT)"
+      },
+      "added": [],
+      "removed": [
+        "imagesFor(F1012, DR)",
+        "imagesIndexed(DR)",
+        "listed(LAT)"
+      ],
+      "sources": {
+        "lineStudy(F1002, DR)": [
+          "via_old"
+        ],
+        "listed(AP)": [
+          "ap"
+        ],
+        "matched(F1012, F1002)": [
+          "pair"
+        ],
+        "refundAt(F1012, ML)": [
+          "org"
+        ],
+        "requiredViews(DR, AP, LAT)": [
+          "views"
+        ]
+      },
+      "derivations": {
+        "located(F1012, DR)": [
+          [
+            "R2",
+            [
+              "matched(F1012, F1002)",
+              "lineStudy(F1002, DR)"
+            ]
+          ]
+        ]
+      },
+      "queued": false,
+      "python_queued": false
+    },
+    {
+      "stage": "T5",
+      "version": 6,
+      "add": {
+        "yb.v2": "reportIndex(DR, BG202606101002782)"
+      },
+      "withdraw": [],
+      "removed_supports": {},
+      "added": [
+        "reportFor(F1012, DR, BG202606101002782)",
+        "reportIndex(DR, BG202606101002782)"
+      ],
+      "removed": [],
+      "sources": {
+        "lineStudy(F1002, DR)": [
+          "via_old"
+        ],
+        "listed(AP)": [
+          "ap"
+        ],
+        "matched(F1012, F1002)": [
+          "pair"
+        ],
+        "refundAt(F1012, ML)": [
+          "org"
+        ],
+        "reportIndex(DR, BG202606101002782)": [
+          "yb.v2"
+        ],
+        "requiredViews(DR, AP, LAT)": [
+          "views"
+        ]
+      },
+      "derivations": {
+        "located(F1012, DR)": [
+          [
+            "R2",
+            [
+              "matched(F1012, F1002)",
+              "lineStudy(F1002, DR)"
+            ]
+          ]
+        ],
+        "reportFor(F1012, DR, BG202606101002782)": [
+          [
+            "R3",
+            [
+              "located(F1012, DR)",
+              "reportIndex(DR, BG202606101002782)"
+            ]
+          ]
+        ]
+      },
+      "queued": false,
+      "python_queued": false
+    },
+    {
+      "stage": "T6",
+      "version": 7,
+      "add": {
+        "lat.v2": "listed(LAT)"
+      },
+      "withdraw": [],
+      "removed_supports": {},
+      "added": [
+        "imagesFor(F1012, DR)",
+        "imagesIndexed(DR)",
+        "indexReady(F1012)",
+        "listed(LAT)",
+        "reviewQueue(ML, F1012)"
+      ],
+      "removed": [],
+      "sources": {
+        "lineStudy(F1002, DR)": [
+          "via_old"
+        ],
+        "listed(AP)": [
+          "ap"
+        ],
+        "listed(LAT)": [
+          "lat.v2"
+        ],
+        "matched(F1012, F1002)": [
+          "pair"
+        ],
+        "refundAt(F1012, ML)": [
+          "org"
+        ],
+        "reportIndex(DR, BG202606101002782)": [
+          "yb.v2"
+        ],
+        "requiredViews(DR, AP, LAT)": [
+          "views"
+        ]
+      },
+      "derivations": {
+        "imagesFor(F1012, DR)": [
+          [
+            "R5",
+            [
+              "located(F1012, DR)",
+              "imagesIndexed(DR)"
+            ]
+          ]
+        ],
+        "imagesIndexed(DR)": [
+          [
+            "R4",
+            [
+              "requiredViews(DR, AP, LAT)",
+              "listed(AP)",
+              "listed(LAT)"
+            ]
+          ]
+        ],
+        "indexReady(F1012)": [
+          [
+            "R6",
+            [
+              "reportFor(F1012, DR, BG202606101002782)",
+              "imagesFor(F1012, DR)"
+            ]
+          ]
+        ],
+        "located(F1012, DR)": [
+          [
+            "R2",
+            [
+              "matched(F1012, F1002)",
+              "lineStudy(F1002, DR)"
+            ]
+          ]
+        ],
+        "reportFor(F1012, DR, BG202606101002782)": [
+          [
+            "R3",
+            [
+              "located(F1012, DR)",
+              "reportIndex(DR, BG202606101002782)"
+            ]
+          ]
+        ],
+        "reviewQueue(ML, F1012)": [
+          [
+            "R7",
+            [
+              "indexReady(F1012)",
+              "refundAt(F1012, ML)"
+            ]
+          ]
+        ]
+      },
+      "queued": true,
+      "python_queued": true
+    },
+    {
+      "stage": "T7",
+      "version": 8,
+      "add": {},
+      "withdraw": [
+        "via_old"
+      ],
+      "removed_supports": {
+        "via_old": "lineStudy(F1002, DR)"
+      },
+      "added": [],
+      "removed": [
+        "imagesFor(F1012, DR)",
+        "indexReady(F1012)",
+        "lineStudy(F1002, DR)",
+        "located(F1012, DR)",
+        "reportFor(F1012, DR, BG202606101002782)",
+        "reviewQueue(ML, F1012)"
+      ],
+      "sources": {
+        "listed(AP)": [
+          "ap"
+        ],
+        "listed(LAT)": [
+          "lat.v2"
+        ],
+        "matched(F1012, F1002)": [
+          "pair"
+        ],
+        "refundAt(F1012, ML)": [
+          "org"
+        ],
+        "reportIndex(DR, BG202606101002782)": [
+          "yb.v2"
+        ],
+        "requiredViews(DR, AP, LAT)": [
+          "views"
+        ]
+      },
+      "derivations": {
+        "imagesIndexed(DR)": [
+          [
+            "R4",
+            [
+              "requiredViews(DR, AP, LAT)",
+              "listed(AP)",
+              "listed(LAT)"
+            ]
+          ]
+        ]
+      },
+      "queued": false,
+      "python_queued": false
+    },
+    {
+      "stage": "T8",
+      "version": 9,
+      "add": {
+        "direct.v2": "lineStudy(F1012, DR)"
+      },
+      "withdraw": [],
+      "removed_supports": {},
+      "added": [
+        "imagesFor(F1012, DR)",
+        "indexReady(F1012)",
+        "lineStudy(F1012, DR)",
+        "located(F1012, DR)",
+        "reportFor(F1012, DR, BG202606101002782)",
+        "reviewQueue(ML, F1012)"
+      ],
+      "removed": [],
+      "sources": {
+        "lineStudy(F1012, DR)": [
+          "direct.v2"
+        ],
+        "listed(AP)": [
+          "ap"
+        ],
+        "listed(LAT)": [
+          "lat.v2"
+        ],
+        "matched(F1012, F1002)": [
+          "pair"
+        ],
+        "refundAt(F1012, ML)": [
+          "org"
+        ],
+        "reportIndex(DR, BG202606101002782)": [
+          "yb.v2"
+        ],
+        "requiredViews(DR, AP, LAT)": [
+          "views"
+        ]
+      },
+      "derivations": {
+        "imagesFor(F1012, DR)": [
+          [
+            "R5",
+            [
+              "located(F1012, DR)",
+              "imagesIndexed(DR)"
+            ]
+          ]
+        ],
+        "imagesIndexed(DR)": [
+          [
+            "R4",
+            [
+              "requiredViews(DR, AP, LAT)",
+              "listed(AP)",
+              "listed(LAT)"
+            ]
+          ]
+        ],
+        "indexReady(F1012)": [
+          [
+            "R6",
+            [
+              "reportFor(F1012, DR, BG202606101002782)",
+              "imagesFor(F1012, DR)"
+            ]
+          ]
+        ],
+        "located(F1012, DR)": [
+          [
+            "R1",
+            [
+              "matched(F1012, F1002)",
+              "lineStudy(F1012, DR)"
+            ]
+          ]
+        ],
+        "reportFor(F1012, DR, BG202606101002782)": [
+          [
+            "R3",
+            [
+              "located(F1012, DR)",
+              "reportIndex(DR, BG202606101002782)"
+            ]
+          ]
+        ],
+        "reviewQueue(ML, F1012)": [
+          [
+            "R7",
+            [
+              "indexReady(F1012)",
+              "refundAt(F1012, ML)"
+            ]
+          ]
+        ]
+      },
+      "queued": true,
+      "python_queued": true
+    }
+  ],
+  "restored_proof_T2": {
+    "fact": "reviewQueue(ML, F1012)",
+    "sources": [],
+    "rules": [
+      {
+        "rule": "R7",
+        "premises": [
+          {
+            "fact": "indexReady(F1012)",
+            "sources": [],
+            "rules": [
+              {
+                "rule": "R6",
+                "premises": [
+                  {
+                    "fact": "reportFor(F1012, DR, BG202606101002782)",
+                    "sources": [],
+                    "rules": [
+                      {
+                        "rule": "R3",
+                        "premises": [
+                          {
+                            "fact": "located(F1012, DR)",
+                            "sources": [],
+                            "rules": [
+                              {
+                                "rule": "R2",
+                                "premises": [
+                                  {
+                                    "fact": "matched(F1012, F1002)",
+                                    "sources": [
+                                      "pair"
+                                    ],
+                                    "rules": []
+                                  },
+                                  {
+                                    "fact": "lineStudy(F1002, DR)",
+                                    "sources": [
+                                      "via_old"
+                                    ],
+                                    "rules": []
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "fact": "reportIndex(DR, BG202606101002782)",
+                            "sources": [
+                              "emr"
+                            ],
+                            "rules": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "fact": "imagesFor(F1012, DR)",
+                    "sources": [],
+                    "rules": [
+                      {
+                        "rule": "R5",
+                        "premises": [
+                          {
+                            "fact": "located(F1012, DR)",
+                            "sources": [],
+                            "rules": [
+                              {
+                                "rule": "R2",
+                                "premises": [
+                                  {
+                                    "fact": "matched(F1012, F1002)",
+                                    "sources": [
+                                      "pair"
+                                    ],
+                                    "rules": []
+                                  },
+                                  {
+                                    "fact": "lineStudy(F1002, DR)",
+                                    "sources": [
+                                      "via_old"
+                                    ],
+                                    "rules": []
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "fact": "imagesIndexed(DR)",
+                            "sources": [],
+                            "rules": [
+                              {
+                                "rule": "R4",
+                                "premises": [
+                                  {
+                                    "fact": "requiredViews(DR, AP, LAT)",
+                                    "sources": [
+                                      "views"
+                                    ],
+                                    "rules": []
+                                  },
+                                  {
+                                    "fact": "listed(AP)",
+                                    "sources": [
+                                      "ap"
+                                    ],
+                                    "rules": []
+                                  },
+                                  {
+                                    "fact": "listed(LAT)",
+                                    "sources": [
+                                      "lat"
+                                    ],
+                                    "rules": []
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "fact": "refundAt(F1012, ML)",
+            "sources": [
+              "org"
+            ],
+            "rules": []
+          }
+        ]
+      }
+    ]
+  },
+  "combinations": {
+    "matched": 512,
+    "queued": 9,
+    "not_queued": 503
+  }
+}

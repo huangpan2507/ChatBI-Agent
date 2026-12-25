@@ -1,0 +1,174 @@
+{
+  "case": "R12320411467389527W_2026061061000101",
+  "devices": {
+    "0b05c8a072117035255c45abf41d592c": "CZ02DR01",
+    "711a791372addb0afbe6a650f364bbe5": "CZ02CT01"
+  },
+  "input_triples": 214,
+  "wrong_role_reports": [
+    [
+      "0b05c8a072117035255c45abf41d592c",
+      "Report/db01babd5687d4afdabd267d0719d45e",
+      true
+    ],
+    [
+      "711a791372addb0afbe6a650f364bbe5",
+      "Report/de2d24b042f4918805ebb9f4adb7efb9",
+      false
+    ]
+  ],
+  "experiments": {
+    "original": {
+      "modules": [],
+      "remove_chain": false,
+      "counts": {
+        "RefundedStudy": 0,
+        "ReviewedStudy": 0,
+        "InScopeStudy": 0,
+        "PriorityStudy": 0,
+        "ReviewItem": 0,
+        "PriorityItem": 0,
+        "by_kind": {}
+      },
+      "items": [],
+      "sql_variant": null,
+      "expected": []
+    },
+    "report": {
+      "modules": [
+        "finance",
+        "quality",
+        "audit"
+      ],
+      "remove_chain": false,
+      "counts": {
+        "RefundedStudy": 1,
+        "ReviewedStudy": 1,
+        "InScopeStudy": 1,
+        "PriorityStudy": 1,
+        "ReviewItem": 1,
+        "PriorityItem": 1,
+        "by_kind": {
+          "Report": 1
+        }
+      },
+      "items": [
+        [
+          "0b05c8a072117035255c45abf41d592c",
+          "Report/db01babd5687d4afdabd267d0719d45e",
+          true
+        ]
+      ],
+      "sql_variant": "report",
+      "expected": [
+        [
+          "0b05c8a072117035255c45abf41d592c",
+          "Report/db01babd5687d4afdabd267d0719d45e",
+          true
+        ]
+      ]
+    },
+    "expanded": {
+      "modules": [
+        "finance",
+        "quality",
+        "audit",
+        "storage"
+      ],
+      "remove_chain": false,
+      "counts": {
+        "RefundedStudy": 1,
+        "ReviewedStudy": 1,
+        "InScopeStudy": 1,
+        "PriorityStudy": 1,
+        "ReviewItem": 3,
+        "PriorityItem": 3,
+        "by_kind": {
+          "Report": 1,
+          "StoredImage": 2
+        }
+      },
+      "items": [
+        [
+          "0b05c8a072117035255c45abf41d592c",
+          "Report/db01babd5687d4afdabd267d0719d45e",
+          true
+        ],
+        [
+          "0b05c8a072117035255c45abf41d592c",
+          "StoredImage/6148ca470b388510fd2c49de248ba625",
+          true
+        ],
+        [
+          "0b05c8a072117035255c45abf41d592c",
+          "StoredImage/6e761628a6c3eb47e5c46b8de6c0e7be",
+          true
+        ]
+      ],
+      "sql_variant": "expanded",
+      "expected": [
+        [
+          "0b05c8a072117035255c45abf41d592c",
+          "Report/db01babd5687d4afdabd267d0719d45e",
+          true
+        ],
+        [
+          "0b05c8a072117035255c45abf41d592c",
+          "StoredImage/6148ca470b388510fd2c49de248ba625",
+          true
+        ],
+        [
+          "0b05c8a072117035255c45abf41d592c",
+          "StoredImage/6e761628a6c3eb47e5c46b8de6c0e7be",
+          true
+        ]
+      ]
+    },
+    "no_chain": {
+      "modules": [
+        "finance",
+        "quality",
+        "audit",
+        "storage"
+      ],
+      "remove_chain": true,
+      "counts": {
+        "RefundedStudy": 1,
+        "ReviewedStudy": 1,
+        "InScopeStudy": 1,
+        "PriorityStudy": 1,
+        "ReviewItem": 1,
+        "PriorityItem": 1,
+        "by_kind": {
+          "Report": 1
+        }
+      },
+      "items": [
+        [
+          "0b05c8a072117035255c45abf41d592c",
+          "Report/db01babd5687d4afdabd267d0719d45e",
+          true
+        ]
+      ],
+      "sql_variant": "report",
+      "expected": [
+        [
+          "0b05c8a072117035255c45abf41d592c",
+          "Report/db01babd5687d4afdabd267d0719d45e",
+          true
+        ]
+      ]
+    }
+  },
+  "conflicts_before_policy": 0,
+  "conflicts": [
+    "Disjoint classes https://example.org/imaging/audit/PriorityItem and https://example.org/imaging/audit/ExemptItem have a common individual https://example.org/imaging/data/Report/db01babd5687d4afdabd267d0719d45e",
+    "Disjoint classes https://example.org/imaging/audit/PriorityItem and https://example.org/imaging/audit/ExemptItem have a common individual https://example.org/imaging/data/StoredImage/6148ca470b388510fd2c49de248ba625",
+    "Disjoint classes https://example.org/imaging/audit/PriorityItem and https://example.org/imaging/audit/ExemptItem have a common individual https://example.org/imaging/data/StoredImage/6e761628a6c3eb47e5c46b8de6c0e7be"
+  ],
+  "sql_overlaps": [
+    "Report/db01babd5687d4afdabd267d0719d45e",
+    "StoredImage/6148ca470b388510fd2c49de248ba625",
+    "StoredImage/6e761628a6c3eb47e5c46b8de6c0e7be"
+  ]
+}

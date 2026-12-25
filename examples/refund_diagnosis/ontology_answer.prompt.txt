@@ -1,0 +1,128 @@
+为什么常州明澜医院的本次冲退关联率只有85.71%？具体是哪一笔？对应哪项检查？是不是医院漏传了数据？
+按下列已核验的同批事实用中文回答。本体图来自源端，金额单位为分。
+gap 表示缺口，request_review 是核查提议。此处没有传输日志。
+请区分可以确定的事实与待核查部分。
+{
+  "接收端": {
+    "organ_code": "12320411467389527W",
+    "system_id": "HIS1",
+    "reversal_id": "2026061061000101",
+    "original_id": "2026061061000100",
+    "refund_count": 7,
+    "matched_count": 6,
+    "pct": 85.71,
+    "candidates": [
+      {
+        "rpt_no": "jz26061000101",
+        "link_id": "711a791372addb0afbe6a650f364bbe5",
+        "proj_name": "颅脑CT平扫"
+      },
+      {
+        "rpt_no": "jz26061000102",
+        "link_id": "0b05c8a072117035255c45abf41d592c",
+        "proj_name": "DR右髋关节正侧位"
+      }
+    ]
+  },
+  "源端冲退行": {
+    "org": "12320411467389527W",
+    "visit": "20260610100278",
+    "system": "HIS1",
+    "bill": "12320411467389527W_HIS1_2026061061000101",
+    "settlement": "2026061061000101",
+    "total": -8000,
+    "count": 1,
+    "flag": 1,
+    "line": "12320411467389527W_HIS1_3204220260610150001012",
+    "serial": "3204220260610150001012",
+    "title": "X线摄影成像",
+    "qty": -2,
+    "price": 4000,
+    "fen": -8000,
+    "app": "6b67f1c105266c558aeae55c67efac18",
+    "request": "jz26061000102",
+    "study": "0b05c8a072117035255c45abf41d592c",
+    "exam": "DR右髋关节正侧位",
+    "old": "12320411467389527W_HIS1_3204220260610150001002",
+    "oldSerial": "3204220260610150001002"
+  },
+  "源端原行": {
+    "org": "12320411467389527W",
+    "visit": "20260610100278",
+    "system": "HIS1",
+    "bill": "12320411467389527W_HIS1_2026061061000100",
+    "settlement": "2026061061000100",
+    "total": 27000,
+    "count": 3,
+    "flag": 0,
+    "line": "12320411467389527W_HIS1_3204220260610150001002",
+    "serial": "3204220260610150001002",
+    "title": "X线摄影成像",
+    "qty": 2,
+    "price": 4000,
+    "fen": 8000,
+    "app": "6b67f1c105266c558aeae55c67efac18",
+    "request": "jz26061000102",
+    "study": "0b05c8a072117035255c45abf41d592c",
+    "exam": "DR右髋关节正侧位"
+  },
+  "接收明细与规则结果": {
+    "pct": 85.71,
+    "received": {
+      "original": [
+        [
+          "3204220260610150001000",
+          "jz26061000101"
+        ],
+        [
+          "3204220260610150001001",
+          "jz26061000101"
+        ],
+        [
+          "3204220260610150001002",
+          "jz26061000102"
+        ]
+      ],
+      "reversal": []
+    },
+    "flags": {
+      "original_present": true,
+      "current_present": false,
+      "line_match": true
+    },
+    "state": "gap",
+    "events": [
+      {
+        "event": "request_review",
+        "case_id": "R12320411467389527W_2026061061000101"
+      }
+    ]
+  }
+}
+
+只返回一个 JSON 对象，不要使用 Markdown 代码块，不要添加额外说明。
+
+JSON schema:
+{
+  "properties": {
+    "finding": {
+      "title": "Finding",
+      "type": "string"
+    },
+    "study": {
+      "title": "Study",
+      "type": "string"
+    },
+    "attribution": {
+      "title": "Attribution",
+      "type": "string"
+    }
+  },
+  "required": [
+    "finding",
+    "study",
+    "attribution"
+  ],
+  "title": "Explanation",
+  "type": "object"
+}

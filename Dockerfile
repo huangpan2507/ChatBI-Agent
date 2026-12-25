@@ -8,6 +8,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # App code (the .dockerignore keeps .venv / caches / e2e artifacts out).
 COPY chatbi_demo_agent ./chatbi_demo_agent
+COPY data_agent ./data_agent
 
 EXPOSE 8000
 

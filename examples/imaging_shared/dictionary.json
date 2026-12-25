@@ -1,0 +1,13 @@
+{
+  "inVisit": ["Application", "Visit"],
+  "requestsStudy": ["Application", "Study"],
+  "reportsStudy": ["Report", "Study"],
+  "seriesOf": ["Series", "Study"],
+  "storedIn": ["StoredImage", "Series"],
+  "settlesVisit": ["Settlement", "Visit"],
+  "billedOn": ["FeeLine", "Settlement"],
+  "forApplication": ["FeeLine", "Application"],
+  "reversesLine": ["FeeLine", "FeeLine"],
+  "reversal": ["Refund", "Settlement"],
+  "original": ["Refund", "Settlement"]
+}

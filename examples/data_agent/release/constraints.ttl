@@ -1,0 +1,358 @@
+@prefix i: <https://example.org/imaging/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix s: <https://example.org/imaging/rules/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+s:RefundTrace a sh:NodeShape ;
+    sh:sparql [ sh:message "R01 原缴费和冲退必须属于同一就诊和结算系统，方向相反且原单在先。"@zh ;
+            sh:select """
+            PREFIX i: <https://example.org/imaging/ontology/>
+            SELECT $this WHERE {
+              FILTER NOT EXISTS {
+                $this i:original ?a ; i:reversal ?b .
+                ?a i:settlesVisit ?v ; i:billingSystem ?sys ; i:reversalFlag 0 ; i:recordedAt ?ta ; i:totalFen ?x .
+                ?b i:settlesVisit ?v ; i:billingSystem ?sys ; i:reversalFlag 1 ; i:recordedAt ?tb ; i:totalFen ?y .
+                FILTER (?x > 0 && ?y < 0 && ?ta < ?tb && ?x + ?y >= 0)
+              }
+            }
+        """ ],
+        [ sh:message "R02 冲退行必须追溯到原单的同申请、同项目、同价费用行，冲销数量与原行相反。"@zh ;
+            sh:select """
+            PREFIX i: <https://example.org/imaging/ontology/>
+            SELECT $this ?value WHERE {
+              $this i:original ?a ; i:reversal ?b .
+              ?value i:billedOn ?b ; i:quantity ?n ; i:priceFen ?p ; i:forApplication ?q ; i:feeItem ?item .
+              FILTER NOT EXISTS {
+                ?value i:reversesLine ?orig .
+                ?orig i:billedOn ?a ; i:quantity ?m ; i:priceFen ?p ; i:forApplication ?q ; i:feeItem ?item .
+                FILTER (?m > 0 && ?n + ?m = 0)
+              }
+            }
+        """ ] ;
+    sh:targetClass i:Refund .
+
+<https://example.org/imaging/shapes/ApplicationShape> a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:name "Application" ;
+    sh:property [ sh:class i:Visit ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:inVisit ;
+            sh:severity sh:Violation ],
+        [ sh:class i:Study ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:requestsStudy ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:requestNumber ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:applicationId ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:applyingDoctorCode ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass i:Application .
+
+<https://example.org/imaging/shapes/FeeLineShape> a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:name "FeeLine" ;
+    sh:property [ sh:class i:Settlement ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:billedOn ;
+            sh:severity sh:Violation ],
+        [ sh:class i:Application ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:forApplication ;
+            sh:severity sh:Violation ],
+        [ sh:class i:FeeLine ;
+            sh:maxCount 1 ;
+            sh:minCount 0 ;
+            sh:path i:reversesLine ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:feeSerial ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:feeItem ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:quantity ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:minInclusive 0 ;
+            sh:path i:priceFen ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:lineFen ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass i:FeeLine .
+
+<https://example.org/imaging/shapes/HospitalShape> a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:name "Hospital" ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:hospitalName ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:fixedProviderCode ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass i:Hospital .
+
+<https://example.org/imaging/shapes/PatientShape> a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:name "Patient" ;
+    sh:property [ sh:class i:Hospital ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:registeredAt ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass i:Patient .
+
+<https://example.org/imaging/shapes/RefundShape> a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:name "Refund" ;
+    sh:property [ sh:class i:Settlement ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:reversal ;
+            sh:severity sh:Violation ],
+        [ sh:class i:Settlement ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:original ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass i:Refund .
+
+<https://example.org/imaging/shapes/ReportShape> a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:name "Report" ;
+    sh:property [ sh:class i:Study ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:reportsStudy ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:resultId ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:reportingDoctorCode ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:reportStatus ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 0 ;
+            sh:path i:secondReviewTime ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:criticalFlag ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass i:Report .
+
+<https://example.org/imaging/shapes/SeriesShape> a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:name "Series" ;
+    sh:property [ sh:class i:Study ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:seriesOf ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:seriesNumber ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:minInclusive 1 ;
+            sh:path i:imageCount ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass i:Series .
+
+<https://example.org/imaging/shapes/SettlementShape> a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:name "Settlement" ;
+    sh:property [ sh:class i:Visit ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:settlesVisit ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:localNumber ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:billingSystem ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:reversalFlag ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:insured ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:totalFen ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:minInclusive 1 ;
+            sh:path i:lineCount ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:recordedAt ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass i:Settlement .
+
+<https://example.org/imaging/shapes/StoredImageShape> a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:name "StoredImage" ;
+    sh:property [ sh:class i:Series ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:storedIn ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:instanceIndex ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:minInclusive 1 ;
+            sh:path i:objectBytes ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass i:StoredImage .
+
+<https://example.org/imaging/shapes/StudyShape> a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:name "Study" ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:imagingSystem ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:risNumber ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:modality ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:examName ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:examPartCode ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:deviceCode ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:minInclusive 1 ;
+            sh:path i:imageTotal ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass i:Study .
+
+<https://example.org/imaging/shapes/VisitShape> a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:name "Visit" ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:department ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:cancelled ;
+            sh:severity sh:Violation ],
+        [ sh:class i:Patient ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:forPatient ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:visitNumber ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path i:registrationNumber ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass i:Visit .
+
+<https://example.org/imaging/shapes/shapes> a owl:Ontology .
+

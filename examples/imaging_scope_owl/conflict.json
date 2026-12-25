@@ -1,0 +1,42 @@
+{
+  "pilot_studies": 19,
+  "exempt_items": 52,
+  "priority_items": 18,
+  "overlap_without_policy": 6,
+  "errors_without_policy": 0,
+  "messages": [
+    "Disjoint classes https://example.org/imaging/audit/PriorityItem and https://example.org/imaging/audit/ExemptItem have a common individual https://example.org/imaging/data/Report/0faa2f1281eb23034585c4994708dfb8",
+    "Disjoint classes https://example.org/imaging/audit/PriorityItem and https://example.org/imaging/audit/ExemptItem have a common individual https://example.org/imaging/data/Report/db01babd5687d4afdabd267d0719d45e",
+    "Disjoint classes https://example.org/imaging/audit/PriorityItem and https://example.org/imaging/audit/ExemptItem have a common individual https://example.org/imaging/data/StoredImage/6148ca470b388510fd2c49de248ba625",
+    "Disjoint classes https://example.org/imaging/audit/PriorityItem and https://example.org/imaging/audit/ExemptItem have a common individual https://example.org/imaging/data/StoredImage/6e761628a6c3eb47e5c46b8de6c0e7be",
+    "Disjoint classes https://example.org/imaging/audit/PriorityItem and https://example.org/imaging/audit/ExemptItem have a common individual https://example.org/imaging/data/StoredImage/b777699f8b6568fd0517094c44a49f08",
+    "Disjoint classes https://example.org/imaging/audit/PriorityItem and https://example.org/imaging/audit/ExemptItem have a common individual https://example.org/imaging/data/StoredImage/b7d1703574e410937f528964c8831a80"
+  ],
+  "sql_python_overlaps": [
+    [
+      "0b05c8a072117035255c45abf41d592c",
+      "Report/db01babd5687d4afdabd267d0719d45e"
+    ],
+    [
+      "0b05c8a072117035255c45abf41d592c",
+      "StoredImage/6148ca470b388510fd2c49de248ba625"
+    ],
+    [
+      "0b05c8a072117035255c45abf41d592c",
+      "StoredImage/6e761628a6c3eb47e5c46b8de6c0e7be"
+    ],
+    [
+      "767cda29bfe46764eee6252193699f4d",
+      "Report/0faa2f1281eb23034585c4994708dfb8"
+    ],
+    [
+      "767cda29bfe46764eee6252193699f4d",
+      "StoredImage/b777699f8b6568fd0517094c44a49f08"
+    ],
+    [
+      "767cda29bfe46764eee6252193699f4d",
+      "StoredImage/b7d1703574e410937f528964c8831a80"
+    ]
+  ],
+  "equal": true
+}

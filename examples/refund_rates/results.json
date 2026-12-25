@@ -1,0 +1,245 @@
+{
+  "route_before": "discover_datasets",
+  "route_after": "build_virtual_dataset",
+  "control_matches_all_scenarios": true,
+  "execute_sql": {
+    "database_id": 1,
+    "sql": "WITH hospitals AS (\n    SELECT organ_code, MIN(organ_name) AS organ_name\n    FROM main.dim_main_medical_organ_da\n    GROUP BY organ_code\n),\nrefund_stats AS (\n    SELECT\n        r.organ_code,\n        COUNT(*) AS refund_count,\n        SUM(EXISTS (\n            SELECT 1\n            FROM main.SETL_INFO AS s\n            WHERE s.organ_code = r.organ_code\n              AND s.system_id = r.system_id\n              AND s.setl_hos_id = r.init_setl_hos_id\n        )) AS original_count,\n        SUM(EXISTS (\n            SELECT 1\n            FROM main.SETL_INFO AS s\n            WHERE s.organ_code = r.organ_code\n              AND s.system_id = r.system_id\n              AND s.setl_hos_id = r.setl_hos_id\n        )) AS reversal_count\n    FROM main.SETL_REFD_INFO AS r\n    GROUP BY r.organ_code\n)\nSELECT\n    h.organ_code,\n    h.organ_name,\n    COALESCE(t.refund_count, 0) AS refund_count,\n    COALESCE(t.original_count, 0) AS original_count,\n    COALESCE(t.reversal_count, 0) AS reversal_count,\n    ROUND(100.0 * t.original_count / NULLIF(t.refund_count, 0), 2) AS original_pct,\n    ROUND(100.0 * t.reversal_count / NULLIF(t.refund_count, 0), 2) AS reversal_pct\nFROM hospitals AS h\nLEFT JOIN refund_stats AS t ON t.organ_code = h.organ_code\nORDER BY h.organ_code ASC",
+    "limit": 100,
+    "schema": "main"
+  },
+  "scenarios": {
+    "complete": [
+      {
+        "organ_code": "12320400467295183K",
+        "organ_name": "常州市澄湖医院",
+        "refund_count": 7,
+        "original_count": 7,
+        "reversal_count": 7,
+        "original_pct": 100.0,
+        "reversal_pct": 100.0
+      },
+      {
+        "organ_code": "12320411467389527W",
+        "organ_name": "常州明澜医院",
+        "refund_count": 7,
+        "original_count": 7,
+        "reversal_count": 7,
+        "original_pct": 100.0,
+        "reversal_pct": 100.0
+      },
+      {
+        "organ_code": "12320412467489135P",
+        "organ_name": "常州市江南瑞和医院",
+        "refund_count": 7,
+        "original_count": 7,
+        "reversal_count": 7,
+        "original_pct": 100.0,
+        "reversal_pct": 100.0
+      }
+    ],
+    "missing_original": [
+      {
+        "organ_code": "12320400467295183K",
+        "organ_name": "常州市澄湖医院",
+        "refund_count": 7,
+        "original_count": 7,
+        "reversal_count": 7,
+        "original_pct": 100.0,
+        "reversal_pct": 100.0
+      },
+      {
+        "organ_code": "12320411467389527W",
+        "organ_name": "常州明澜医院",
+        "refund_count": 7,
+        "original_count": 6,
+        "reversal_count": 7,
+        "original_pct": 85.71,
+        "reversal_pct": 100.0
+      },
+      {
+        "organ_code": "12320412467489135P",
+        "organ_name": "常州市江南瑞和医院",
+        "refund_count": 7,
+        "original_count": 7,
+        "reversal_count": 7,
+        "original_pct": 100.0,
+        "reversal_pct": 100.0
+      }
+    ],
+    "missing_reversal": [
+      {
+        "organ_code": "12320400467295183K",
+        "organ_name": "常州市澄湖医院",
+        "refund_count": 7,
+        "original_count": 7,
+        "reversal_count": 7,
+        "original_pct": 100.0,
+        "reversal_pct": 100.0
+      },
+      {
+        "organ_code": "12320411467389527W",
+        "organ_name": "常州明澜医院",
+        "refund_count": 7,
+        "original_count": 7,
+        "reversal_count": 6,
+        "original_pct": 100.0,
+        "reversal_pct": 85.71
+      },
+      {
+        "organ_code": "12320412467489135P",
+        "organ_name": "常州市江南瑞和医院",
+        "refund_count": 7,
+        "original_count": 7,
+        "reversal_count": 7,
+        "original_pct": 100.0,
+        "reversal_pct": 100.0
+      }
+    ],
+    "partial_original": [
+      {
+        "organ_code": "12320400467295183K",
+        "organ_name": "常州市澄湖医院",
+        "refund_count": 7,
+        "original_count": 7,
+        "reversal_count": 7,
+        "original_pct": 100.0,
+        "reversal_pct": 100.0
+      },
+      {
+        "organ_code": "12320411467389527W",
+        "organ_name": "常州明澜医院",
+        "refund_count": 7,
+        "original_count": 7,
+        "reversal_count": 7,
+        "original_pct": 100.0,
+        "reversal_pct": 100.0
+      },
+      {
+        "organ_code": "12320412467489135P",
+        "organ_name": "常州市江南瑞和医院",
+        "refund_count": 7,
+        "original_count": 7,
+        "reversal_count": 7,
+        "original_pct": 100.0,
+        "reversal_pct": 100.0
+      }
+    ],
+    "no_refunds": [
+      {
+        "organ_code": "12320400467295183K",
+        "organ_name": "常州市澄湖医院",
+        "refund_count": 7,
+        "original_count": 7,
+        "reversal_count": 7,
+        "original_pct": 100.0,
+        "reversal_pct": 100.0
+      },
+      {
+        "organ_code": "12320411467389527W",
+        "organ_name": "常州明澜医院",
+        "refund_count": 0,
+        "original_count": 0,
+        "reversal_count": 0,
+        "original_pct": null,
+        "reversal_pct": null
+      },
+      {
+        "organ_code": "12320412467489135P",
+        "organ_name": "常州市江南瑞和医院",
+        "refund_count": 7,
+        "original_count": 7,
+        "reversal_count": 7,
+        "original_pct": 100.0,
+        "reversal_pct": 100.0
+      }
+    ],
+    "other_hospital": [
+      {
+        "organ_code": "12320400467295183K",
+        "organ_name": "常州市澄湖医院",
+        "refund_count": 7,
+        "original_count": 7,
+        "reversal_count": 7,
+        "original_pct": 100.0,
+        "reversal_pct": 100.0
+      },
+      {
+        "organ_code": "12320411467389527W",
+        "organ_name": "常州明澜医院",
+        "refund_count": 7,
+        "original_count": 6,
+        "reversal_count": 6,
+        "original_pct": 85.71,
+        "reversal_pct": 85.71
+      },
+      {
+        "organ_code": "12320412467489135P",
+        "organ_name": "常州市江南瑞和医院",
+        "refund_count": 7,
+        "original_count": 7,
+        "reversal_count": 7,
+        "original_pct": 100.0,
+        "reversal_pct": 100.0
+      }
+    ],
+    "other_system": [
+      {
+        "organ_code": "12320400467295183K",
+        "organ_name": "常州市澄湖医院",
+        "refund_count": 7,
+        "original_count": 7,
+        "reversal_count": 7,
+        "original_pct": 100.0,
+        "reversal_pct": 100.0
+      },
+      {
+        "organ_code": "12320411467389527W",
+        "organ_name": "常州明澜医院",
+        "refund_count": 7,
+        "original_count": 6,
+        "reversal_count": 6,
+        "original_pct": 85.71,
+        "reversal_pct": 85.71
+      },
+      {
+        "organ_code": "12320412467489135P",
+        "organ_name": "常州市江南瑞和医院",
+        "refund_count": 7,
+        "original_count": 7,
+        "reversal_count": 7,
+        "original_pct": 100.0,
+        "reversal_pct": 100.0
+      }
+    ],
+    "shared_original": [
+      {
+        "organ_code": "12320400467295183K",
+        "organ_name": "常州市澄湖医院",
+        "refund_count": 7,
+        "original_count": 7,
+        "reversal_count": 7,
+        "original_pct": 100.0,
+        "reversal_pct": 100.0
+      },
+      {
+        "organ_code": "12320411467389527W",
+        "organ_name": "常州明澜医院",
+        "refund_count": 7,
+        "original_count": 7,
+        "reversal_count": 7,
+        "original_pct": 100.0,
+        "reversal_pct": 100.0
+      },
+      {
+        "organ_code": "12320412467489135P",
+        "organ_name": "常州市江南瑞和医院",
+        "refund_count": 7,
+        "original_count": 7,
+        "reversal_count": 7,
+        "original_pct": 100.0,
+        "reversal_pct": 100.0
+      }
+    ]
+  }
+}

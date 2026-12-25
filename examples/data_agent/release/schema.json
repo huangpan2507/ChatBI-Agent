@@ -1,0 +1,5063 @@
+{
+  "tables": [
+    {
+      "name": "dwd_dp_apply_info",
+      "columns": [
+        {
+          "name": "link_id",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "mt",
+          "type": "DATE",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_code",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "primary_key": 1
+        },
+        {
+          "name": "ris_study_id",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "primary_key": 3
+        },
+        {
+          "name": "system_id",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "primary_key": 2
+        },
+        {
+          "name": "exam_id",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "primary_key": 4
+        },
+        {
+          "name": "load_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "primary_key",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_name",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "ris_study_ids",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_no",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "global_id",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "link_ids",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "hos_pack_no",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "hos_pack_name",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "proj_no",
+          "type": "VARCHAR(5120)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "hos_proj_no",
+          "type": "VARCHAR(5120)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "proj_name",
+          "type": "VARCHAR(5120)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "ckpt_name",
+          "type": "VARCHAR(5120)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_methodname",
+          "type": "VARCHAR(5120)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_modality",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "app_dpt_code",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "app_dpt_name",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "app_doc_idcard",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "app_doc_name",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "apply_dt",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "app_remark",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "clinic_diagnose",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "symptom",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "subj_complaint",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "allergy_history",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_empi",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_global_empi",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "cardtype",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "cardno",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "idcard_hos_type",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "idcard_hos",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "patient_idcard",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "sex",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "birthday",
+          "type": "DATE",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "mobile",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "op_em_hp_ex_mark",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "op_em_hp_ex_no",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "ward",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "sickbed_number",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "type",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "disable_flag",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "hash_id",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_process_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_receive_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_store_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_center",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "app_organ_code",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "app_organ_name",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "pric_code",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "del_flag",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "md5_key",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "upload_status",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "order_code",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "age",
+          "type": "DECIMAL(4, 1)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "address",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "marital_status",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "nation",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "nationality",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "sample_type",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "symptom_start_dt",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "symptom_stop_dt",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "symptom_desc",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "special_check_flag",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "sample_count",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "med_card_type",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "visit_number",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "charge",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "int_mark",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "elec_hl_card_no",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "prfs",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "post_code",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "dis_class_code",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "diag_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "patn_id",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "ward_code",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "version",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_admdvs",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "counter",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "business_date",
+          "type": "VARCHAR(10)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "business_month",
+          "type": "VARCHAR(7)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "cal_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_lv",
+          "type": "VARCHAR(6)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "fixmedins_code",
+          "type": "VARCHAR(12)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "fixmedins_name",
+          "type": "VARCHAR(80)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "marriage",
+          "type": "VARCHAR(2)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "postcode",
+          "type": "VARCHAR(6)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "app_doc_med_no",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "dis_code",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "see_doc_dt",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "symp_begin_dt",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "symp_end_dt",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "main_symp",
+          "type": "VARCHAR(256)",
+          "nullable": true,
+          "primary_key": 0
+        }
+      ],
+      "primary_keys": [
+        "organ_code",
+        "system_id",
+        "ris_study_id",
+        "exam_id"
+      ],
+      "indexes": [
+        "apply_by_study"
+      ]
+    },
+    {
+      "name": "dwd_dp_oss_image_info",
+      "columns": [
+        {
+          "name": "dt",
+          "type": "DATE",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "object_key",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key": 1
+        },
+        {
+          "name": "series_key",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "object",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "log_type",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "bucket_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "request_end_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "object_size",
+          "type": "BIGINT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "instance_num",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "response_time",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "counter",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_store_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "request_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        }
+      ],
+      "primary_keys": [
+        "object_key"
+      ],
+      "indexes": []
+    },
+    {
+      "name": "dwd_dp_report_info",
+      "columns": [
+        {
+          "name": "link_id",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "mt",
+          "type": "DATE",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_code",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "primary_key": 1
+        },
+        {
+          "name": "ris_study_id",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "primary_key": 3
+        },
+        {
+          "name": "system_id",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "primary_key": 2
+        },
+        {
+          "name": "result_id",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "primary_key": 4
+        },
+        {
+          "name": "rpt_code",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "load_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "primary_key",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "global_id",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_name",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_status",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_organ_code",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_idcard",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_name",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rv_organ_code",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rv_idcard",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rv_name",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rv2_organ_code",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rv2_idcard",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rv2_name",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_dt",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rv_dt",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rv2_dt",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_type",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_descrip",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_seeing",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_remark",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_pub_dt",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_critical_value",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "snapshot_count",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_image_count",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_share",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "disable_flag",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "hash_id",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_process_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_receive_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_store_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_center",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "cardtype",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "cardno",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "sex",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "birthday",
+          "type": "DATE",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "op_em_hp_ex_mark",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "op_em_hp_ex_no",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "proj_no",
+          "type": "VARCHAR(5120)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "hos_proj_no",
+          "type": "VARCHAR(5120)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "proj_name",
+          "type": "VARCHAR(5120)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "ckpt_name",
+          "type": "VARCHAR(5120)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_no",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_organ_name",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_dpt_code",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_dpt_name",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "if_critical",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "del_flag",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "md5_key",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "upload_status",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "order_code",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "version",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_start_time",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_total_time",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "sample_type",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "sample_desc",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "sample_sat",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_moadlity",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "counter",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "business_date",
+          "type": "VARCHAR(10)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "business_month",
+          "type": "VARCHAR(7)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "cal_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_admdvs",
+          "type": "VARCHAR(6)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_lv",
+          "type": "VARCHAR(6)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "fixmedins_code",
+          "type": "VARCHAR(12)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "fixmedins_name",
+          "type": "VARCHAR(80)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_doc_med_no",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "rv_doc_med_no",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "rv2_doc_med_no",
+          "type": "VARCHAR(40)",
+          "nullable": true,
+          "primary_key": 0
+        }
+      ],
+      "primary_keys": [
+        "organ_code",
+        "system_id",
+        "ris_study_id",
+        "result_id"
+      ],
+      "indexes": [
+        "report_by_study"
+      ]
+    },
+    {
+      "name": "dwd_dp_series_info",
+      "columns": [
+        {
+          "name": "link_id",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "mt",
+          "type": "DATE",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_code",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "primary_key": 1
+        },
+        {
+          "name": "ris_study_id",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "primary_key": 3
+        },
+        {
+          "name": "system_id",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "primary_key": 2
+        },
+        {
+          "name": "pacs_series_id",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "primary_key": 4
+        },
+        {
+          "name": "load_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "primary_key",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "pacs_study_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "global_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "study_instance_uid",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "image_count",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "series_sort",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "image_type",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "disable_flag",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "patient_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "patient_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "other_patient_ids",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "other_patient_names",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "patient_birth_date",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "patient_birth_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "patient_sex",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "patient_weight",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "patient_size",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "pregnancy_status",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "study_priority_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "study_comments",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "study_date",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "study_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "study_completion_date",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "study_completion_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "performing_physician_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "modalities_in_study",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "body_part_examined",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "study_description",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "patient_age",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "institution_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "manufacturer",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "manufacturers_model_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "station_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "software_version",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_modality",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "imagenumber_of_study",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "patient_phone",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "patient_address",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "occupation",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "allergic_history",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "kvp",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "exposure",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "series_description",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "series_date",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "series_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "image_position",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "image_orientation",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "slice_thickness",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "spacing_between_slices",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "slice_location",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "mr_acquisition_type",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "storage_path",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "thumb_path",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "accession_number",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "entrance_dose_in_milli_gy",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "distance_source_to_detector",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "window_center",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "window_width",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_process_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_receive_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_store_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "dcm_analysis_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "dcm_upload_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "study_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "acquisition_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "requested_procedure_description",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "series_number",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "dicom_image_type",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "content_date",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "content_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "samples_per_pixel",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "photometric_interpretation",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rows_es",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "columns",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "pixel_spacing",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "bits_allocated",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "bits_stored",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "high_bit",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "pixel_representation",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rescale_intercept",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rescale_slope",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rescale_type",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "instance_creation_date",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "instance_creation_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "image_horizontal_flip",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "image_rotation",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "instance_number",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_collection_diameter",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "device_serial_number",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "protocol_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "reconstruction_diameter",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "distance_source_to_patient",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "detector_tilt",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "table_height",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rotation_direction",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "exposure_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "x_ray_tube_current",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "filter_type",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "generator_power",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "focal_spot",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "date_of_last_calibration",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "time_of_last_calibration",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "convolution_kernel",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "scan_length",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "patient_position",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "revolution_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "single_collimation_width",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "total_collimation_width",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "table_speed",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "table_feed_per_rotation",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "spiral_pitch_factor",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_collection_center_patient",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "reconstruction_target_center_patient",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "exposure_modulation_type",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "estimated_dose_saving",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "ctdivol",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "scanning_sequence",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "sequence_variant",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "scan_options",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "sequence_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "angio_flag",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "repetition_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "echo_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "number_of_averages",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "imaging_frequency",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "imaged_nucleus",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "echo_numbers",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "magnetic_field_strength",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "number_of_phase_encoding_steps",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "echo_train_length",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "pixel_bandwidth",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "transmit_coil_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "acquisition_matrix",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "in_plane_phase_encoding_direction",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "flip_angle",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "variable_flip_angle_flag",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "sar",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "db_dt",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "contrast_agent",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "transfer_syntax_uid",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "implementation_class_uid",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "implementation_version_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "series_in_study",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "acquisitions_in_series",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "images_in_acquisition",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "images_in_series",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "images_in_study",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_center",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "del_flag",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "md5_key",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "upload_status",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "order_code",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "laterality",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "image_laterality",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "sop_class_uid",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "version",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "manufacturer_model_version",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "manufacturer_device_class_uid",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "manufacturer_device_identifier",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "modifying_device_manufacturer",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "institution_department_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "conversion_type",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "secondary_capture_device_manufacturer",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "secondary_capture_device_manufacturer_model_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "series_description_code_sequence",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "counter",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "business_date",
+          "type": "VARCHAR(10)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "business_month",
+          "type": "VARCHAR(7)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "cal_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "img_data_source",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "img_data_store",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        }
+      ],
+      "primary_keys": [
+        "organ_code",
+        "system_id",
+        "ris_study_id",
+        "pacs_series_id"
+      ],
+      "indexes": [
+        "series_by_study"
+      ]
+    },
+    {
+      "name": "dwd_dp_study_info",
+      "columns": [
+        {
+          "name": "link_id",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "primary_key": 1
+        },
+        {
+          "name": "mt",
+          "type": "DATE",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_code",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "ris_study_id",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "system_id",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "load_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "primary_key",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_name",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "global_id",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_no",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "proj_no",
+          "type": "VARCHAR(5120)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "hos_proj_no",
+          "type": "VARCHAR(5120)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "proj_name",
+          "type": "VARCHAR(5120)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "ckpt_name",
+          "type": "VARCHAR(5120)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_methodname",
+          "type": "VARCHAR(5120)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_dpt_code",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_dpt_name",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "dev_room",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "dev_name",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_modality",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_desc",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_status",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "reg_dt",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "reg_doc_idcard",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "reg_doc_name",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "arrive_dt",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_dt",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_doc_idcard",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_doc_name",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "system_patient_id",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "cardtype",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "cardno",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "idcard_hos_type",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "idcard_hos",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "patient_idcard",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "ename",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "sex",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "birthday",
+          "type": "DATE",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "mobile",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "op_em_hp_ex_mark",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "op_em_hp_ex_no",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "img_count",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "disable_flag",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "hash_id",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_process_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_receive_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_store_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_center",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_organ_code",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_organ_name",
+          "type": "VARCHAR(5120)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "pric_code",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "del_flag",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "md5_key",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "upload_status",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "order_code",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "age",
+          "type": "DECIMAL(4, 1)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "address",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "marital_status",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "nation",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "nationality",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "sample_sampling_dt",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "opt_code",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "opt_name",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "int_object_name",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "opt_method_desc",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "opt_count",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "opt_dt",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "ane_method_code",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "ane_obs_result",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "ane_caw_code",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "ane_name",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "diag_pro_desc",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_sample_code",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "sample_status",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "sample_sta_name",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "film_type",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "charge",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "instr_code",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "check_organ_lv",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "version",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "counter",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "business_date",
+          "type": "VARCHAR(10)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "business_month",
+          "type": "VARCHAR(7)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "cal_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "img_data_source",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "img_data_store",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_admdvs",
+          "type": "VARCHAR(6)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_lv",
+          "type": "VARCHAR(6)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "fixmedins_code",
+          "type": "VARCHAR(12)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "fixmedins_name",
+          "type": "VARCHAR(80)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "exam_part",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_method",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_name",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "dev_code",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "reg_doc_med_no",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_doc_med_no",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "primary_key": 0
+        }
+      ],
+      "primary_keys": [
+        "link_id"
+      ],
+      "indexes": []
+    },
+    {
+      "name": "dwd_film_whole_process_di",
+      "columns": [
+        {
+          "name": "combine_link_id",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "primary_key": 1
+        },
+        {
+          "name": "mt",
+          "type": "DATE",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "load_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_code",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_level",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_level_ji",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_level_deng",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_city_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_city_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_area_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_area_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_is_union",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_union_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_union_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "ris_study_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "system_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "exam_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "study_link_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "global_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "op_em_hp_ex_mark",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "op_em_hp_ex_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "op_em_hp_ex_no",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_process_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_receive_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_store_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "dev_room",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "dev_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_center",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "ckpt_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_methodname",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "exam_item_code",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "exam_item_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "proj_no",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "hos_proj_no",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "proj_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_modality",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_modality_std",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "modality_std_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "app_global_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "app_link_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_no",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "app_update_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "app_data_receive_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "app_data_store_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "app_data_process_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "app_dpt_code",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "app_dpt_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "apply_dt",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "app_bill_type",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "app_bill_type_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "app_cnt",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_dpt_code",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_dpt_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_desc",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_status",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "reg_dt",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "arrive_dt",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_dt",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "img_count",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "pric_code",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "result_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_global_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_link_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_code",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_status",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_dt",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rv_dt",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_type",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_type_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_descrip",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_seeing",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_pub_dt",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "if_critical",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_critical_value",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "snapshot_count",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_image_count",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_share",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_update_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_data_receive_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_data_store_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_data_process_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_cnt",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_empi",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "system_patient_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_global_empi",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "cardtype",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "cardno",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "idcard_hos_type",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "idcard_hos",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "patient_idcard",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "ename",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "sex",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "sex_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "birthday",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "mobile",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "app_doc_idcard",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "app_doc_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "reg_doc_idcard",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "reg_doc_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_doc_idcard",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chk_doc_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_idcard",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rv_idcard",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rv_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "apply_to_regist_elapse",
+          "type": "DECIMAL(38, 2)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "regist_to_check_elapse",
+          "type": "DECIMAL(38, 2)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "check_to_report_elapse",
+          "type": "DECIMAL(38, 2)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "report_to_verify_elapse",
+          "type": "DECIMAL(38, 2)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "is_belong_huren_item",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "huren_code",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "huren_item",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "cecd_item",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "exam_item_cnt",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "belong_huren_item_cnt",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "upload_status",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "ks3_image_cnt",
+          "type": "BIGINT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "ks3_total_size",
+          "type": "BIGINT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "ks3_upload_time_min",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "ks3_upload_time_max",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "update_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "series_image_cnt",
+          "type": "BIGINT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "series_cnt",
+          "type": "BIGINT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "series_min_data_process_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "series_min_data_receive_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "series_min_data_store_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "series_min_dcm_analysis_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "series_min_dcm_upload_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "series_max_data_process_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "series_max_data_receive_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "series_max_data_store_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "series_max_dcm_analysis_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "series_max_dcm_upload_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "series_institution_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "series_manufacturer",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "series_manufacturer_std",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "series_manufacturers_model_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "series_station_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "series_software_version",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "series_study_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "yb_exam_item_code",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "yb_exam_item_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "yb_count",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "app_business_date",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_business_date",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "series_business_date",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "ks3_business_date",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "biggest_business_date",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "public_flag",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "check_business_date",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "check_cnt",
+          "type": "BIGINT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "biggest_business_month",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "biggest_data_store_time",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "counter",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        }
+      ],
+      "primary_keys": [
+        "combine_link_id"
+      ],
+      "indexes": []
+    },
+    {
+      "name": "ods_dp_registration_info",
+      "columns": [
+        {
+          "name": "organ_code",
+          "type": "VARCHAR(18)",
+          "nullable": false,
+          "primary_key": 1
+        },
+        {
+          "name": "organ_name",
+          "type": "VARCHAR(80)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_admdvs",
+          "type": "VARCHAR(6)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_lv",
+          "type": "VARCHAR(6)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "fix_organ_code",
+          "type": "VARCHAR(12)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "fix_organ_name",
+          "type": "VARCHAR(80)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "data_source",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "primary_key": 2
+        },
+        {
+          "name": "reg_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "primary_key": 3
+        },
+        {
+          "name": "reg_type",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "mdtrt_sn",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "mdtrt_id",
+          "type": "VARCHAR(30)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "op_em_mark",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "visit_date",
+          "type": "DATETIME",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "back_mark",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "empi",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "psn_no",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(1000)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "cardtype",
+          "type": "VARCHAR(2)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "cardno",
+          "type": "VARCHAR(24)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "reg_date",
+          "type": "DATETIME",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "reg_doc_med_no",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "reg_dept_code",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "reg_dept_name",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "disable_flag",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": 0
+        }
+      ],
+      "primary_keys": [
+        "organ_code",
+        "data_source",
+        "reg_id"
+      ],
+      "indexes": []
+    },
+    {
+      "name": "ods_dp_settlement_detail_duplicate",
+      "columns": [
+        {
+          "name": "data_store_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_code",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "primary_key": 1
+        },
+        {
+          "name": "data_source",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "primary_key": 2
+        },
+        {
+          "name": "setl_hos_id",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "primary_key": 3
+        },
+        {
+          "name": "setl_fee_list_id",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "primary_key": 4
+        },
+        {
+          "name": "organ_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "setl_med_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "med_pay_flag",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rpt_no",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "feedetl_sn",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "init_feedetl_sn",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "chrgitm_lv",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "bilg_dept_code",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "bilg_dept_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "hos_proj_no",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "hos_proj_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "hilist_code",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "hilist_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "list_type",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "med_list_code",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "medins_list_code",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "medins_list_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "med_chrgitm_type",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "prodname",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "spec",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "dosform_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "cnt",
+          "type": "DECIMAL(18, 4)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "pric",
+          "type": "DECIMAL(18, 4)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "selfpay_prop",
+          "type": "DECIMAL(18, 4)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "overlmt_selfpay",
+          "type": "DECIMAL(18, 4)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "det_item_fee_sumamt",
+          "type": "DECIMAL(18, 4)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "inscp_amt",
+          "type": "DECIMAL(18, 4)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "disable_flag",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "hash_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_process_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_receive_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "cz_apply_fk",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "js_apply_fk",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_store",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        }
+      ],
+      "primary_keys": [
+        "organ_code",
+        "data_source",
+        "setl_hos_id",
+        "setl_fee_list_id"
+      ],
+      "indexes": [
+        "detail_by_application"
+      ]
+    },
+    {
+      "name": "ods_dp_settlement_info_duplicate",
+      "columns": [
+        {
+          "name": "data_store_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_code",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "primary_key": 1
+        },
+        {
+          "name": "data_source",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "primary_key": 2
+        },
+        {
+          "name": "setl_hos_id",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "primary_key": 3
+        },
+        {
+          "name": "init_setl_hos_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_admdvs",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_lv",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "fix_organ_code",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "fix_organ_name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "setl_med_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "init_setl_med_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "visit_number",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "visit_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "med_pay_flag",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "psn_no",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "cardtype",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "cardno",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "med_ins_token_cd",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "soc_sec_card_no",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "sex",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "birthday",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "insu_admdvs",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "insutype",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "pay_loc",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "op_em_hp_ex_mark",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "op_em_hp_ex_no",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "rcd_dt",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "invoice_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "invoice_no",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "invoice_dt",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "refd_setl_flag",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "med_type",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "medfee_sumamt",
+          "type": "DECIMAL(18, 4)",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "fulamt_ownpay_amt",
+          "type": "DECIMAL(18, 4)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "overlmt_selfpay",
+          "type": "DECIMAL(18, 4)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "preselfpay_amt",
+          "type": "DECIMAL(18, 4)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "inscp_scp_amt",
+          "type": "DECIMAL(18, 4)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "act_pay_dedc",
+          "type": "DECIMAL(18, 4)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "hifp_pay",
+          "type": "DECIMAL(18, 4)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "pool_prop_selfpay",
+          "type": "DECIMAL(18, 4)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "cvlserv_pay",
+          "type": "DECIMAL(18, 4)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "hifes_pay",
+          "type": "DECIMAL(18, 4)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "hifmi_pay",
+          "type": "DECIMAL(18, 4)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "hifob_pay",
+          "type": "DECIMAL(18, 4)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "maf_pay",
+          "type": "DECIMAL(18, 4)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "oth_pay",
+          "type": "DECIMAL(18, 4)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "fund_pay_sumamt",
+          "type": "DECIMAL(18, 4)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "psn_part_amt",
+          "type": "DECIMAL(18, 4)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "acct_pay",
+          "type": "DECIMAL(18, 4)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "psn_cash_pay",
+          "type": "DECIMAL(18, 4)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "hosp_part_amt",
+          "type": "DECIMAL(18, 4)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "acct_mulaid_pay",
+          "type": "DECIMAL(18, 4)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "hifdm_pay",
+          "type": "DECIMAL(18, 4)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "matn_finsubs_pay",
+          "type": "DECIMAL(18, 4)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "hi_wallet_pay",
+          "type": "DECIMAL(18, 4)",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "clr_way",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "clr_type",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "opter",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "detail_num",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "disable_flag",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "hash_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_process_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_receive_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_store",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        }
+      ],
+      "primary_keys": [
+        "organ_code",
+        "data_source",
+        "setl_hos_id"
+      ],
+      "indexes": []
+    },
+    {
+      "name": "ods_dp_settlement_refund_duplicate",
+      "columns": [
+        {
+          "name": "data_store_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "organ_code",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "primary_key": 1
+        },
+        {
+          "name": "data_source",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "primary_key": 2
+        },
+        {
+          "name": "setl_hos_id",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "primary_key": 3
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "init_setl_hos_id",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key": 0
+        },
+        {
+          "name": "fix_organ_code",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "setl_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "init_setl_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "hash_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_store",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_process_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        },
+        {
+          "name": "data_receive_time",
+          "type": "DATETIME",
+          "nullable": true,
+          "primary_key": 0
+        }
+      ],
+      "primary_keys": [
+        "organ_code",
+        "data_source",
+        "setl_hos_id"
+      ],
+      "indexes": []
+    }
+  ],
+  "views": [
+    "APPLY_INFO",
+    "CHK_INFO",
+    "REGISTRATION_INFO",
+    "RPT_INFO",
+    "SETL_INFO",
+    "SETL_REFD_INFO"
+  ],
+  "foreign_keys": [
+    {
+      "name": null,
+      "constrained_columns": [
+        "link_id",
+        "organ_code",
+        "system_id",
+        "ris_study_id"
+      ],
+      "referred_schema": null,
+      "referred_table": "dwd_dp_study_info",
+      "referred_columns": [
+        "link_id",
+        "organ_code",
+        "system_id",
+        "ris_study_id"
+      ],
+      "options": {},
+      "table": "dwd_dp_apply_info"
+    },
+    {
+      "name": null,
+      "constrained_columns": [
+        "link_id",
+        "rpt_no"
+      ],
+      "referred_schema": null,
+      "referred_table": "dwd_dp_study_info",
+      "referred_columns": [
+        "link_id",
+        "rpt_no"
+      ],
+      "options": {},
+      "table": "dwd_dp_apply_info"
+    },
+    {
+      "name": null,
+      "constrained_columns": [
+        "organ_code",
+        "visit_number"
+      ],
+      "referred_schema": null,
+      "referred_table": "ods_dp_registration_info",
+      "referred_columns": [
+        "organ_code",
+        "mdtrt_sn"
+      ],
+      "options": {},
+      "table": "dwd_dp_apply_info"
+    },
+    {
+      "name": null,
+      "constrained_columns": [
+        "series_key"
+      ],
+      "referred_schema": null,
+      "referred_table": "dwd_dp_series_info",
+      "referred_columns": [
+        "primary_key"
+      ],
+      "options": {},
+      "table": "dwd_dp_oss_image_info"
+    },
+    {
+      "name": null,
+      "constrained_columns": [
+        "link_id",
+        "organ_code",
+        "system_id",
+        "ris_study_id"
+      ],
+      "referred_schema": null,
+      "referred_table": "dwd_dp_study_info",
+      "referred_columns": [
+        "link_id",
+        "organ_code",
+        "system_id",
+        "ris_study_id"
+      ],
+      "options": {},
+      "table": "dwd_dp_report_info"
+    },
+    {
+      "name": null,
+      "constrained_columns": [
+        "link_id",
+        "rpt_no"
+      ],
+      "referred_schema": null,
+      "referred_table": "dwd_dp_study_info",
+      "referred_columns": [
+        "link_id",
+        "rpt_no"
+      ],
+      "options": {},
+      "table": "dwd_dp_report_info"
+    },
+    {
+      "name": null,
+      "constrained_columns": [
+        "organ_code",
+        "rpt_no"
+      ],
+      "referred_schema": null,
+      "referred_table": "dwd_dp_apply_info",
+      "referred_columns": [
+        "organ_code",
+        "rpt_no"
+      ],
+      "options": {},
+      "table": "dwd_dp_report_info"
+    },
+    {
+      "name": null,
+      "constrained_columns": [
+        "link_id",
+        "organ_code",
+        "system_id",
+        "ris_study_id"
+      ],
+      "referred_schema": null,
+      "referred_table": "dwd_dp_study_info",
+      "referred_columns": [
+        "link_id",
+        "organ_code",
+        "system_id",
+        "ris_study_id"
+      ],
+      "options": {},
+      "table": "dwd_dp_series_info"
+    },
+    {
+      "name": null,
+      "constrained_columns": [
+        "study_link_id"
+      ],
+      "referred_schema": null,
+      "referred_table": "dwd_dp_study_info",
+      "referred_columns": [
+        "link_id"
+      ],
+      "options": {},
+      "table": "dwd_film_whole_process_di"
+    },
+    {
+      "name": null,
+      "constrained_columns": [
+        "app_link_id"
+      ],
+      "referred_schema": null,
+      "referred_table": "dwd_dp_study_info",
+      "referred_columns": [
+        "link_id"
+      ],
+      "options": {},
+      "table": "dwd_film_whole_process_di"
+    },
+    {
+      "name": null,
+      "constrained_columns": [
+        "rpt_link_id"
+      ],
+      "referred_schema": null,
+      "referred_table": "dwd_dp_study_info",
+      "referred_columns": [
+        "link_id"
+      ],
+      "options": {},
+      "table": "dwd_film_whole_process_di"
+    },
+    {
+      "name": null,
+      "constrained_columns": [
+        "organ_code",
+        "rpt_no"
+      ],
+      "referred_schema": null,
+      "referred_table": "dwd_dp_apply_info",
+      "referred_columns": [
+        "organ_code",
+        "rpt_no"
+      ],
+      "options": {},
+      "table": "dwd_film_whole_process_di"
+    },
+    {
+      "name": null,
+      "constrained_columns": [
+        "organ_code",
+        "data_source",
+        "setl_hos_id"
+      ],
+      "referred_schema": null,
+      "referred_table": "ods_dp_settlement_info_duplicate",
+      "referred_columns": [
+        "organ_code",
+        "data_source",
+        "setl_hos_id"
+      ],
+      "options": {},
+      "table": "ods_dp_settlement_detail_duplicate"
+    },
+    {
+      "name": null,
+      "constrained_columns": [
+        "organ_code",
+        "rpt_no"
+      ],
+      "referred_schema": null,
+      "referred_table": "dwd_dp_apply_info",
+      "referred_columns": [
+        "organ_code",
+        "rpt_no"
+      ],
+      "options": {},
+      "table": "ods_dp_settlement_detail_duplicate"
+    },
+    {
+      "name": null,
+      "constrained_columns": [
+        "organ_code",
+        "data_source",
+        "init_feedetl_sn"
+      ],
+      "referred_schema": null,
+      "referred_table": "ods_dp_settlement_detail_duplicate",
+      "referred_columns": [
+        "organ_code",
+        "data_source",
+        "feedetl_sn"
+      ],
+      "options": {},
+      "table": "ods_dp_settlement_detail_duplicate"
+    },
+    {
+      "name": null,
+      "constrained_columns": [
+        "js_apply_fk"
+      ],
+      "referred_schema": null,
+      "referred_table": "dwd_dp_apply_info",
+      "referred_columns": [
+        "primary_key"
+      ],
+      "options": {},
+      "table": "ods_dp_settlement_detail_duplicate"
+    },
+    {
+      "name": null,
+      "constrained_columns": [
+        "cz_apply_fk"
+      ],
+      "referred_schema": null,
+      "referred_table": "dwd_dp_apply_info",
+      "referred_columns": [
+        "primary_key"
+      ],
+      "options": {},
+      "table": "ods_dp_settlement_detail_duplicate"
+    },
+    {
+      "name": null,
+      "constrained_columns": [
+        "organ_code",
+        "visit_number"
+      ],
+      "referred_schema": null,
+      "referred_table": "ods_dp_registration_info",
+      "referred_columns": [
+        "organ_code",
+        "mdtrt_sn"
+      ],
+      "options": {},
+      "table": "ods_dp_settlement_info_duplicate"
+    },
+    {
+      "name": null,
+      "constrained_columns": [
+        "organ_code",
+        "data_source",
+        "init_setl_hos_id"
+      ],
+      "referred_schema": null,
+      "referred_table": "ods_dp_settlement_info_duplicate",
+      "referred_columns": [
+        "organ_code",
+        "data_source",
+        "setl_hos_id"
+      ],
+      "options": {},
+      "table": "ods_dp_settlement_info_duplicate"
+    },
+    {
+      "name": null,
+      "constrained_columns": [
+        "organ_code",
+        "data_source",
+        "setl_hos_id"
+      ],
+      "referred_schema": null,
+      "referred_table": "ods_dp_settlement_info_duplicate",
+      "referred_columns": [
+        "organ_code",
+        "data_source",
+        "setl_hos_id"
+      ],
+      "options": {},
+      "table": "ods_dp_settlement_refund_duplicate"
+    },
+    {
+      "name": null,
+      "constrained_columns": [
+        "organ_code",
+        "data_source",
+        "init_setl_hos_id"
+      ],
+      "referred_schema": null,
+      "referred_table": "ods_dp_settlement_info_duplicate",
+      "referred_columns": [
+        "organ_code",
+        "data_source",
+        "setl_hos_id"
+      ],
+      "options": {},
+      "table": "ods_dp_settlement_refund_duplicate"
+    }
+  ]
+}

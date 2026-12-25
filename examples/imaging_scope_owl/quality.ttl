@@ -1,0 +1,13 @@
+@prefix i: <https://example.org/imaging/ontology/> .
+@prefix a: <https://example.org/imaging/audit/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+a:ReviewedReport owl:equivalentClass [
+    a owl:Restriction ; owl:onProperty i:secondReviewTime ; owl:someValuesFrom xsd:string
+] .
+a:hasReport owl:inverseOf i:reportsStudy .
+a:ReviewedStudy owl:equivalentClass [
+    a owl:Restriction ; owl:onProperty a:hasReport ; owl:someValuesFrom a:ReviewedReport
+] .

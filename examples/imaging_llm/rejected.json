@@ -1,0 +1,174 @@
+{
+  "missing_evidence_plan": {
+    "step": "LLM · 查询规划",
+    "input": {
+      "model": "gpt-5.6-sol",
+      "prompt": "根据已识别意图和 Semantica 业务本体选择实际需要的查询操作。\n意图 {\"route\":\"reasoning\",\"metrics\":[\"reversal\"],\"hospital\":\"常州明澜医院\",\"dashboard\":null,\"chart\":false,\"clarify\":null}\n指标 [{\"ontology\":\"imaging.ttl\",\"metric\":\"reversal\",\"path\":[\"Refund\",\"reversal\",\"Settlement\"],\"refund_field\":\"setl_hos_id\",\"definition\":\"本次冲退关联率 = 匹配到本次冲退结算的退费笔数 ÷ 全部退费笔数 × 100%。在同一机构、同一系统内，用 SETL_REFD_INFO.setl_hos_id 匹配 SETL_INFO.setl_hos_id。匹配到至少一条明细即计一笔。无退费时该指标为空，关联成功不代表所有明细齐全。\"}]\n可用关系 {\"requestsStudy\":[\"Application\",\"requestsStudy\",\"Study\"],\"billedOn\":[\"FeeLine\",\"billedOn\",\"Settlement\"],\"forApplication\":[\"FeeLine\",\"forApplication\",\"Application\"],\"reversesLine\":[\"FeeLine\",\"reversesLine\",\"FeeLine\"],\"reversal\":[\"Refund\",\"reversal\",\"Settlement\"],\"original\":[\"Refund\",\"original\",\"Settlement\"]}\n接收端 {\"dim_main_medical_organ_da\":[\"organ_code\",\"organ_name\"],\"SETL_REFD_INFO\":[\"organ_code\",\"system_id\",\"init_setl_hos_id\",\"setl_hos_id\"],\"SETL_INFO\":[\"organ_code\",\"system_id\",\"setl_hos_id\"]}\n源端 {\"ods_dp_settlement_detail_duplicate\":[\"organ_code\",\"data_source\",\"setl_hos_id\",\"feedetl_sn\",\"init_feedetl_sn\",\"rpt_no\",\"hilist_name\",\"cnt\",\"pric\",\"det_item_fee_sumamt\"],\"dwd_dp_apply_info\":[\"organ_code\",\"rpt_no\",\"link_id\"],\"dwd_dp_study_info\":[\"organ_code\",\"link_id\",\"proj_name\"]}\nsummary 按医院统计所选指标。gaps 定位接收端缺失的冲退单并取原单号。\nevidence 根据缺口键沿源端费用行、原行、申请、检查取证。按数据依赖顺序安排，\n仅在归因诊断时需要取证，先核实汇总，有缺口再查单，逐单取证。每步写明粒度、目标和关联方式。\nrelations 只填实际使用的关系名。summary 只选所问结算角色，count 不需角色。\ngaps 需要 original、reversal。evidence 要选齐费用行到结算、原行、申请、检查的四条关系。\n要图时 visualization 选 bar，其余为 none。不要写 SQL 或推测查询结果。\n\n只返回一个 JSON 对象，不要使用 Markdown 代码块，不要添加额外说明。\n\nJSON schema:\n{\n  \"$defs\": {\n    \"Operation\": {\n      \"properties\": {\n        \"name\": {\n          \"enum\": [\n            \"summary\",\n            \"gaps\",\n            \"evidence\"\n          ],\n          \"title\": \"Name\",\n          \"type\": \"string\"\n        },\n        \"goal\": {\n          \"minLength\": 1,\n          \"title\": \"Goal\",\n          \"type\": \"string\"\n        },\n        \"relations\": {\n          \"items\": {\n            \"type\": \"string\"\n          },\n          \"title\": \"Relations\",\n          \"type\": \"array\"\n        }\n      },\n      \"required\": [\n        \"name\",\n        \"goal\",\n        \"relations\"\n      ],\n      \"title\": \"Operation\",\n      \"type\": \"object\"\n    }\n  },\n  \"properties\": {\n    \"operations\": {\n      \"items\": {\n        \"$ref\": \"#/$defs/Operation\"\n      },\n      \"maxItems\": 3,\n      \"minItems\": 1,\n      \"title\": \"Operations\",\n      \"type\": \"array\"\n    },\n    \"visualization\": {\n      \"enum\": [\n        \"bar\",\n        \"none\"\n      ],\n      \"title\": \"Visualization\",\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"operations\",\n    \"visualization\"\n  ],\n  \"title\": \"Plan\",\n  \"type\": \"object\"\n}"
+    },
+    "output": {
+      "response": "{\"operations\":[{\"name\":\"summary\",\"goal\":\"按常州明澜医院统计本次冲退关联率；先核实汇总，匹配规则为同一机构、同一系统内以 SETL_REFD_INFO.setl_hos_id 关联 SETL_INFO.setl_hos_id，至少匹配到一条明细计一笔。\",\"relations\":[\"reversal\"]}],\"visualization\":\"none\"}",
+      "model": "gpt-5.6-sol",
+      "usage": {
+        "input_tokens": 907,
+        "output_tokens": 94,
+        "total_tokens": 1001,
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 0
+        }
+      }
+    }
+  },
+  "excessive_access_plan": {
+    "step": "LLM · 查询规划",
+    "input": {
+      "model": "gpt-5.6-sol",
+      "prompt": "根据已识别意图和 Semantica 业务本体选择实际需要的查询操作。\n意图 {\"route\":\"report\",\"metrics\":[\"original\",\"reversal\"],\"hospital\":null,\"dashboard\":null,\"chart\":true,\"clarify\":null}\n指标 [{\"ontology\":\"imaging.ttl\",\"metric\":\"original\",\"path\":[\"Refund\",\"original\",\"Settlement\"],\"refund_field\":\"init_setl_hos_id\",\"definition\":\"原缴费关联率 = 匹配到原缴费结算的退费笔数 ÷ 全部退费笔数 × 100%。在同一机构、同一系统内，用 SETL_REFD_INFO.init_setl_hos_id 匹配 SETL_INFO.setl_hos_id。匹配到至少一条明细即计一笔。无退费时该指标为空，关联成功不代表所有明细齐全。\"},{\"ontology\":\"imaging.ttl\",\"metric\":\"reversal\",\"path\":[\"Refund\",\"reversal\",\"Settlement\"],\"refund_field\":\"setl_hos_id\",\"definition\":\"本次冲退关联率 = 匹配到本次冲退结算的退费笔数 ÷ 全部退费笔数 × 100%。在同一机构、同一系统内，用 SETL_REFD_INFO.setl_hos_id 匹配 SETL_INFO.setl_hos_id。匹配到至少一条明细即计一笔。无退费时该指标为空，关联成功不代表所有明细齐全。\"}]\n可用关系 {\"requestsStudy\":[\"Application\",\"requestsStudy\",\"Study\"],\"billedOn\":[\"FeeLine\",\"billedOn\",\"Settlement\"],\"forApplication\":[\"FeeLine\",\"forApplication\",\"Application\"],\"reversesLine\":[\"FeeLine\",\"reversesLine\",\"FeeLine\"],\"reversal\":[\"Refund\",\"reversal\",\"Settlement\"],\"original\":[\"Refund\",\"original\",\"Settlement\"]}\n接收端 {\"dim_main_medical_organ_da\":[\"organ_code\",\"organ_name\"],\"SETL_REFD_INFO\":[\"organ_code\",\"system_id\",\"init_setl_hos_id\",\"setl_hos_id\"],\"SETL_INFO\":[\"organ_code\",\"system_id\",\"setl_hos_id\"]}\n源端 {\"ods_dp_settlement_detail_duplicate\":[\"organ_code\",\"data_source\",\"setl_hos_id\",\"feedetl_sn\",\"init_feedetl_sn\",\"rpt_no\",\"hilist_name\",\"cnt\",\"pric\",\"det_item_fee_sumamt\"],\"dwd_dp_apply_info\":[\"organ_code\",\"rpt_no\",\"link_id\"],\"dwd_dp_study_info\":[\"organ_code\",\"link_id\",\"proj_name\"]}\nsummary 按医院统计所选指标。gaps 定位接收端缺失的冲退单并取原单号。\nevidence 根据缺口键沿源端费用行、原行、申请、检查取证。按数据依赖顺序安排，\n仅在归因诊断时需要取证，先核实汇总，有缺口再查单，逐单取证。每步写明粒度、目标和关联方式。\nrelations 只填实际使用的关系名。summary 只选所问结算角色，count 不需角色。\ngaps 需要 original、reversal。evidence 要选齐费用行到结算、原行、申请、检查的四条关系。\n要图时 visualization 选 bar，其余为 none。不要写 SQL 或推测查询结果。\n\n只返回一个 JSON 对象，不要使用 Markdown 代码块，不要添加额外说明。\n\nJSON schema:\n{\n  \"$defs\": {\n    \"Operation\": {\n      \"properties\": {\n        \"name\": {\n          \"enum\": [\n            \"summary\",\n            \"gaps\",\n            \"evidence\"\n          ],\n          \"title\": \"Name\",\n          \"type\": \"string\"\n        },\n        \"goal\": {\n          \"minLength\": 1,\n          \"title\": \"Goal\",\n          \"type\": \"string\"\n        },\n        \"relations\": {\n          \"items\": {\n            \"type\": \"string\"\n          },\n          \"title\": \"Relations\",\n          \"type\": \"array\"\n        }\n      },\n      \"required\": [\n        \"name\",\n        \"goal\",\n        \"relations\"\n      ],\n      \"title\": \"Operation\",\n      \"type\": \"object\"\n    }\n  },\n  \"properties\": {\n    \"operations\": {\n      \"items\": {\n        \"$ref\": \"#/$defs/Operation\"\n      },\n      \"maxItems\": 3,\n      \"minItems\": 1,\n      \"title\": \"Operations\",\n      \"type\": \"array\"\n    },\n    \"visualization\": {\n      \"enum\": [\n        \"bar\",\n        \"none\"\n      ],\n      \"title\": \"Visualization\",\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"operations\",\n    \"visualization\"\n  ],\n  \"title\": \"Plan\",\n  \"type\": \"object\"\n}"
+    },
+    "output": {
+      "response": "{\"operations\":[{\"name\":\"summary\",\"goal\":\"按医院为粒度统计所选的原缴费关联率和本次冲退关联率；分别按原缴费结算和本次冲退结算角色计算退费笔数关联情况，不增加其他结算角色。\",\"relations\":[\"original\",\"reversal\"]},{\"name\":\"gaps\",\"goal\":\"按机构和系统定位接收端缺失的冲退结算记录，识别缺失的冲退单并关联取得对应原结算单号。\",\"relations\":[\"original\",\"reversal\"]},{\"name\":\"evidence\",\"goal\":\"仅针对汇总中发现的缺口逐单取证，按费用行、原行、申请、检查的数据依赖顺序，以缺口键为粒度定位费用行，关联其原行、对应申请及检查记录，核实缺失原因。\",\"relations\":[\"billedOn\",\"reversesLine\",\"forApplication\",\"requestsStudy\"]}],\"visualization\":\"bar\"}",
+      "model": "gpt-5.6-sol",
+      "usage": {
+        "input_tokens": 1041,
+        "output_tokens": 651,
+        "total_tokens": 1692,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 435
+        }
+      }
+    }
+  },
+  "unexpected_placeholder": [
+    {
+      "step": "LLM · 生成 SQL · summary",
+      "input": {
+        "model": "gpt-5.6-sol",
+        "prompt": "独立生成一条 SQLite 只读查询，直接从允许表取数。只生成当前任务。\n计划步骤 {\"name\":\"summary\",\"goal\":\"按医院粒度统计原缴费关联率和本次冲退关联率：以接收端退费记录为分母，在同一机构、同一系统内分别用 init_setl_hos_id 和 setl_hos_id 关联结算记录，计算匹配到相应结算的退费笔数占全部退费笔数的比例。\",\"relations\":[\"original\",\"reversal\"]}\n本体关系 [[\"Refund\",\"original\",\"Settlement\"],[\"Refund\",\"reversal\",\"Settlement\"]]\n允许表和字段 {\"dim_main_medical_organ_da\":[\"organ_code\",\"organ_name\"],\"SETL_REFD_INFO\":[\"organ_code\",\"system_id\",\"init_setl_hos_id\",\"setl_hos_id\"],\"SETL_INFO\":[\"organ_code\",\"system_id\",\"setl_hos_id\"]}\n业务约束 机构维表按 organ_code 标识医院，显示 organ_name。退费表 SETL_REFD_INFO 每行一笔。\n各角色对应退费表字段 {\"original\":\"init_setl_hos_id\",\"reversal\":\"setl_hos_id\"}。同机构、同系统，按角色结算号匹配 SETL_INFO.setl_hos_id，\n每笔每个角色只计一次，接收端明细可重复。每家医院一行，保留无退费机构，按机构代码升序。\nrefund_count 为全部退费笔数。各 matched 是该角色已关联的笔数，无匹配则零。\npct 为匹配笔数占全部退费笔数的百分数，浮点运算，保留两位小数。分母为零时百分数为 NULL。\n必须使用的占位符 []，只用于 WHERE 或 JOIN 中的列比较，不得直接作为输出。\n最终列别名集合 [\"organ_code\",\"organ_name\",\"refund_count\",\"original_matched\",\"original_pct\",\"reversal_matched\",\"reversal_pct\"]\n可用非递归 CTE、LEFT JOIN、EXISTS、COUNT(*)、SUM、CASE、NULLIF、ROUND。\n显式写列，禁止 SELECT *、跨库、字符串字面量、LIMIT、写操作、无关子句。数值常量仅限 0、1、2、100 及对应浮点数。\n\n只返回一个 JSON 对象，不要使用 Markdown 代码块，不要添加额外说明。\n\nJSON schema:\n{\n  \"properties\": {\n    \"sql\": {\n      \"minLength\": 1,\n      \"title\": \"Sql\",\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"sql\"\n  ],\n  \"title\": \"GeneratedSQL\",\n  \"type\": \"object\"\n}"
+      },
+      "output": {
+        "response": "{\"sql\":\"WITH refund_agg AS (\\n  SELECT\\n    r.organ_code AS organ_code,\\n    COUNT(*) AS refund_count,\\n    SUM(CASE WHEN EXISTS (\\n      SELECT 1\\n      FROM SETL_INFO AS s\\n      WHERE s.organ_code = r.organ_code\\n        AND s.system_id = r.system_id\\n        AND s.setl_hos_id = r.init_setl_hos_id\\n    ) THEN 1 ELSE 0 END) AS original_matched,\\n    SUM(CASE WHEN EXISTS (\\n      SELECT 1\\n      FROM SETL_INFO AS s\\n      WHERE s.organ_code = r.organ_code\\n        AND s.system_id = r.system_id\\n        AND s.setl_hos_id = r.setl_hos_id\\n    ) THEN 1 ELSE 0 END) AS reversal_matched\\n  FROM SETL_REFD_INFO AS r\\n  GROUP BY r.organ_code\\n)\\nSELECT\\n  d.organ_code AS organ_code,\\n  d.organ_name AS organ_name,\\n  CASE WHEN a.refund_count IS NULL THEN 0 ELSE a.refund_count END AS refund_count,\\n  CASE WHEN a.original_matched IS NULL THEN 0 ELSE a.original_matched END AS original_matched,\\n  ROUND(100.0 * a.original_matched / NULLIF(a.refund_count, 0), 2) AS original_pct,\\n  CASE WHEN a.reversal_matched IS NULL THEN 0 ELSE a.reversal_matched END AS reversal_matched,\\n  ROUND(100.0 * a.reversal_matched / NULLIF(a.refund_count, 0), 2) AS reversal_pct\\nFROM dim_main_medical_organ_da AS d\\nLEFT JOIN refund_agg AS a\\n  ON a.organ_code = d.organ_code\\nWHERE d.organ_code = []\\nORDER BY d.organ_code\"}",
+        "model": "gpt-5.6-sol",
+        "usage": {
+          "input_tokens": 600,
+          "output_tokens": 784,
+          "total_tokens": 1384,
+          "input_token_details": {
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "reasoning": 387
+          }
+        }
+      }
+    },
+    {
+      "step": "SQL 校验未通过",
+      "input": "summary",
+      "output": "无法解析查询或校验字段 Column '' could not be resolved. Line: 33, Col: 23"
+    }
+  ],
+  "incorrect_unit": [
+    {
+      "step": "LLM · 生成 SQL · evidence",
+      "input": {
+        "model": "gpt-5.6-sol",
+        "prompt": "独立生成一条 SQLite 只读查询，直接从允许表取数。只生成当前任务。\n计划步骤 {\"name\":\"evidence\",\"goal\":\"仅对 gaps 得到的每一笔异常冲退单逐单取证，并保持机构和数据源/系统边界一致。先以 organ_code 和异常 setl_hos_id 关联 ods_dp_settlement_detail_duplicate 的冲退费用行，并按 organ_code、data_source、setl_hos_id、feedetl_sn 去重；再用冲退行的 init_feedetl_sn 在同机构、同数据源内匹配原费用行 feedetl_sn，核对费用行反冲链并取得原行 rpt_no、hilist_name、cnt、pric、det_item_fee_sumamt。随后用 organ_code、rpt_no 将原费用行关联 dwd_dp_apply_info，取得 link_id，再用 organ_code、link_id 关联 dwd_dp_study_info，取得 proj_name。按异常冲退单号、冲退费用行、原费用行、申请、检查项目粒度保留证据；一对多关联不合并不同明细，仅对完全相同业务键去重，并标记各阶段是否匹配，从而指出具体异常单、对应检查及缺失发生在接收端结算、源端费用行、原行、申请或检查哪一环；只有源端存在完整冲退链而接收端缺少对应本次冲退结算时，才形成支持医院漏传或接收链路遗漏的证据，不能仅凭关联率直接归因。\",\"relations\":[\"billedOn\",\"reversesLine\",\"forApplication\",\"requestsStudy\"]}\n本体关系 [[\"FeeLine\",\"billedOn\",\"Settlement\"],[\"FeeLine\",\"reversesLine\",\"FeeLine\"],[\"FeeLine\",\"forApplication\",\"Application\"],[\"Application\",\"requestsStudy\",\"Study\"]]\n允许表和字段 {\"ods_dp_settlement_detail_duplicate\":[\"organ_code\",\"data_source\",\"setl_hos_id\",\"feedetl_sn\",\"init_feedetl_sn\",\"rpt_no\",\"hilist_name\",\"cnt\",\"pric\",\"det_item_fee_sumamt\"],\"dwd_dp_apply_info\":[\"organ_code\",\"rpt_no\",\"link_id\"],\"dwd_dp_study_info\":[\"organ_code\",\"link_id\",\"proj_name\"]}\n业务约束 源端费用表分别代表冲退行和原行。冲退行按 :organ_code、:system_id 对应\ndata_source、:reversal_id 对应 setl_hos_id 定位，原行同机构同系统、结算号为 :original_id，\n且原行 feedetl_sn 等于冲退行 init_feedetl_sn。冲退行通过同机构 rpt_no 找申请，再同机构 link_id 找检查。\n保留没有匹配的冲退行。返回的业务键必须来自字段。original_id 从原行结算号取，reversal_id 从冲退行取。\n两侧 line 指 feedetl_sn，qty 指 cnt，price 指 pric，item 指 hilist_name，金额指 det_item_fee_sumamt。\namount_yuan、reference_line、rpt_no 均来自冲退行，reference_line 为 init_feedetl_sn。\noriginal_rpt 为原行 rpt_no。row_count 是全部返回行的窗口计数。\n所有层都保留原始行，严禁 DISTINCT、GROUP BY 或其它去重，以便发现歧义。\n范围和参数 使用以下命名参数 :organ_code、:system_id、:original_id、:reversal_id。只用于 WHERE 或 JOIN 中的列比较，不得直接作为输出。\n最终列别名集合 [\"organ_code\",\"system_id\",\"original_id\",\"reversal_id\",\"reversal_line\",\"original_line\",\"amount_yuan\",\"rpt_no\",\"link_id\",\"proj_name\",\"row_count\",\"reference_line\",\"original_amount\",\"original_qty\",\"reversal_qty\",\"original_price\",\"reversal_price\",\"original_item\",\"reversal_item\",\"original_rpt\"]\n可用非递归 CTE、LEFT JOIN、EXISTS、COUNT(*)、SUM、CASE、NULLIF、ROUND。\n显式写列，禁止 SELECT *、跨库、字符串字面量、LIMIT、写操作、无关子句。数值常量仅限 0、1、2、100 及对应浮点数。\n\n只返回一个 JSON 对象，不要使用 Markdown 代码块，不要添加额外说明。\n\nJSON schema:\n{\n  \"properties\": {\n    \"sql\": {\n      \"minLength\": 1,\n      \"title\": \"Sql\",\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"sql\"\n  ],\n  \"title\": \"GeneratedSQL\",\n  \"type\": \"object\"\n}"
+      },
+      "output": {
+        "response": "{\"sql\":\"SELECT\\n    reversal_fee.organ_code AS organ_code,\\n    reversal_fee.data_source AS system_id,\\n    original_fee.setl_hos_id AS original_id,\\n    reversal_fee.setl_hos_id AS reversal_id,\\n    reversal_fee.feedetl_sn AS reversal_line,\\n    original_fee.feedetl_sn AS original_line,\\n    ROUND(reversal_fee.det_item_fee_sumamt / 100.0, 2) AS amount_yuan,\\n    reversal_fee.rpt_no AS rpt_no,\\n    apply_info.link_id AS link_id,\\n    study_info.proj_name AS proj_name,\\n    COUNT(*) OVER () AS row_count,\\n    reversal_fee.init_feedetl_sn AS reference_line,\\n    original_fee.det_item_fee_sumamt AS original_amount,\\n    original_fee.cnt AS original_qty,\\n    reversal_fee.cnt AS reversal_qty,\\n    original_fee.pric AS original_price,\\n    reversal_fee.pric AS reversal_price,\\n    original_fee.hilist_name AS original_item,\\n    reversal_fee.hilist_name AS reversal_item,\\n    original_fee.rpt_no AS original_rpt\\nFROM ods_dp_settlement_detail_duplicate AS reversal_fee\\nLEFT JOIN ods_dp_settlement_detail_duplicate AS original_fee\\n    ON original_fee.organ_code = reversal_fee.organ_code\\n   AND original_fee.data_source = reversal_fee.data_source\\n   AND original_fee.setl_hos_id = :original_id\\n   AND original_fee.feedetl_sn = reversal_fee.init_feedetl_sn\\nLEFT JOIN dwd_dp_apply_info AS apply_info\\n    ON apply_info.organ_code = reversal_fee.organ_code\\n   AND apply_info.rpt_no = reversal_fee.rpt_no\\nLEFT JOIN dwd_dp_study_info AS study_info\\n    ON study_info.organ_code = apply_info.organ_code\\n   AND study_info.link_id = apply_info.link_id\\nWHERE reversal_fee.organ_code = :organ_code\\n  AND reversal_fee.data_source = :system_id\\n  AND reversal_fee.setl_hos_id = :reversal_id\"}",
+        "model": "gpt-5.6-sol",
+        "usage": {
+          "input_tokens": 1005,
+          "output_tokens": 597,
+          "total_tokens": 1602,
+          "input_token_details": {
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "reasoning": 174
+          }
+        }
+      }
+    },
+    {
+      "step": "校验 SQL 并绑定参数",
+      "input": {
+        "operation": "evidence",
+        "params": {
+          "organ_code": "12320411467389527W",
+          "system_id": "HIS1",
+          "original_id": "2026061061000100",
+          "reversal_id": "2026061061000101"
+        }
+      },
+      "output": "SELECT \"reversal_fee\".\"organ_code\" AS \"organ_code\", \"reversal_fee\".\"data_source\" AS \"system_id\", \"original_fee\".\"setl_hos_id\" AS \"original_id\", \"reversal_fee\".\"setl_hos_id\" AS \"reversal_id\", \"reversal_fee\".\"feedetl_sn\" AS \"reversal_line\", \"original_fee\".\"feedetl_sn\" AS \"original_line\", ROUND(\"reversal_fee\".\"det_item_fee_sumamt\" / 100.0, 2) AS \"amount_yuan\", \"reversal_fee\".\"rpt_no\" AS \"rpt_no\", \"apply_info\".\"link_id\" AS \"link_id\", \"study_info\".\"proj_name\" AS \"proj_name\", COUNT(*) OVER () AS \"row_count\", \"reversal_fee\".\"init_feedetl_sn\" AS \"reference_line\", \"original_fee\".\"det_item_fee_sumamt\" AS \"original_amount\", \"original_fee\".\"cnt\" AS \"original_qty\", \"reversal_fee\".\"cnt\" AS \"reversal_qty\", \"original_fee\".\"pric\" AS \"original_price\", \"reversal_fee\".\"pric\" AS \"reversal_price\", \"original_fee\".\"hilist_name\" AS \"original_item\", \"reversal_fee\".\"hilist_name\" AS \"reversal_item\", \"original_fee\".\"rpt_no\" AS \"original_rpt\" FROM \"ods_dp_settlement_detail_duplicate\" AS \"reversal_fee\" LEFT JOIN \"ods_dp_settlement_detail_duplicate\" AS \"original_fee\" ON \"original_fee\".\"organ_code\" = \"reversal_fee\".\"organ_code\" AND \"original_fee\".\"data_source\" = \"reversal_fee\".\"data_source\" AND \"original_fee\".\"setl_hos_id\" = '2026061061000100' AND \"original_fee\".\"feedetl_sn\" = \"reversal_fee\".\"init_feedetl_sn\" LEFT JOIN \"dwd_dp_apply_info\" AS \"apply_info\" ON \"apply_info\".\"organ_code\" = \"reversal_fee\".\"organ_code\" AND \"apply_info\".\"rpt_no\" = \"reversal_fee\".\"rpt_no\" LEFT JOIN \"dwd_dp_study_info\" AS \"study_info\" ON \"study_info\".\"organ_code\" = \"apply_info\".\"organ_code\" AND \"study_info\".\"link_id\" = \"apply_info\".\"link_id\" WHERE \"reversal_fee\".\"organ_code\" = '12320411467389527W' AND \"reversal_fee\".\"data_source\" = 'HIS1' AND \"reversal_fee\".\"setl_hos_id\" = '2026061061000101'"
+    },
+    {
+      "step": "核对原费用行、申请和检查 · execute_sql",
+      "input": {
+        "database_id": 1,
+        "sql": "SELECT \"reversal_fee\".\"organ_code\" AS \"organ_code\", \"reversal_fee\".\"data_source\" AS \"system_id\", \"original_fee\".\"setl_hos_id\" AS \"original_id\", \"reversal_fee\".\"setl_hos_id\" AS \"reversal_id\", \"reversal_fee\".\"feedetl_sn\" AS \"reversal_line\", \"original_fee\".\"feedetl_sn\" AS \"original_line\", ROUND(\"reversal_fee\".\"det_item_fee_sumamt\" / 100.0, 2) AS \"amount_yuan\", \"reversal_fee\".\"rpt_no\" AS \"rpt_no\", \"apply_info\".\"link_id\" AS \"link_id\", \"study_info\".\"proj_name\" AS \"proj_name\", COUNT(*) OVER () AS \"row_count\", \"reversal_fee\".\"init_feedetl_sn\" AS \"reference_line\", \"original_fee\".\"det_item_fee_sumamt\" AS \"original_amount\", \"original_fee\".\"cnt\" AS \"original_qty\", \"reversal_fee\".\"cnt\" AS \"reversal_qty\", \"original_fee\".\"pric\" AS \"original_price\", \"reversal_fee\".\"pric\" AS \"reversal_price\", \"original_fee\".\"hilist_name\" AS \"original_item\", \"reversal_fee\".\"hilist_name\" AS \"reversal_item\", \"original_fee\".\"rpt_no\" AS \"original_rpt\" FROM \"ods_dp_settlement_detail_duplicate\" AS \"reversal_fee\" LEFT JOIN \"ods_dp_settlement_detail_duplicate\" AS \"original_fee\" ON \"original_fee\".\"organ_code\" = \"reversal_fee\".\"organ_code\" AND \"original_fee\".\"data_source\" = \"reversal_fee\".\"data_source\" AND \"original_fee\".\"setl_hos_id\" = '2026061061000100' AND \"original_fee\".\"feedetl_sn\" = \"reversal_fee\".\"init_feedetl_sn\" LEFT JOIN \"dwd_dp_apply_info\" AS \"apply_info\" ON \"apply_info\".\"organ_code\" = \"reversal_fee\".\"organ_code\" AND \"apply_info\".\"rpt_no\" = \"reversal_fee\".\"rpt_no\" LEFT JOIN \"dwd_dp_study_info\" AS \"study_info\" ON \"study_info\".\"organ_code\" = \"apply_info\".\"organ_code\" AND \"study_info\".\"link_id\" = \"apply_info\".\"link_id\" WHERE \"reversal_fee\".\"organ_code\" = '12320411467389527W' AND \"reversal_fee\".\"data_source\" = 'HIS1' AND \"reversal_fee\".\"setl_hos_id\" = '2026061061000101'",
+        "limit": 101,
+        "schema": "main"
+      },
+      "output": [
+        {
+          "organ_code": "12320411467389527W",
+          "system_id": "HIS1",
+          "original_id": "2026061061000100",
+          "reversal_id": "2026061061000101",
+          "reversal_line": "3204220260610150001012",
+          "original_line": "3204220260610150001002",
+          "amount_yuan": -0.8,
+          "rpt_no": "jz26061000102",
+          "link_id": "0b05c8a072117035255c45abf41d592c",
+          "proj_name": "DR右髋关节正侧位",
+          "row_count": 1,
+          "reference_line": "3204220260610150001002",
+          "original_amount": 80,
+          "original_qty": 2,
+          "reversal_qty": -2,
+          "original_price": 40,
+          "reversal_price": 40,
+          "original_item": "X线摄影成像",
+          "reversal_item": "X线摄影成像",
+          "original_rpt": "jz26061000102"
+        }
+      ]
+    },
+    {
+      "step": "按明细键、项目、单价、数量和金额对账",
+      "input": {
+        "organ_code": "12320411467389527W",
+        "system_id": "HIS1",
+        "original_id": "2026061061000100",
+        "reversal_id": "2026061061000101"
+      },
+      "output": [
+        {
+          "line": "3204220260610150001012",
+          "pair_ok": 0
+        }
+      ]
+    },
+    {
+      "step": "Semantica 推导与证据",
+      "input": {
+        "organ_code": "12320411467389527W",
+        "system_id": "HIS1",
+        "original_id": "2026061061000100",
+        "reversal_id": "2026061061000101"
+      },
+      "output": {
+        "message": "接收端未匹配冲退单 2026061061000101（原单 2026061061000100）。源端证据不足或关联不唯一，无法确认对应检查。无法认定医院漏传，需核对发送、传输和接收日志。",
+        "proof": []
+      }
+    }
+  ]
+}

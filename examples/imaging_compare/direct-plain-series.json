@@ -1,0 +1,63 @@
+{
+  "source": "plain",
+  "semantica_loaded": false,
+  "question": "各模态分别有多少次检查、多少个序列？每次检查平均有几个序列，保留两位小数。",
+  "steps": [
+    {
+      "step": "LLM · 直接生成",
+      "input": {
+        "model": "gpt-5.6-sol",
+        "prompt": "请根据下面的表结构、字段注释和连接关系回答问题。只生成解决问题所需的 SQLite 只读 SQL。每个数组元素是一条可独立执行的 SELECT 或 WITH 查询。你决定查询数量和写法。结果列要有清楚的名称。不要猜测数据值。\n{\"问题\": \"各模态分别有多少次检查、多少个序列？每次检查平均有几个序列，保留两位小数。\", \"数据目录\": {\"entities\": {\"dwd_dp_apply_info\": {\"key\": \"primary_key\", \"label\": \"影像申请\", \"description\": \"申请唯一键来自卫健侧四列主键摘要。院内申请单号用于对接医保。\", \"fields\": {\"primary_key\": \"申请主键\", \"link_id\": \"检查键\", \"organ_code\": \"机构代码\", \"rpt_no\": \"申请单号\", \"apply_dt\": \"申请时间\", \"app_dpt_name\": \"申请科室\"}, \"table\": \"dwd_dp_apply_info\", \"types\": {\"primary_key\": \"VARCHAR(512)\", \"link_id\": \"VARCHAR(512)\", \"organ_code\": \"VARCHAR(512)\", \"rpt_no\": \"VARCHAR(512)\", \"apply_dt\": \"DATETIME\", \"app_dpt_name\": \"VARCHAR(512)\"}}, \"dwd_dp_study_info\": {\"key\": \"link_id\", \"label\": \"影像检查\", \"description\": \"检查主键为 link_id。系统内 RIS 号不跨系统唯一。\", \"fields\": {\"link_id\": \"检查键\", \"organ_code\": \"机构代码\", \"organ_name\": \"检查机构名称\", \"chk_modality\": \"模态\", \"proj_name\": \"项目名称\", \"img_count\": \"总图像数\", \"chk_dt\": \"检查时间\"}, \"table\": \"dwd_dp_study_info\", \"types\": {\"link_id\": \"VARCHAR(512)\", \"organ_code\": \"VARCHAR(512)\", \"organ_name\": \"VARCHAR(512)\", \"chk_modality\": \"VARCHAR(512)\", \"proj_name\": \"VARCHAR(5120)\", \"img_count\": \"VARCHAR(512)\", \"chk_dt\": \"DATETIME\"}}, \"dwd_dp_report_info\": {\"key\": \"primary_key\", \"label\": \"检查报告\", \"description\": \"保留报告身份和审核状态。二审字段可缺省。\", \"fields\": {\"primary_key\": \"报告主键\", \"link_id\": \"检查键\", \"organ_code\": \"机构代码\", \"rpt_dt\": \"报告时间\", \"rv_dt\": \"审核时间\", \"rv2_dt\": \"二审时间\"}, \"table\": \"dwd_dp_report_info\", \"types\": {\"primary_key\": \"VARCHAR(512)\", \"link_id\": \"VARCHAR(512)\", \"organ_code\": \"VARCHAR(512)\", \"rpt_dt\": \"DATETIME\", \"rv_dt\": \"DATETIME\", \"rv2_dt\": \"DATETIME\"}}, \"dwd_dp_series_info\": {\"key\": \"primary_key\", \"label\": \"影像序列\", \"description\": \"检查下的序列，使用四列主键摘要标识。\", \"fields\": {\"primary_key\": \"序列主键\", \"link_id\": \"检查键\", \"organ_code\": \"机构代码\", \"image_count\": \"序列张数\"}, \"table\": \"dwd_dp_series_info\", \"types\": {\"primary_key\": \"TEXT\", \"link_id\": \"VARCHAR(512)\", \"organ_code\": \"VARCHAR(512)\", \"image_count\": \"TEXT\"}}, \"dwd_dp_oss_image_info\": {\"key\": \"object_key\", \"label\": \"影像存储对象\", \"description\": \"仅使用 OSS 元数据。\", \"fields\": {\"object_key\": \"对象主键\", \"series_key\": \"序列键\", \"object_size\": \"文件字节数\", \"instance_num\": \"图像序号\"}, \"table\": \"dwd_dp_oss_image_info\", \"types\": {\"object_key\": \"TEXT\", \"series_key\": \"TEXT\", \"object_size\": \"BIGINT\", \"instance_num\": \"INT\"}}}, \"relations\": {\"fk_report_study\": {\"from\": \"dwd_dp_report_info\", \"to\": \"dwd_dp_study_info\", \"keys\": [[\"organ_code\", \"organ_code\"], [\"link_id\", \"link_id\"]], \"label\": \"报告对应检查\"}, \"fk_apply_study\": {\"from\": \"dwd_dp_apply_info\", \"to\": \"dwd_dp_study_info\", \"keys\": [[\"organ_code\", \"organ_code\"], [\"link_id\", \"link_id\"]], \"label\": \"申请的检查\"}, \"fk_series_study\": {\"from\": \"dwd_dp_series_info\", \"to\": \"dwd_dp_study_info\", \"keys\": [[\"organ_code\", \"organ_code\"], [\"link_id\", \"link_id\"]], \"label\": \"序列所属检查\"}, \"fk_image_series\": {\"from\": \"dwd_dp_oss_image_info\", \"to\": \"dwd_dp_series_info\", \"keys\": [[\"series_key\", \"primary_key\"]], \"label\": \"对象所属序列\"}}}}\n\n只返回一个 JSON 对象，不要使用 Markdown 代码块，不要添加额外说明。\n\nJSON schema:\n{\n  \"properties\": {\n    \"queries\": {\n      \"items\": {\n        \"type\": \"string\"\n      },\n      \"title\": \"Queries\",\n      \"type\": \"array\"\n    }\n  },\n  \"required\": [\n    \"queries\"\n  ],\n  \"title\": \"Queries\",\n  \"type\": \"object\"\n}"
+      },
+      "output": {
+        "response": "{\"queries\":[\"WITH series_per_study AS (SELECT organ_code, link_id, COUNT(*) AS series_count FROM dwd_dp_series_info GROUP BY organ_code, link_id), study_stats AS (SELECT s.chk_modality AS modality, COALESCE(sp.series_count, 0) AS series_count FROM dwd_dp_study_info AS s LEFT JOIN series_per_study AS sp ON sp.organ_code = s.organ_code AND sp.link_id = s.link_id) SELECT modality AS \\\"模态\\\", COUNT(*) AS \\\"检查次数\\\", SUM(series_count) AS \\\"序列数量\\\", ROUND(AVG(CAST(series_count AS REAL)), 2) AS \\\"每次检查平均序列数\\\" FROM study_stats GROUP BY modality ORDER BY modality;\"]}",
+        "model": "gpt-5.6-sol",
+        "usage": {
+          "input_tokens": 1205,
+          "output_tokens": 341,
+          "total_tokens": 1546,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "reasoning": 181
+          }
+        }
+      }
+    },
+    {
+      "step": "SQLite",
+      "input": "WITH series_per_study AS (SELECT organ_code, link_id, COUNT(*) AS series_count FROM dwd_dp_series_info GROUP BY organ_code, link_id), study_stats AS (SELECT s.chk_modality AS modality, COALESCE(sp.series_count, 0) AS series_count FROM dwd_dp_study_info AS s LEFT JOIN series_per_study AS sp ON sp.organ_code = s.organ_code AND sp.link_id = s.link_id) SELECT modality AS \"模态\", COUNT(*) AS \"检查次数\", SUM(series_count) AS \"序列数量\", ROUND(AVG(CAST(series_count AS REAL)), 2) AS \"每次检查平均序列数\" FROM study_stats GROUP BY modality ORDER BY modality;",
+      "output": {
+        "rows": [
+          {
+            "模态": "CT",
+            "检查次数": 57,
+            "序列数量": 171,
+            "每次检查平均序列数": 3.0
+          },
+          {
+            "模态": "DR",
+            "检查次数": 56,
+            "序列数量": 98,
+            "每次检查平均序列数": 1.75
+          },
+          {
+            "模态": "MR",
+            "检查次数": 30,
+            "序列数量": 90,
+            "每次检查平均序列数": 3.0
+          },
+          {
+            "模态": "US",
+            "检查次数": 28,
+            "序列数量": 28,
+            "每次检查平均序列数": 1.0
+          }
+        ],
+        "truncated": false
+      }
+    }
+  ]
+}

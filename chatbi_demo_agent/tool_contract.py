@@ -20,6 +20,8 @@ ADD_CHART_TO_EXISTING_DASHBOARD = "add_chart_to_existing_dashboard"
 # Tools used by the custom-SQL (unregistered raw table) path.
 LIST_DATABASES = "list_databases"
 CREATE_VIRTUAL_DATASET = "create_virtual_dataset"
+LIST_DASHBOARDS = "list_dashboards"
+GET_DASHBOARD_INFO = "get_dashboard_info"
 
 
 @dataclass(frozen=True)

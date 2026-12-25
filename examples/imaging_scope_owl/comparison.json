@@ -1,0 +1,154 @@
+{
+  "query": "PREFIX a: <https://example.org/imaging/audit/>\nSELECT DISTINCT ?study ?item ?priority WHERE {\n  ?item a a:ReviewItem ; a:aboutStudy ?study .\n  BIND(EXISTS { ?item a a:PriorityItem } AS ?priority)\n}\n",
+  "runs": {
+    "original": {
+      "counts": {
+        "RefundedStudy": 0,
+        "ReviewedStudy": 0,
+        "InScopeStudy": 0,
+        "PriorityStudy": 0,
+        "ReviewItem": 0,
+        "PriorityItem": 0,
+        "by_kind": {}
+      },
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "matches_expected": true
+    },
+    "report": {
+      "counts": {
+        "RefundedStudy": 21,
+        "ReviewedStudy": 30,
+        "InScopeStudy": 45,
+        "PriorityStudy": 6,
+        "ReviewItem": 45,
+        "PriorityItem": 6,
+        "by_kind": {
+          "Report": 45
+        }
+      },
+      "rows": 45,
+      "sha256": "6157258bb9b6d9a02a9847cdb8a4aedd9626895876d6fb8170c9440354e7921b",
+      "matches_expected": true
+    },
+    "expanded": {
+      "counts": {
+        "RefundedStudy": 21,
+        "ReviewedStudy": 30,
+        "InScopeStudy": 45,
+        "PriorityStudy": 6,
+        "ReviewItem": 2224,
+        "PriorityItem": 18,
+        "by_kind": {
+          "Report": 45,
+          "StoredImage": 2179
+        }
+      },
+      "rows": 2224,
+      "sha256": "d7d788f1616883b77b4ee24f39b6e2991669336a9659d93f41f3d5f74ebf7ae6",
+      "matches_expected": true
+    },
+    "no_chain": {
+      "counts": {
+        "RefundedStudy": 21,
+        "ReviewedStudy": 30,
+        "InScopeStudy": 45,
+        "PriorityStudy": 6,
+        "ReviewItem": 45,
+        "PriorityItem": 6,
+        "by_kind": {
+          "Report": 45
+        }
+      },
+      "rows": 45,
+      "sha256": "6157258bb9b6d9a02a9847cdb8a4aedd9626895876d6fb8170c9440354e7921b",
+      "matches_expected": true
+    }
+  },
+  "witness": [
+    [
+      "Refund/R12320411467389527W_2026061061000101",
+      "reversal",
+      "Settlement/12320411467389527W_HIS1_2026061061000101"
+    ],
+    [
+      "Settlement/12320411467389527W_HIS1_2026061061000101",
+      "hasLine",
+      "FeeLine/12320411467389527W_HIS1_3204220260610150001012"
+    ],
+    [
+      "FeeLine/12320411467389527W_HIS1_3204220260610150001012",
+      "forApplication",
+      "Application/6b67f1c105266c558aeae55c67efac18"
+    ],
+    [
+      "Application/6b67f1c105266c558aeae55c67efac18",
+      "requestsStudy",
+      "Study/0b05c8a072117035255c45abf41d592c"
+    ],
+    [
+      "Refund/R12320411467389527W_2026061061000101",
+      "affectsStudy",
+      "Study/0b05c8a072117035255c45abf41d592c"
+    ],
+    [
+      "Report/db01babd5687d4afdabd267d0719d45e",
+      "secondReviewTime",
+      "2026-06-10 15:47:50"
+    ],
+    [
+      "Study/0b05c8a072117035255c45abf41d592c",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "RefundedStudy"
+    ],
+    [
+      "Study/0b05c8a072117035255c45abf41d592c",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "ReviewedStudy"
+    ],
+    [
+      "Study/0b05c8a072117035255c45abf41d592c",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "PriorityStudy"
+    ],
+    [
+      "StoredImage/6e761628a6c3eb47e5c46b8de6c0e7be",
+      "storedIn",
+      "Series/cf6d39234735157589befa23ada806ee"
+    ],
+    [
+      "Series/cf6d39234735157589befa23ada806ee",
+      "seriesOf",
+      "Study/0b05c8a072117035255c45abf41d592c"
+    ],
+    [
+      "StoredImage/6e761628a6c3eb47e5c46b8de6c0e7be",
+      "aboutStudy",
+      "Study/0b05c8a072117035255c45abf41d592c"
+    ],
+    [
+      "StoredImage/6e761628a6c3eb47e5c46b8de6c0e7be",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "ReviewItem"
+    ],
+    [
+      "StoredImage/6e761628a6c3eb47e5c46b8de6c0e7be",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "PriorityItem"
+    ]
+  ],
+  "wrong_role_extra_studies": [
+    "025ea4bf82607242bb5e72375762d87e",
+    "054a8c647d542938c2142cd00df08b1e",
+    "11f8d297b1dbe9a331a3b891725db45d",
+    "2d804596a9dc62b549163c3d19b28fd9",
+    "711a791372addb0afbe6a650f364bbe5",
+    "790d8c5e6e75eade6f839c2cd8183b84",
+    "8a2e2b88ea11c0f6524edc0b673abb2e",
+    "8b1d7b4bdfdc20b8abb1039478706908",
+    "9fbe7b26d9a38967311b13fe5902e7e9",
+    "9fc21e34aac01d232d8140716dc9bebf",
+    "bceaafdc2cad9416e4c650ff5a3c3fcb",
+    "e93159de9ef75c73650aa8735b4da673"
+  ]
+}

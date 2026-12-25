@@ -1,0 +1,732 @@
+{
+  "inventory": {
+    "table": {
+      "dwd_dp_apply_info": 171,
+      "dwd_dp_oss_image_info": 8669,
+      "dwd_dp_report_info": 171,
+      "dwd_dp_series_info": 387,
+      "dwd_dp_study_info": 171,
+      "dwd_film_whole_process_di": 171,
+      "ods_dp_registration_info": 147,
+      "ods_dp_settlement_detail_duplicate": 274,
+      "ods_dp_settlement_info_duplicate": 186,
+      "ods_dp_settlement_refund_duplicate": 21
+    },
+    "view": {
+      "APPLY_INFO": 171,
+      "CHK_INFO": 171,
+      "REGISTRATION_INFO": 147,
+      "RPT_INFO": 171,
+      "SETL_INFO": 274,
+      "SETL_REFD_INFO": 21
+    }
+  },
+  "sha256": {
+    "imaging.sqlite": "5bd4354545962bc2adff3343c0d80803aabb6afda9b0303bc2f99907cb00d613",
+    "mapping.sql": "e33cef5cd79bdabaa1dc46cf8a68b9cd6bce7aed0d073cce1c317c46a58e43ea",
+    "imaging.ttl": "9de077046cca1b94d26dca4c1304f75223a75d12018a9132082692dc723290f9"
+  },
+  "rows": {
+    "Visit": [
+      {
+        "key": "12320411467389527W_20260610100278",
+        "visitNumber": "20260610100278"
+      }
+    ],
+    "Settlement": [
+      {
+        "key": "12320411467389527W_HIS1_2026061061000100",
+        "settlesVisit_key": "12320411467389527W_20260610100278",
+        "localNumber": "2026061061000100",
+        "billingSystem": "HIS1",
+        "reversalFlag": 0,
+        "insured": 1,
+        "totalFen": 27000,
+        "lineCount": 3,
+        "recordedAt": "2026-06-10 13:24:50.000"
+      },
+      {
+        "key": "12320411467389527W_HIS1_2026061061000101",
+        "settlesVisit_key": "12320411467389527W_20260610100278",
+        "localNumber": "2026061061000101",
+        "billingSystem": "HIS1",
+        "reversalFlag": 1,
+        "insured": 1,
+        "totalFen": -8000,
+        "lineCount": 1,
+        "recordedAt": "2026-06-10 13:29:50.000"
+      },
+      {
+        "key": "12320411467389527W_HIS1_2026061061000102",
+        "settlesVisit_key": "12320411467389527W_20260610100278",
+        "localNumber": "2026061061000102",
+        "billingSystem": "HIS1",
+        "reversalFlag": 0,
+        "insured": 1,
+        "totalFen": 8000,
+        "lineCount": 1,
+        "recordedAt": "2026-06-10 13:34:50.000"
+      }
+    ],
+    "Refund": [
+      {
+        "key": "R12320411467389527W_2026061061000101",
+        "reversal_key": "12320411467389527W_HIS1_2026061061000101",
+        "original_key": "12320411467389527W_HIS1_2026061061000100"
+      }
+    ],
+    "FeeLine": [
+      {
+        "key": "12320411467389527W_HIS1_3204220260610150001000",
+        "billedOn_key": "12320411467389527W_HIS1_2026061061000100",
+        "forApplication_key": "40ac806e76f9161650a528bf0eb0aa5a",
+        "reversesLine_key": null,
+        "feeSerial": "3204220260610150001000",
+        "feeItem": "计算机体层成像(CT)平扫",
+        "quantity": 1,
+        "priceFen": 19000,
+        "lineFen": 19000
+      },
+      {
+        "key": "12320411467389527W_HIS1_3204220260610150001001",
+        "billedOn_key": "12320411467389527W_HIS1_2026061061000100",
+        "forApplication_key": "40ac806e76f9161650a528bf0eb0aa5a",
+        "reversesLine_key": null,
+        "feeSerial": "3204220260610150001001",
+        "feeItem": "螺旋CT超层",
+        "quantity": 20,
+        "priceFen": 0,
+        "lineFen": 0
+      },
+      {
+        "key": "12320411467389527W_HIS1_3204220260610150001002",
+        "billedOn_key": "12320411467389527W_HIS1_2026061061000100",
+        "forApplication_key": "6b67f1c105266c558aeae55c67efac18",
+        "reversesLine_key": null,
+        "feeSerial": "3204220260610150001002",
+        "feeItem": "X线摄影成像",
+        "quantity": 2,
+        "priceFen": 4000,
+        "lineFen": 8000
+      },
+      {
+        "key": "12320411467389527W_HIS1_3204220260610150001012",
+        "billedOn_key": "12320411467389527W_HIS1_2026061061000101",
+        "forApplication_key": "6b67f1c105266c558aeae55c67efac18",
+        "reversesLine_key": "12320411467389527W_HIS1_3204220260610150001002",
+        "feeSerial": "3204220260610150001012",
+        "feeItem": "X线摄影成像",
+        "quantity": -2,
+        "priceFen": 4000,
+        "lineFen": -8000
+      },
+      {
+        "key": "12320411467389527W_HIS1_3204220260610150001022",
+        "billedOn_key": "12320411467389527W_HIS1_2026061061000102",
+        "forApplication_key": "6b67f1c105266c558aeae55c67efac18",
+        "reversesLine_key": null,
+        "feeSerial": "3204220260610150001022",
+        "feeItem": "X线摄影成像",
+        "quantity": 2,
+        "priceFen": 4000,
+        "lineFen": 8000
+      }
+    ],
+    "Application": [
+      {
+        "key": "40ac806e76f9161650a528bf0eb0aa5a",
+        "inVisit_key": "12320411467389527W_20260610100278",
+        "requestsStudy_key": "711a791372addb0afbe6a650f364bbe5",
+        "requestNumber": "jz26061000101",
+        "applicationId": "SQ202606101002781"
+      },
+      {
+        "key": "6b67f1c105266c558aeae55c67efac18",
+        "inVisit_key": "12320411467389527W_20260610100278",
+        "requestsStudy_key": "0b05c8a072117035255c45abf41d592c",
+        "requestNumber": "jz26061000102",
+        "applicationId": "SQ202606101002782"
+      }
+    ],
+    "Study": [
+      {
+        "key": "0b05c8a072117035255c45abf41d592c",
+        "imagingSystem": "pacs1",
+        "risNumber": "36170010",
+        "modality": "DR",
+        "examName": "DR右髋关节正侧位",
+        "examPartCode": "BQ00ZZZZA",
+        "deviceCode": "CZ02DR01",
+        "imageTotal": 2
+      },
+      {
+        "key": "711a791372addb0afbe6a650f364bbe5",
+        "imagingSystem": "PACS4",
+        "risNumber": "36170010",
+        "modality": "CT",
+        "examName": "颅脑CT平扫",
+        "examPartCode": "B020ZYZZZ",
+        "deviceCode": "CZ02CT01",
+        "imageTotal": 83
+      }
+    ],
+    "Report": [
+      {
+        "key": "db01babd5687d4afdabd267d0719d45e",
+        "reportsStudy_key": "0b05c8a072117035255c45abf41d592c",
+        "resultId": "BG202606101002782",
+        "reportStatus": "4"
+      },
+      {
+        "key": "de2d24b042f4918805ebb9f4adb7efb9",
+        "reportsStudy_key": "711a791372addb0afbe6a650f364bbe5",
+        "resultId": "BG202606101002781",
+        "reportStatus": "4"
+      }
+    ],
+    "Series": [
+      {
+        "key": "1454c39c19e063dc9a95e5f89c65d6f2",
+        "seriesOf_key": "711a791372addb0afbe6a650f364bbe5",
+        "seriesNumber": "10021011",
+        "imageCount": 2
+      },
+      {
+        "key": "83eb3745ac008a87fc26cece7586f61e",
+        "seriesOf_key": "711a791372addb0afbe6a650f364bbe5",
+        "seriesNumber": "10021012",
+        "imageCount": 27
+      },
+      {
+        "key": "cf6d39234735157589befa23ada806ee",
+        "seriesOf_key": "0b05c8a072117035255c45abf41d592c",
+        "seriesNumber": "10021021",
+        "imageCount": 1
+      },
+      {
+        "key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "seriesOf_key": "711a791372addb0afbe6a650f364bbe5",
+        "seriesNumber": "10021013",
+        "imageCount": 54
+      },
+      {
+        "key": "f6b3da8b146b4115d41bf516708a95c4",
+        "seriesOf_key": "0b05c8a072117035255c45abf41d592c",
+        "seriesNumber": "10021022",
+        "imageCount": 1
+      }
+    ],
+    "StoredImage": [
+      {
+        "key": "02f2f67f5d3145fa2c2fd50c1f1e8491",
+        "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+        "instanceIndex": 22,
+        "objectBytes": 527890
+      },
+      {
+        "key": "0c3bce265ad634098f9eefbad98f5bae",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 47,
+        "objectBytes": 528072
+      },
+      {
+        "key": "12eff2759fd1dfdc4650cfc8cd308a68",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 43,
+        "objectBytes": 526808
+      },
+      {
+        "key": "142998829d1e1385ec82663970803257",
+        "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+        "instanceIndex": 15,
+        "objectBytes": 527078
+      },
+      {
+        "key": "18cf58906432084ae6275a5bd75d5baf",
+        "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+        "instanceIndex": 4,
+        "objectBytes": 527252
+      },
+      {
+        "key": "1a892de9e598dc305a0659996b9cf86a",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 2,
+        "objectBytes": 527784
+      },
+      {
+        "key": "1ad434da6d6c48dac24e143407be0c6d",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 51,
+        "objectBytes": 527486
+      },
+      {
+        "key": "1d15862854e3aa042754b47c913e9195",
+        "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+        "instanceIndex": 16,
+        "objectBytes": 528028
+      },
+      {
+        "key": "1f16b21cac2c1937e503ee07daf51f16",
+        "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+        "instanceIndex": 14,
+        "objectBytes": 527348
+      },
+      {
+        "key": "1f34f543bb823c7d0e6cd81785049278",
+        "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+        "instanceIndex": 5,
+        "objectBytes": 527942
+      },
+      {
+        "key": "1f48853707f89b75205db130004d09ae",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 39,
+        "objectBytes": 526952
+      },
+      {
+        "key": "20c43687fe1e46e9faa34c729467d041",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 34,
+        "objectBytes": 526844
+      },
+      {
+        "key": "2176ceda44ff0be69c1427f8f1ee1f79",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 20,
+        "objectBytes": 527632
+      },
+      {
+        "key": "220f2eaa2172cc901b3e20ae1639a54b",
+        "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+        "instanceIndex": 12,
+        "objectBytes": 526434
+      },
+      {
+        "key": "228324edd5987389cf0b94def632ec85",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 24,
+        "objectBytes": 527488
+      },
+      {
+        "key": "2a0b89ecaaab38f87dfc09ab237239fd",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 4,
+        "objectBytes": 527764
+      },
+      {
+        "key": "2a5995f86113cc63a27223a12f9bce2e",
+        "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+        "instanceIndex": 13,
+        "objectBytes": 528058
+      },
+      {
+        "key": "2b062ea65e9e51ed9082f199f33be19e",
+        "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+        "instanceIndex": 26,
+        "objectBytes": 527160
+      },
+      {
+        "key": "30e681d2b480f107226c5f46c2be1ebf",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 21,
+        "objectBytes": 527628
+      },
+      {
+        "key": "3f9ea162fff5734dfad63733decfa53e",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 44,
+        "objectBytes": 527058
+      },
+      {
+        "key": "433e3d1d12e3652fdf17273f131867b5",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 11,
+        "objectBytes": 526484
+      },
+      {
+        "key": "45ce6ecad0cffa931367dd15cfc605da",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 3,
+        "objectBytes": 527942
+      },
+      {
+        "key": "4876db1878b9c48d4a1f35e38b8ea17b",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 10,
+        "objectBytes": 528252
+      },
+      {
+        "key": "499dedace10335cd3d527a8c4a7708b5",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 38,
+        "objectBytes": 526744
+      },
+      {
+        "key": "4c580d5010d00618af87678db08561e8",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 12,
+        "objectBytes": 527146
+      },
+      {
+        "key": "5383c0daf90c73641d54d759a52c7cfa",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 27,
+        "objectBytes": 528268
+      },
+      {
+        "key": "5741b6dbc21903d05675013de0d33449",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 1,
+        "objectBytes": 526920
+      },
+      {
+        "key": "597f700ba2c2e510326fa7d7f61c0e0c",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 16,
+        "objectBytes": 528272
+      },
+      {
+        "key": "5c1de7a9946748356f7dafb37ed17ceb",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 30,
+        "objectBytes": 527308
+      },
+      {
+        "key": "5cd130c2654a65f2f8209272e0b31ce4",
+        "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+        "instanceIndex": 24,
+        "objectBytes": 527580
+      },
+      {
+        "key": "5ee56ccf2e737103ce1fb1282273d505",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 53,
+        "objectBytes": 526742
+      },
+      {
+        "key": "60acc62853438eb73dc6d45ac89f1f15",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 54,
+        "objectBytes": 528234
+      },
+      {
+        "key": "6148ca470b388510fd2c49de248ba625",
+        "storedIn_key": "f6b3da8b146b4115d41bf516708a95c4",
+        "instanceIndex": 1,
+        "objectBytes": 15003274
+      },
+      {
+        "key": "66484f23b9488265191b3cfa1fcc9e74",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 41,
+        "objectBytes": 527990
+      },
+      {
+        "key": "66ffb8df9b7d217ce90cd64cee915ad2",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 18,
+        "objectBytes": 527908
+      },
+      {
+        "key": "6c4d83586b35f9bb0ac34e04fa4303d2",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 28,
+        "objectBytes": 527656
+      },
+      {
+        "key": "6e761628a6c3eb47e5c46b8de6c0e7be",
+        "storedIn_key": "cf6d39234735157589befa23ada806ee",
+        "instanceIndex": 1,
+        "objectBytes": 15002998
+      },
+      {
+        "key": "7738e9c5f6b1736d55348adf491dd6ac",
+        "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+        "instanceIndex": 10,
+        "objectBytes": 526800
+      },
+      {
+        "key": "77e83ae0ae59bc4d1211942cdc1a97d0",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 23,
+        "objectBytes": 527868
+      },
+      {
+        "key": "7d9696d7e01402e19d327e54f170e20c",
+        "storedIn_key": "1454c39c19e063dc9a95e5f89c65d6f2",
+        "instanceIndex": 1,
+        "objectBytes": 527822
+      },
+      {
+        "key": "7f1445dbc40f81616c0d921d2276e4fb",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 50,
+        "objectBytes": 528108
+      },
+      {
+        "key": "83866027f4e083494efc1238f1cd7b55",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 40,
+        "objectBytes": 527646
+      },
+      {
+        "key": "8a385245072cdb8ef2aff386ac462ac4",
+        "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+        "instanceIndex": 27,
+        "objectBytes": 526342
+      },
+      {
+        "key": "8ed29a8c83a3351c4a2067900f9bcee4",
+        "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+        "instanceIndex": 1,
+        "objectBytes": 527372
+      },
+      {
+        "key": "91336d5ddf56f05f13ef93a359422195",
+        "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+        "instanceIndex": 6,
+        "objectBytes": 526746
+      },
+      {
+        "key": "9430bfc107a074def24badb78f3bb550",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 9,
+        "objectBytes": 527348
+      },
+      {
+        "key": "952dc73f2e8b17d15fcff877aea24275",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 36,
+        "objectBytes": 526640
+      },
+      {
+        "key": "9666aebb2b296d5fc780a06ba66d4ea8",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 7,
+        "objectBytes": 528070
+      },
+      {
+        "key": "9852972166e9204a99831baca5fdf647",
+        "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+        "instanceIndex": 7,
+        "objectBytes": 528132
+      },
+      {
+        "key": "9d1b77cb28af1c5a2ce964b926c0993e",
+        "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+        "instanceIndex": 23,
+        "objectBytes": 526388
+      },
+      {
+        "key": "9d29ab2f6aee83f092fbd5731cf96233",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 31,
+        "objectBytes": 527174
+      },
+      {
+        "key": "a32aa39ec94e47fa45286d3033120ee1",
+        "storedIn_key": "1454c39c19e063dc9a95e5f89c65d6f2",
+        "instanceIndex": 2,
+        "objectBytes": 527480
+      },
+      {
+        "key": "a519929843dfaf68fde40c83012b5fc7",
+        "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+        "instanceIndex": 17,
+        "objectBytes": 528052
+      },
+      {
+        "key": "aa9cb15cd173dd93a115a550865f9da1",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 46,
+        "objectBytes": 527676
+      },
+      {
+        "key": "b108dadbdfabc1f036bc4f026da27c58",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 29,
+        "objectBytes": 526662
+      },
+      {
+        "key": "b5a3fd37fde71560ffe587b80ea0b902",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 8,
+        "objectBytes": 526998
+      },
+      {
+        "key": "b65c10ffd1fee13aa495d763c7870a4d",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 48,
+        "objectBytes": 526438
+      },
+      {
+        "key": "ba28ab0cc006568809acb2b766c42bce",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 32,
+        "objectBytes": 526626
+      },
+      {
+        "key": "c24c74370c5780cda1f4c4f30668693e",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 33,
+        "objectBytes": 527950
+      },
+      {
+        "key": "c3cf903e44a5b526ac3443ab1974e35c",
+        "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+        "instanceIndex": 20,
+        "objectBytes": 527134
+      },
+      {
+        "key": "c52f19bdbdf1e387c1555beffd5e363f",
+        "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+        "instanceIndex": 25,
+        "objectBytes": 526638
+      },
+      {
+        "key": "c5a8ab03363ad753c2635bce0f6d69fd",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 35,
+        "objectBytes": 526976
+      },
+      {
+        "key": "c75e55011655adb6f8b1c8c2970af06a",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 14,
+        "objectBytes": 526672
+      },
+      {
+        "key": "c8fcad19c928e32436ccafbba8a96c6b",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 19,
+        "objectBytes": 527816
+      },
+      {
+        "key": "cb7b1d800adb1cc49281e22ae397e82d",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 22,
+        "objectBytes": 527518
+      },
+      {
+        "key": "cfbb8d2b3f3d6f9d1b72b863e8b50234",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 37,
+        "objectBytes": 526364
+      },
+      {
+        "key": "d3bffcd4ab335223b641aad8a84b6511",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 6,
+        "objectBytes": 527148
+      },
+      {
+        "key": "d43b7f60c6a20ace585d30a9f8ef824c",
+        "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+        "instanceIndex": 11,
+        "objectBytes": 526914
+      },
+      {
+        "key": "d51800c876929fd4a80ed3b0283334d1",
+        "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+        "instanceIndex": 21,
+        "objectBytes": 528232
+      },
+      {
+        "key": "d977aed73cf4d7bf08e2a61ac490cfbb",
+        "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+        "instanceIndex": 8,
+        "objectBytes": 527470
+      },
+      {
+        "key": "da8b58b84c2657c33c89c24b566b3ec8",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 26,
+        "objectBytes": 527470
+      },
+      {
+        "key": "dbcd5b0f4ddc74bd6db6ad8a141b106b",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 17,
+        "objectBytes": 527472
+      },
+      {
+        "key": "e17cf3606033db86666d0763fa48d5cd",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 13,
+        "objectBytes": 528240
+      },
+      {
+        "key": "e53549579e1375f926521564a4cb1cb8",
+        "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+        "instanceIndex": 19,
+        "objectBytes": 528318
+      },
+      {
+        "key": "e5e95bba8e2cbcee7c4de3b1fdbe50fb",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 15,
+        "objectBytes": 527662
+      },
+      {
+        "key": "e7ed873d30e677828cc8314c5862ba44",
+        "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+        "instanceIndex": 9,
+        "objectBytes": 527240
+      },
+      {
+        "key": "e85bbee79c4813be2c2a2bb1f3003130",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 52,
+        "objectBytes": 527830
+      },
+      {
+        "key": "e864f4fb2308dd89c65703da86c51179",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 25,
+        "objectBytes": 527998
+      },
+      {
+        "key": "e8b9bd8f9b93160e8aa30cc3e395e21c",
+        "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+        "instanceIndex": 18,
+        "objectBytes": 526918
+      },
+      {
+        "key": "e92f782df97ff5d1417a4e54ac816594",
+        "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+        "instanceIndex": 2,
+        "objectBytes": 527126
+      },
+      {
+        "key": "e986dbe8a0581c9583930c8712ed4338",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 42,
+        "objectBytes": 526416
+      },
+      {
+        "key": "ea9bb7f0b0e13271c2ba9b826fdcba0c",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 49,
+        "objectBytes": 527592
+      },
+      {
+        "key": "f59364fd5166c56bfaa4555a49ebe65a",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 5,
+        "objectBytes": 526712
+      },
+      {
+        "key": "fbdee7e5336897e6c3158473436db25f",
+        "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+        "instanceIndex": 45,
+        "objectBytes": 526544
+      },
+      {
+        "key": "fc365b368e24c2a3318846d02991fb79",
+        "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+        "instanceIndex": 3,
+        "objectBytes": 526592
+      }
+    ]
+  }
+}

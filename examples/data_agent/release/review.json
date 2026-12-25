@@ -1,0 +1,2835 @@
+{
+  "structure": {
+    "version": "0.1",
+    "classes": {
+      "Hospital": {
+        "source": "ods_dp_registration_info",
+        "physical_pk": [
+          "organ_code",
+          "data_source",
+          "reg_id"
+        ],
+        "projection_pk": "key"
+      },
+      "Patient": {
+        "source": "ods_dp_registration_info",
+        "physical_pk": [
+          "organ_code",
+          "data_source",
+          "reg_id"
+        ],
+        "projection_pk": "key"
+      },
+      "Visit": {
+        "source": "ods_dp_registration_info",
+        "physical_pk": [
+          "organ_code",
+          "data_source",
+          "reg_id"
+        ],
+        "projection_pk": "key"
+      },
+      "Application": {
+        "source": "dwd_dp_apply_info",
+        "physical_pk": [
+          "organ_code",
+          "system_id",
+          "ris_study_id",
+          "exam_id"
+        ],
+        "projection_pk": "key"
+      },
+      "Study": {
+        "source": "dwd_dp_study_info",
+        "physical_pk": [
+          "link_id"
+        ],
+        "projection_pk": "key"
+      },
+      "Report": {
+        "source": "dwd_dp_report_info",
+        "physical_pk": [
+          "organ_code",
+          "system_id",
+          "ris_study_id",
+          "result_id"
+        ],
+        "projection_pk": "key"
+      },
+      "Series": {
+        "source": "dwd_dp_series_info",
+        "physical_pk": [
+          "organ_code",
+          "system_id",
+          "ris_study_id",
+          "pacs_series_id"
+        ],
+        "projection_pk": "key"
+      },
+      "StoredImage": {
+        "source": "dwd_dp_oss_image_info",
+        "physical_pk": [
+          "object_key"
+        ],
+        "projection_pk": "key"
+      },
+      "Settlement": {
+        "source": "ods_dp_settlement_info_duplicate",
+        "physical_pk": [
+          "organ_code",
+          "data_source",
+          "setl_hos_id"
+        ],
+        "projection_pk": "key"
+      },
+      "FeeLine": {
+        "source": "ods_dp_settlement_detail_duplicate",
+        "physical_pk": [
+          "organ_code",
+          "data_source",
+          "setl_hos_id",
+          "setl_fee_list_id"
+        ],
+        "projection_pk": "key"
+      },
+      "Refund": {
+        "source": "ods_dp_settlement_refund_duplicate",
+        "physical_pk": [
+          "organ_code",
+          "data_source",
+          "setl_hos_id"
+        ],
+        "projection_pk": "key"
+      }
+    },
+    "properties": {
+      "hospitalName": {
+        "domain": "Hospital",
+        "range": "string",
+        "type": "data",
+        "field": "organ_name",
+        "sql_type": "VARCHAR(80)",
+        "nullable": false
+      },
+      "fixedProviderCode": {
+        "domain": "Hospital",
+        "range": "string",
+        "type": "data",
+        "field": "fix_organ_code",
+        "sql_type": "VARCHAR(12)",
+        "nullable": false
+      },
+      "visitNumber": {
+        "domain": "Visit",
+        "range": "string",
+        "type": "data",
+        "field": "mdtrt_sn",
+        "sql_type": "VARCHAR(100)",
+        "nullable": false
+      },
+      "registrationNumber": {
+        "domain": "Visit",
+        "range": "string",
+        "type": "data",
+        "field": "reg_id",
+        "sql_type": "VARCHAR(32)",
+        "nullable": false
+      },
+      "department": {
+        "domain": "Visit",
+        "range": "string",
+        "type": "data",
+        "field": "reg_dept_name",
+        "sql_type": "VARCHAR(128)",
+        "nullable": false
+      },
+      "cancelled": {
+        "domain": "Visit",
+        "range": "integer",
+        "type": "data",
+        "field": "back_mark",
+        "sql_type": "INTEGER",
+        "nullable": false
+      },
+      "requestNumber": {
+        "domain": "Application",
+        "range": "string",
+        "type": "data",
+        "field": "rpt_no",
+        "sql_type": "VARCHAR(512)",
+        "nullable": false
+      },
+      "applicationId": {
+        "domain": "Application",
+        "range": "string",
+        "type": "data",
+        "field": "exam_id",
+        "sql_type": "VARCHAR(512)",
+        "nullable": false
+      },
+      "applyingDoctorCode": {
+        "domain": "Application",
+        "range": "string",
+        "type": "data",
+        "field": "app_doc_med_no",
+        "sql_type": "VARCHAR(64)",
+        "nullable": false
+      },
+      "imagingSystem": {
+        "domain": "Study",
+        "range": "string",
+        "type": "data",
+        "field": "system_id",
+        "sql_type": "VARCHAR(512)",
+        "nullable": false
+      },
+      "risNumber": {
+        "domain": "Study",
+        "range": "string",
+        "type": "data",
+        "field": "ris_study_id",
+        "sql_type": "VARCHAR(512)",
+        "nullable": false
+      },
+      "modality": {
+        "domain": "Study",
+        "range": "string",
+        "type": "data",
+        "field": "chk_modality",
+        "sql_type": "VARCHAR(512)",
+        "nullable": true
+      },
+      "examName": {
+        "domain": "Study",
+        "range": "string",
+        "type": "data",
+        "field": "proj_name",
+        "sql_type": "VARCHAR(5120)",
+        "nullable": true
+      },
+      "examPartCode": {
+        "domain": "Study",
+        "range": "string",
+        "type": "data",
+        "field": "exam_part",
+        "sql_type": "VARCHAR(128)",
+        "nullable": false
+      },
+      "deviceCode": {
+        "domain": "Study",
+        "range": "string",
+        "type": "data",
+        "field": "dev_code",
+        "sql_type": "VARCHAR(128)",
+        "nullable": false
+      },
+      "imageTotal": {
+        "domain": "Study",
+        "range": "integer",
+        "type": "data",
+        "field": "img_count",
+        "sql_type": "VARCHAR(512)",
+        "nullable": true
+      },
+      "resultId": {
+        "domain": "Report",
+        "range": "string",
+        "type": "data",
+        "field": "result_id",
+        "sql_type": "VARCHAR(512)",
+        "nullable": false
+      },
+      "reportingDoctorCode": {
+        "domain": "Report",
+        "range": "string",
+        "type": "data",
+        "field": "rpt_doc_med_no",
+        "sql_type": "VARCHAR(40)",
+        "nullable": false
+      },
+      "reportStatus": {
+        "domain": "Report",
+        "range": "string",
+        "type": "data",
+        "field": "rpt_status",
+        "sql_type": "VARCHAR(512)",
+        "nullable": true
+      },
+      "secondReviewTime": {
+        "domain": "Report",
+        "range": "string",
+        "type": "data",
+        "field": "rv2_dt",
+        "sql_type": "DATETIME",
+        "nullable": true
+      },
+      "criticalFlag": {
+        "domain": "Report",
+        "range": "integer",
+        "type": "data",
+        "field": "if_critical",
+        "sql_type": "INTEGER",
+        "nullable": true
+      },
+      "seriesNumber": {
+        "domain": "Series",
+        "range": "string",
+        "type": "data",
+        "field": "pacs_series_id",
+        "sql_type": "VARCHAR(512)",
+        "nullable": false
+      },
+      "imageCount": {
+        "domain": "Series",
+        "range": "integer",
+        "type": "data",
+        "field": "image_count",
+        "sql_type": "TEXT",
+        "nullable": true
+      },
+      "instanceIndex": {
+        "domain": "StoredImage",
+        "range": "integer",
+        "type": "data",
+        "field": "instance_num",
+        "sql_type": "INTEGER",
+        "nullable": false
+      },
+      "objectBytes": {
+        "domain": "StoredImage",
+        "range": "integer",
+        "type": "data",
+        "field": "object_size",
+        "sql_type": "BIGINT",
+        "nullable": true
+      },
+      "localNumber": {
+        "domain": "Settlement",
+        "range": "string",
+        "type": "data",
+        "field": "setl_hos_id",
+        "sql_type": "VARCHAR(256)",
+        "nullable": false
+      },
+      "billingSystem": {
+        "domain": "Settlement",
+        "range": "string",
+        "type": "data",
+        "field": "data_source",
+        "sql_type": "VARCHAR(256)",
+        "nullable": false
+      },
+      "reversalFlag": {
+        "domain": "Settlement",
+        "range": "integer",
+        "type": "data",
+        "field": "refd_setl_flag",
+        "sql_type": "INTEGER",
+        "nullable": false
+      },
+      "insured": {
+        "domain": "Settlement",
+        "range": "integer",
+        "type": "data",
+        "field": "med_pay_flag",
+        "sql_type": "INTEGER",
+        "nullable": false
+      },
+      "totalFen": {
+        "domain": "Settlement",
+        "range": "integer",
+        "type": "data",
+        "field": "medfee_sumamt",
+        "sql_type": "DECIMAL(18, 4)",
+        "nullable": false
+      },
+      "lineCount": {
+        "domain": "Settlement",
+        "range": "integer",
+        "type": "data",
+        "field": "detail_num",
+        "sql_type": "INTEGER",
+        "nullable": true
+      },
+      "recordedAt": {
+        "domain": "Settlement",
+        "range": "string",
+        "type": "data",
+        "field": "rcd_dt",
+        "sql_type": "DATETIME",
+        "nullable": true
+      },
+      "feeSerial": {
+        "domain": "FeeLine",
+        "range": "string",
+        "type": "data",
+        "field": "feedetl_sn",
+        "sql_type": "TEXT",
+        "nullable": false
+      },
+      "feeItem": {
+        "domain": "FeeLine",
+        "range": "string",
+        "type": "data",
+        "field": "hilist_name",
+        "sql_type": "TEXT",
+        "nullable": true
+      },
+      "quantity": {
+        "domain": "FeeLine",
+        "range": "decimal",
+        "type": "data",
+        "field": "cnt",
+        "sql_type": "DECIMAL(18, 4)",
+        "nullable": false
+      },
+      "priceFen": {
+        "domain": "FeeLine",
+        "range": "integer",
+        "type": "data",
+        "field": "pric",
+        "sql_type": "DECIMAL(18, 4)",
+        "nullable": false
+      },
+      "lineFen": {
+        "domain": "FeeLine",
+        "range": "integer",
+        "type": "data",
+        "field": "det_item_fee_sumamt",
+        "sql_type": "DECIMAL(18, 4)",
+        "nullable": false
+      },
+      "registeredAt": {
+        "domain": "Patient",
+        "range": "Hospital",
+        "type": "object",
+        "field": "organ_code",
+        "nullable": false,
+        "physical_fk_columns": []
+      },
+      "forPatient": {
+        "domain": "Visit",
+        "range": "Patient",
+        "type": "object",
+        "field": "empi",
+        "nullable": false,
+        "physical_fk_columns": []
+      },
+      "inVisit": {
+        "domain": "Application",
+        "range": "Visit",
+        "type": "object",
+        "field": "visit_number",
+        "nullable": false,
+        "physical_fk_columns": [
+          [
+            "organ_code",
+            "visit_number"
+          ]
+        ]
+      },
+      "requestsStudy": {
+        "domain": "Application",
+        "range": "Study",
+        "type": "object",
+        "field": "link_id",
+        "nullable": false,
+        "physical_fk_columns": [
+          [
+            "link_id",
+            "organ_code",
+            "system_id",
+            "ris_study_id"
+          ],
+          [
+            "link_id",
+            "rpt_no"
+          ]
+        ]
+      },
+      "reportsStudy": {
+        "domain": "Report",
+        "range": "Study",
+        "type": "object",
+        "field": "link_id",
+        "nullable": false,
+        "physical_fk_columns": [
+          [
+            "link_id",
+            "organ_code",
+            "system_id",
+            "ris_study_id"
+          ],
+          [
+            "link_id",
+            "rpt_no"
+          ]
+        ]
+      },
+      "seriesOf": {
+        "domain": "Series",
+        "range": "Study",
+        "type": "object",
+        "field": "link_id",
+        "nullable": false,
+        "physical_fk_columns": [
+          [
+            "link_id",
+            "organ_code",
+            "system_id",
+            "ris_study_id"
+          ]
+        ]
+      },
+      "storedIn": {
+        "domain": "StoredImage",
+        "range": "Series",
+        "type": "object",
+        "field": "series_key",
+        "nullable": false,
+        "physical_fk_columns": [
+          [
+            "series_key"
+          ]
+        ]
+      },
+      "settlesVisit": {
+        "domain": "Settlement",
+        "range": "Visit",
+        "type": "object",
+        "field": "visit_number",
+        "nullable": false,
+        "physical_fk_columns": [
+          [
+            "organ_code",
+            "visit_number"
+          ]
+        ]
+      },
+      "billedOn": {
+        "domain": "FeeLine",
+        "range": "Settlement",
+        "type": "object",
+        "field": "setl_hos_id",
+        "nullable": false,
+        "physical_fk_columns": [
+          [
+            "organ_code",
+            "data_source",
+            "setl_hos_id"
+          ]
+        ]
+      },
+      "forApplication": {
+        "domain": "FeeLine",
+        "range": "Application",
+        "type": "object",
+        "field": "rpt_no",
+        "nullable": false,
+        "physical_fk_columns": [
+          [
+            "organ_code",
+            "rpt_no"
+          ]
+        ]
+      },
+      "reversesLine": {
+        "domain": "FeeLine",
+        "range": "FeeLine",
+        "type": "object",
+        "field": "init_feedetl_sn",
+        "nullable": true,
+        "physical_fk_columns": [
+          [
+            "organ_code",
+            "data_source",
+            "init_feedetl_sn"
+          ]
+        ]
+      },
+      "original": {
+        "domain": "Refund",
+        "range": "Settlement",
+        "type": "object",
+        "field": "init_setl_hos_id",
+        "nullable": false,
+        "physical_fk_columns": [
+          [
+            "organ_code",
+            "data_source",
+            "init_setl_hos_id"
+          ]
+        ]
+      },
+      "reversal": {
+        "domain": "Refund",
+        "range": "Settlement",
+        "type": "object",
+        "field": "setl_hos_id",
+        "nullable": false,
+        "physical_fk_columns": [
+          [
+            "organ_code",
+            "data_source",
+            "setl_hos_id"
+          ]
+        ]
+      }
+    }
+  },
+  "profile": {
+    "rows": {
+      "Hospital": 3,
+      "Patient": 108,
+      "Visit": 147,
+      "Application": 171,
+      "Study": 171,
+      "Report": 171,
+      "Series": 387,
+      "StoredImage": 8669,
+      "Settlement": 186,
+      "FeeLine": 274,
+      "Refund": 21
+    },
+    "fields": {
+      "Hospital.fixedProviderCode": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 3
+      },
+      "Hospital.hospitalName": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 3
+      },
+      "Hospital.key": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 3
+      },
+      "Patient.key": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 108
+      },
+      "Patient.registeredAt_key": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 3
+      },
+      "Visit.cancelled": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 2
+      },
+      "Visit.department": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 6
+      },
+      "Visit.forPatient_key": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 108
+      },
+      "Visit.key": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 147
+      },
+      "Visit.registrationNumber": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 49
+      },
+      "Visit.visitNumber": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 49
+      },
+      "Application.applicationId": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 57
+      },
+      "Application.applyingDoctorCode": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 15
+      },
+      "Application.inVisit_key": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 144
+      },
+      "Application.key": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 171
+      },
+      "Application.requestNumber": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 82
+      },
+      "Application.requestsStudy_key": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 171
+      },
+      "Study.deviceCode": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 12
+      },
+      "Study.examName": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 8
+      },
+      "Study.examPartCode": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 8
+      },
+      "Study.imageTotal": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 26
+      },
+      "Study.imagingSystem": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 3
+      },
+      "Study.key": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 171
+      },
+      "Study.modality": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 4
+      },
+      "Study.risNumber": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 48
+      },
+      "Report.criticalFlag": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 2
+      },
+      "Report.key": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 171
+      },
+      "Report.reportStatus": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 1
+      },
+      "Report.reportingDoctorCode": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 3
+      },
+      "Report.reportsStudy_key": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 171
+      },
+      "Report.resultId": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 57
+      },
+      "Report.secondReviewTime": {
+        "nulls": 141,
+        "null_rate": 0.8245614035087719,
+        "distinct": 30
+      },
+      "Series.imageCount": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 33
+      },
+      "Series.key": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 387
+      },
+      "Series.seriesNumber": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 387
+      },
+      "Series.seriesOf_key": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 171
+      },
+      "StoredImage.instanceIndex": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 130
+      },
+      "StoredImage.key": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 8669
+      },
+      "StoredImage.objectBytes": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 2128
+      },
+      "StoredImage.storedIn_key": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 387
+      },
+      "Settlement.billingSystem": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 1
+      },
+      "Settlement.insured": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 2
+      },
+      "Settlement.key": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 186
+      },
+      "Settlement.lineCount": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 3
+      },
+      "Settlement.localNumber": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 72
+      },
+      "Settlement.recordedAt": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 186
+      },
+      "Settlement.reversalFlag": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 2
+      },
+      "Settlement.settlesVisit_key": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 144
+      },
+      "Settlement.totalFen": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 11
+      },
+      "FeeLine.billedOn_key": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 186
+      },
+      "FeeLine.feeItem": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 5
+      },
+      "FeeLine.feeSerial": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 268
+      },
+      "FeeLine.forApplication_key": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 171
+      },
+      "FeeLine.key": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 274
+      },
+      "FeeLine.lineFen": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 11
+      },
+      "FeeLine.priceFen": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 5
+      },
+      "FeeLine.quantity": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 6
+      },
+      "FeeLine.reversesLine_key": {
+        "nulls": 251,
+        "null_rate": 0.916058394160584,
+        "distinct": 23
+      },
+      "Refund.key": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 21
+      },
+      "Refund.original_key": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 21
+      },
+      "Refund.reversal_key": {
+        "nulls": 0,
+        "null_rate": 0.0,
+        "distinct": 21
+      }
+    },
+    "modality": {
+      "CT": 57,
+      "DR": 56,
+      "MR": 30,
+      "US": 28
+    },
+    "critical": {
+      "0": 170,
+      "1": 1
+    },
+    "zero_price_lines": 61,
+    "negative_quantities": 23,
+    "repeated_request_numbers": 57,
+    "same_bill_application_multi_line": 61,
+    "same_bill_item_multiple_prices": 0,
+    "bill_count_or_total_errors": [],
+    "line_amount_errors": []
+  },
+  "candidate": {
+    "uri": "https://example.org/imaging/draft/",
+    "name": "GeneratedOntology",
+    "version": "1.0",
+    "classes": [
+      {
+        "name": "Hospital",
+        "uri": "https://example.org/imaging/draft/Hospital",
+        "label": "Hospital",
+        "comment": "Class representing hospital entities",
+        "properties": [
+          "name",
+          "hospitalName",
+          "fixedProviderCode",
+          "source",
+          "metadata"
+        ],
+        "entity_count": 3,
+        "metadata": {
+          "inferred_from": "Hospital",
+          "inferred_count": 3
+        },
+        "@type": "owl:Class"
+      },
+      {
+        "name": "Patient",
+        "uri": "https://example.org/imaging/draft/Patient",
+        "label": "Patient",
+        "comment": "Class representing patient entities",
+        "properties": [
+          "name",
+          "registeredAt_key",
+          "source",
+          "metadata"
+        ],
+        "entity_count": 108,
+        "metadata": {
+          "inferred_from": "Patient",
+          "inferred_count": 108
+        },
+        "@type": "owl:Class"
+      },
+      {
+        "name": "Visit",
+        "uri": "https://example.org/imaging/draft/Visit",
+        "label": "Visit",
+        "comment": "Class representing visit entities",
+        "properties": [
+          "name",
+          "forPatient_key",
+          "visitNumber",
+          "registrationNumber",
+          "department",
+          "cancelled",
+          "source",
+          "metadata"
+        ],
+        "entity_count": 147,
+        "metadata": {
+          "inferred_from": "Visit",
+          "inferred_count": 147
+        },
+        "@type": "owl:Class"
+      },
+      {
+        "name": "Application",
+        "uri": "https://example.org/imaging/draft/Application",
+        "label": "Application",
+        "comment": "Class representing application entities",
+        "properties": [
+          "name",
+          "inVisit_key",
+          "requestsStudy_key",
+          "requestNumber",
+          "applicationId",
+          "applyingDoctorCode",
+          "source",
+          "metadata"
+        ],
+        "entity_count": 171,
+        "metadata": {
+          "inferred_from": "Application",
+          "inferred_count": 171
+        },
+        "@type": "owl:Class"
+      },
+      {
+        "name": "Study",
+        "uri": "https://example.org/imaging/draft/Study",
+        "label": "Study",
+        "comment": "Class representing study entities",
+        "properties": [
+          "name",
+          "imagingSystem",
+          "risNumber",
+          "modality",
+          "examName",
+          "examPartCode",
+          "deviceCode",
+          "imageTotal",
+          "source",
+          "metadata"
+        ],
+        "entity_count": 171,
+        "metadata": {
+          "inferred_from": "Study",
+          "inferred_count": 171
+        },
+        "@type": "owl:Class"
+      },
+      {
+        "name": "Report",
+        "uri": "https://example.org/imaging/draft/Report",
+        "label": "Report",
+        "comment": "Class representing report entities",
+        "properties": [
+          "name",
+          "reportsStudy_key",
+          "resultId",
+          "reportingDoctorCode",
+          "reportStatus",
+          "secondReviewTime",
+          "criticalFlag",
+          "source",
+          "metadata"
+        ],
+        "entity_count": 171,
+        "metadata": {
+          "inferred_from": "Report",
+          "inferred_count": 171
+        },
+        "@type": "owl:Class"
+      },
+      {
+        "name": "Sery",
+        "uri": "https://example.org/imaging/draft/Sery",
+        "label": "Sery",
+        "comment": "Class representing sery entities",
+        "properties": [
+          "name",
+          "seriesOf_key",
+          "seriesNumber",
+          "imageCount",
+          "source",
+          "metadata"
+        ],
+        "entity_count": 387,
+        "metadata": {
+          "inferred_from": "Series",
+          "inferred_count": 387
+        },
+        "@type": "owl:Class"
+      },
+      {
+        "name": "Storedimage",
+        "uri": "https://example.org/imaging/draft/Storedimage",
+        "label": "Storedimage",
+        "comment": "Class representing storedimage entities",
+        "properties": [
+          "name",
+          "storedIn_key",
+          "instanceIndex",
+          "objectBytes",
+          "source",
+          "metadata"
+        ],
+        "entity_count": 8669,
+        "metadata": {
+          "inferred_from": "StoredImage",
+          "inferred_count": 8669
+        },
+        "@type": "owl:Class"
+      },
+      {
+        "name": "Settlement",
+        "uri": "https://example.org/imaging/draft/Settlement",
+        "label": "Settlement",
+        "comment": "Class representing settlement entities",
+        "properties": [
+          "name",
+          "settlesVisit_key",
+          "localNumber",
+          "billingSystem",
+          "reversalFlag",
+          "insured",
+          "totalFen",
+          "lineCount",
+          "recordedAt",
+          "source",
+          "metadata"
+        ],
+        "entity_count": 186,
+        "metadata": {
+          "inferred_from": "Settlement",
+          "inferred_count": 186
+        },
+        "@type": "owl:Class"
+      },
+      {
+        "name": "Feeline",
+        "uri": "https://example.org/imaging/draft/Feeline",
+        "label": "Feeline",
+        "comment": "Class representing feeline entities",
+        "properties": [
+          "name",
+          "billedOn_key",
+          "forApplication_key",
+          "reversesLine_key",
+          "feeSerial",
+          "feeItem",
+          "quantity",
+          "priceFen",
+          "lineFen",
+          "source",
+          "metadata"
+        ],
+        "entity_count": 274,
+        "metadata": {
+          "inferred_from": "FeeLine",
+          "inferred_count": 274
+        },
+        "@type": "owl:Class"
+      },
+      {
+        "name": "Refund",
+        "uri": "https://example.org/imaging/draft/Refund",
+        "label": "Refund",
+        "comment": "Class representing refund entities",
+        "properties": [
+          "name",
+          "reversal_key",
+          "original_key",
+          "source",
+          "metadata"
+        ],
+        "entity_count": 21,
+        "metadata": {
+          "inferred_from": "Refund",
+          "inferred_count": 21
+        },
+        "@type": "owl:Class"
+      }
+    ],
+    "properties": [
+      {
+        "name": "registeredAt",
+        "type": "object",
+        "uri": "https://example.org/imaging/draft/registeredAt",
+        "label": "registeredAt",
+        "comment": "Object property representing registeredAt relationships",
+        "domain": [
+          "Patient"
+        ],
+        "range": [
+          "Hospital"
+        ],
+        "metadata": {
+          "inferred_from": "registeredAt",
+          "occurrence_count": 108
+        },
+        "@type": "owl:ObjectProperty"
+      },
+      {
+        "name": "forPatient",
+        "type": "object",
+        "uri": "https://example.org/imaging/draft/forPatient",
+        "label": "forPatient",
+        "comment": "Object property representing forPatient relationships",
+        "domain": [
+          "Visit"
+        ],
+        "range": [
+          "Patient"
+        ],
+        "metadata": {
+          "inferred_from": "forPatient",
+          "occurrence_count": 147
+        },
+        "@type": "owl:ObjectProperty"
+      },
+      {
+        "name": "inVisit",
+        "type": "object",
+        "uri": "https://example.org/imaging/draft/inVisit",
+        "label": "inVisit",
+        "comment": "Object property representing inVisit relationships",
+        "domain": [
+          "Application"
+        ],
+        "range": [
+          "Visit"
+        ],
+        "metadata": {
+          "inferred_from": "inVisit",
+          "occurrence_count": 171
+        },
+        "@type": "owl:ObjectProperty"
+      },
+      {
+        "name": "requestsStudy",
+        "type": "object",
+        "uri": "https://example.org/imaging/draft/requestsStudy",
+        "label": "requestsStudy",
+        "comment": "Object property representing requestsStudy relationships",
+        "domain": [
+          "Application"
+        ],
+        "range": [
+          "Study"
+        ],
+        "metadata": {
+          "inferred_from": "requestsStudy",
+          "occurrence_count": 171
+        },
+        "@type": "owl:ObjectProperty"
+      },
+      {
+        "name": "reportsStudy",
+        "type": "object",
+        "uri": "https://example.org/imaging/draft/reportsStudy",
+        "label": "reportsStudy",
+        "comment": "Object property representing reportsStudy relationships",
+        "domain": [
+          "Report"
+        ],
+        "range": [
+          "Study"
+        ],
+        "metadata": {
+          "inferred_from": "reportsStudy",
+          "occurrence_count": 171
+        },
+        "@type": "owl:ObjectProperty"
+      },
+      {
+        "name": "seriesOf",
+        "type": "object",
+        "uri": "https://example.org/imaging/draft/seriesOf",
+        "label": "seriesOf",
+        "comment": "Object property representing seriesOf relationships",
+        "domain": [
+          "Series"
+        ],
+        "range": [
+          "Study"
+        ],
+        "metadata": {
+          "inferred_from": "seriesOf",
+          "occurrence_count": 387
+        },
+        "@type": "owl:ObjectProperty"
+      },
+      {
+        "name": "storedIn",
+        "type": "object",
+        "uri": "https://example.org/imaging/draft/storedIn",
+        "label": "storedIn",
+        "comment": "Object property representing storedIn relationships",
+        "domain": [
+          "StoredImage"
+        ],
+        "range": [
+          "Series"
+        ],
+        "metadata": {
+          "inferred_from": "storedIn",
+          "occurrence_count": 8669
+        },
+        "@type": "owl:ObjectProperty"
+      },
+      {
+        "name": "settlesVisit",
+        "type": "object",
+        "uri": "https://example.org/imaging/draft/settlesVisit",
+        "label": "settlesVisit",
+        "comment": "Object property representing settlesVisit relationships",
+        "domain": [
+          "Settlement"
+        ],
+        "range": [
+          "Visit"
+        ],
+        "metadata": {
+          "inferred_from": "settlesVisit",
+          "occurrence_count": 186
+        },
+        "@type": "owl:ObjectProperty"
+      },
+      {
+        "name": "billedOn",
+        "type": "object",
+        "uri": "https://example.org/imaging/draft/billedOn",
+        "label": "billedOn",
+        "comment": "Object property representing billedOn relationships",
+        "domain": [
+          "FeeLine"
+        ],
+        "range": [
+          "Settlement"
+        ],
+        "metadata": {
+          "inferred_from": "billedOn",
+          "occurrence_count": 274
+        },
+        "@type": "owl:ObjectProperty"
+      },
+      {
+        "name": "forApplication",
+        "type": "object",
+        "uri": "https://example.org/imaging/draft/forApplication",
+        "label": "forApplication",
+        "comment": "Object property representing forApplication relationships",
+        "domain": [
+          "FeeLine"
+        ],
+        "range": [
+          "Application"
+        ],
+        "metadata": {
+          "inferred_from": "forApplication",
+          "occurrence_count": 274
+        },
+        "@type": "owl:ObjectProperty"
+      },
+      {
+        "name": "reversesLine",
+        "type": "object",
+        "uri": "https://example.org/imaging/draft/reversesLine",
+        "label": "reversesLine",
+        "comment": "Object property representing reversesLine relationships",
+        "domain": [
+          "FeeLine"
+        ],
+        "range": [
+          "FeeLine"
+        ],
+        "metadata": {
+          "inferred_from": "reversesLine",
+          "occurrence_count": 23
+        },
+        "@type": "owl:ObjectProperty"
+      },
+      {
+        "name": "original",
+        "type": "object",
+        "uri": "https://example.org/imaging/draft/original",
+        "label": "original",
+        "comment": "Object property representing original relationships",
+        "domain": [
+          "Refund"
+        ],
+        "range": [
+          "Settlement"
+        ],
+        "metadata": {
+          "inferred_from": "original",
+          "occurrence_count": 21
+        },
+        "@type": "owl:ObjectProperty"
+      },
+      {
+        "name": "reversal",
+        "type": "object",
+        "uri": "https://example.org/imaging/draft/reversal",
+        "label": "reversal",
+        "comment": "Object property representing reversal relationships",
+        "domain": [
+          "Refund"
+        ],
+        "range": [
+          "Settlement"
+        ],
+        "metadata": {
+          "inferred_from": "reversal",
+          "occurrence_count": 21
+        },
+        "@type": "owl:ObjectProperty"
+      },
+      {
+        "name": "name",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/name",
+        "label": "name",
+        "comment": "Data property for name",
+        "domain": [
+          "Hospital",
+          "Patient",
+          "Visit",
+          "Application",
+          "Study",
+          "Report",
+          "Sery",
+          "Storedimage",
+          "Settlement",
+          "Feeline",
+          "Refund"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "name"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "hospitalName",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/hospitalName",
+        "label": "hospitalName",
+        "comment": "Data property for hospitalName",
+        "domain": [
+          "Hospital"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "hospitalName"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "fixedProviderCode",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/fixedProviderCode",
+        "label": "fixedProviderCode",
+        "comment": "Data property for fixedProviderCode",
+        "domain": [
+          "Hospital"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "fixedProviderCode"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "source",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/source",
+        "label": "source",
+        "comment": "Data property for source",
+        "domain": [
+          "Hospital",
+          "Patient",
+          "Visit",
+          "Application",
+          "Study",
+          "Report",
+          "Sery",
+          "Storedimage",
+          "Settlement",
+          "Feeline",
+          "Refund"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "source"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "registeredatKey",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/registeredatKey",
+        "label": "registeredatKey",
+        "comment": "Data property for registeredAt_key",
+        "domain": [
+          "Patient"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "registeredAt_key"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "forpatientKey",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/forpatientKey",
+        "label": "forpatientKey",
+        "comment": "Data property for forPatient_key",
+        "domain": [
+          "Visit"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "forPatient_key"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "visitNumber",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/visitNumber",
+        "label": "visitNumber",
+        "comment": "Data property for visitNumber",
+        "domain": [
+          "Visit"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "visitNumber"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "registrationNumber",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/registrationNumber",
+        "label": "registrationNumber",
+        "comment": "Data property for registrationNumber",
+        "domain": [
+          "Visit"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "registrationNumber"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "department",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/department",
+        "label": "department",
+        "comment": "Data property for department",
+        "domain": [
+          "Visit"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "department"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "cancelled",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/cancelled",
+        "label": "cancelled",
+        "comment": "Data property for cancelled",
+        "domain": [
+          "Visit"
+        ],
+        "range": "xsd:integer",
+        "metadata": {
+          "inferred_from": "cancelled"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "invisitKey",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/invisitKey",
+        "label": "invisitKey",
+        "comment": "Data property for inVisit_key",
+        "domain": [
+          "Application"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "inVisit_key"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "requestsstudyKey",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/requestsstudyKey",
+        "label": "requestsstudyKey",
+        "comment": "Data property for requestsStudy_key",
+        "domain": [
+          "Application"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "requestsStudy_key"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "requestNumber",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/requestNumber",
+        "label": "requestNumber",
+        "comment": "Data property for requestNumber",
+        "domain": [
+          "Application"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "requestNumber"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "applicationId",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/applicationId",
+        "label": "applicationId",
+        "comment": "Data property for applicationId",
+        "domain": [
+          "Application"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "applicationId"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "applyingDoctorCode",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/applyingDoctorCode",
+        "label": "applyingDoctorCode",
+        "comment": "Data property for applyingDoctorCode",
+        "domain": [
+          "Application"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "applyingDoctorCode"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "imagingSystem",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/imagingSystem",
+        "label": "imagingSystem",
+        "comment": "Data property for imagingSystem",
+        "domain": [
+          "Study"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "imagingSystem"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "risNumber",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/risNumber",
+        "label": "risNumber",
+        "comment": "Data property for risNumber",
+        "domain": [
+          "Study"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "risNumber"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "modality",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/modality",
+        "label": "modality",
+        "comment": "Data property for modality",
+        "domain": [
+          "Study"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "modality"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "examName",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/examName",
+        "label": "examName",
+        "comment": "Data property for examName",
+        "domain": [
+          "Study"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "examName"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "examPartCode",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/examPartCode",
+        "label": "examPartCode",
+        "comment": "Data property for examPartCode",
+        "domain": [
+          "Study"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "examPartCode"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "deviceCode",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/deviceCode",
+        "label": "deviceCode",
+        "comment": "Data property for deviceCode",
+        "domain": [
+          "Study"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "deviceCode"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "imageTotal",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/imageTotal",
+        "label": "imageTotal",
+        "comment": "Data property for imageTotal",
+        "domain": [
+          "Study"
+        ],
+        "range": "xsd:integer",
+        "metadata": {
+          "inferred_from": "imageTotal"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "reportsstudyKey",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/reportsstudyKey",
+        "label": "reportsstudyKey",
+        "comment": "Data property for reportsStudy_key",
+        "domain": [
+          "Report"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "reportsStudy_key"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "resultId",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/resultId",
+        "label": "resultId",
+        "comment": "Data property for resultId",
+        "domain": [
+          "Report"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "resultId"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "reportingDoctorCode",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/reportingDoctorCode",
+        "label": "reportingDoctorCode",
+        "comment": "Data property for reportingDoctorCode",
+        "domain": [
+          "Report"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "reportingDoctorCode"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "reportStatus",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/reportStatus",
+        "label": "reportStatus",
+        "comment": "Data property for reportStatus",
+        "domain": [
+          "Report"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "reportStatus"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "secondReviewTime",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/secondReviewTime",
+        "label": "secondReviewTime",
+        "comment": "Data property for secondReviewTime",
+        "domain": [
+          "Report"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "secondReviewTime"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "criticalFlag",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/criticalFlag",
+        "label": "criticalFlag",
+        "comment": "Data property for criticalFlag",
+        "domain": [
+          "Report"
+        ],
+        "range": "xsd:integer",
+        "metadata": {
+          "inferred_from": "criticalFlag"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "seriesofKey",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/seriesofKey",
+        "label": "seriesofKey",
+        "comment": "Data property for seriesOf_key",
+        "domain": [
+          "Sery"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "seriesOf_key"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "seriesNumber",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/seriesNumber",
+        "label": "seriesNumber",
+        "comment": "Data property for seriesNumber",
+        "domain": [
+          "Sery"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "seriesNumber"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "imageCount",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/imageCount",
+        "label": "imageCount",
+        "comment": "Data property for imageCount",
+        "domain": [
+          "Sery"
+        ],
+        "range": "xsd:integer",
+        "metadata": {
+          "inferred_from": "imageCount"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "storedinKey",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/storedinKey",
+        "label": "storedinKey",
+        "comment": "Data property for storedIn_key",
+        "domain": [
+          "Storedimage"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "storedIn_key"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "instanceIndex",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/instanceIndex",
+        "label": "instanceIndex",
+        "comment": "Data property for instanceIndex",
+        "domain": [
+          "Storedimage"
+        ],
+        "range": "xsd:integer",
+        "metadata": {
+          "inferred_from": "instanceIndex"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "objectBytes",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/objectBytes",
+        "label": "objectBytes",
+        "comment": "Data property for objectBytes",
+        "domain": [
+          "Storedimage"
+        ],
+        "range": "xsd:integer",
+        "metadata": {
+          "inferred_from": "objectBytes"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "settlesvisitKey",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/settlesvisitKey",
+        "label": "settlesvisitKey",
+        "comment": "Data property for settlesVisit_key",
+        "domain": [
+          "Settlement"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "settlesVisit_key"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "localNumber",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/localNumber",
+        "label": "localNumber",
+        "comment": "Data property for localNumber",
+        "domain": [
+          "Settlement"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "localNumber"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "billingSystem",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/billingSystem",
+        "label": "billingSystem",
+        "comment": "Data property for billingSystem",
+        "domain": [
+          "Settlement"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "billingSystem"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "reversalFlag",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/reversalFlag",
+        "label": "reversalFlag",
+        "comment": "Data property for reversalFlag",
+        "domain": [
+          "Settlement"
+        ],
+        "range": "xsd:integer",
+        "metadata": {
+          "inferred_from": "reversalFlag"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "insured",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/insured",
+        "label": "insured",
+        "comment": "Data property for insured",
+        "domain": [
+          "Settlement"
+        ],
+        "range": "xsd:integer",
+        "metadata": {
+          "inferred_from": "insured"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "totalFen",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/totalFen",
+        "label": "totalFen",
+        "comment": "Data property for totalFen",
+        "domain": [
+          "Settlement"
+        ],
+        "range": "xsd:integer",
+        "metadata": {
+          "inferred_from": "totalFen"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "lineCount",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/lineCount",
+        "label": "lineCount",
+        "comment": "Data property for lineCount",
+        "domain": [
+          "Settlement"
+        ],
+        "range": "xsd:integer",
+        "metadata": {
+          "inferred_from": "lineCount"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "recordedAt",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/recordedAt",
+        "label": "recordedAt",
+        "comment": "Data property for recordedAt",
+        "domain": [
+          "Settlement"
+        ],
+        "range": "xsd:date",
+        "metadata": {
+          "inferred_from": "recordedAt"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "billedonKey",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/billedonKey",
+        "label": "billedonKey",
+        "comment": "Data property for billedOn_key",
+        "domain": [
+          "Feeline"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "billedOn_key"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "forapplicationKey",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/forapplicationKey",
+        "label": "forapplicationKey",
+        "comment": "Data property for forApplication_key",
+        "domain": [
+          "Feeline"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "forApplication_key"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "reverseslineKey",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/reverseslineKey",
+        "label": "reverseslineKey",
+        "comment": "Data property for reversesLine_key",
+        "domain": [
+          "Feeline"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "reversesLine_key"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "feeSerial",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/feeSerial",
+        "label": "feeSerial",
+        "comment": "Data property for feeSerial",
+        "domain": [
+          "Feeline"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "feeSerial"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "feeItem",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/feeItem",
+        "label": "feeItem",
+        "comment": "Data property for feeItem",
+        "domain": [
+          "Feeline"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "feeItem"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "quantity",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/quantity",
+        "label": "quantity",
+        "comment": "Data property for quantity",
+        "domain": [
+          "Feeline"
+        ],
+        "range": "xsd:integer",
+        "metadata": {
+          "inferred_from": "quantity"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "priceFen",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/priceFen",
+        "label": "priceFen",
+        "comment": "Data property for priceFen",
+        "domain": [
+          "Feeline"
+        ],
+        "range": "xsd:integer",
+        "metadata": {
+          "inferred_from": "priceFen"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "lineFen",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/lineFen",
+        "label": "lineFen",
+        "comment": "Data property for lineFen",
+        "domain": [
+          "Feeline"
+        ],
+        "range": "xsd:integer",
+        "metadata": {
+          "inferred_from": "lineFen"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "reversalKey",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/reversalKey",
+        "label": "reversalKey",
+        "comment": "Data property for reversal_key",
+        "domain": [
+          "Refund"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "reversal_key"
+        },
+        "@type": "owl:DatatypeProperty"
+      },
+      {
+        "name": "originalKey",
+        "type": "data",
+        "uri": "https://example.org/imaging/draft/originalKey",
+        "label": "originalKey",
+        "comment": "Data property for original_key",
+        "domain": [
+          "Refund"
+        ],
+        "range": "xsd:string",
+        "metadata": {
+          "inferred_from": "original_key"
+        },
+        "@type": "owl:DatatypeProperty"
+      }
+    ],
+    "imports": [],
+    "metadata": {
+      "generated_at": "2026-12-25T16:57:10.182666",
+      "concept_count": 11,
+      "class_count": 11,
+      "property_count": 65
+    },
+    "validation": {
+      "valid": true,
+      "consistent": true,
+      "satisfiable": true,
+      "errors": [],
+      "warnings": []
+    }
+  },
+  "diff": {
+    "aliases": {
+      "Sery": "Series",
+      "Storedimage": "StoredImage",
+      "Feeline": "FeeLine"
+    },
+    "protected_classes": [],
+    "protected_properties": [],
+    "proposed_properties": [
+      "billedonKey",
+      "forapplicationKey",
+      "forpatientKey",
+      "invisitKey",
+      "name",
+      "originalKey",
+      "registeredatKey",
+      "reportsstudyKey",
+      "requestsstudyKey",
+      "reversalKey",
+      "reverseslineKey",
+      "seriesofKey",
+      "settlesvisitKey",
+      "source",
+      "storedinKey"
+    ],
+    "changes": {
+      "recordedAt": {
+        "structure": [
+          "Settlement",
+          "string"
+        ],
+        "instance": [
+          [
+            "Settlement"
+          ],
+          [
+            "date"
+          ]
+        ]
+      },
+      "quantity": {
+        "structure": [
+          "FeeLine",
+          "decimal"
+        ],
+        "instance": [
+          [
+            "FeeLine"
+          ],
+          [
+            "integer"
+          ]
+        ]
+      }
+    }
+  },
+  "entities": 10308,
+  "relationships": 10623,
+  "review": "demo_only_keep_course_1.1.0",
+  "validation": {
+    "conforms": true,
+    "triples": 44733,
+    "violations": []
+  },
+  "ready": true,
+  "release": {
+    "version": "1.0-demo",
+    "base_version": "1.1.0",
+    "classes": {
+      "Hospital": {
+        "source": "ods_dp_registration_info",
+        "physical_pk": [
+          "organ_code",
+          "data_source",
+          "reg_id"
+        ],
+        "projection_pk": "key"
+      },
+      "Patient": {
+        "source": "ods_dp_registration_info",
+        "physical_pk": [
+          "organ_code",
+          "data_source",
+          "reg_id"
+        ],
+        "projection_pk": "key"
+      },
+      "Visit": {
+        "source": "ods_dp_registration_info",
+        "physical_pk": [
+          "organ_code",
+          "data_source",
+          "reg_id"
+        ],
+        "projection_pk": "key"
+      },
+      "Application": {
+        "source": "dwd_dp_apply_info",
+        "physical_pk": [
+          "organ_code",
+          "system_id",
+          "ris_study_id",
+          "exam_id"
+        ],
+        "projection_pk": "key"
+      },
+      "Study": {
+        "source": "dwd_dp_study_info",
+        "physical_pk": [
+          "link_id"
+        ],
+        "projection_pk": "key"
+      },
+      "Report": {
+        "source": "dwd_dp_report_info",
+        "physical_pk": [
+          "organ_code",
+          "system_id",
+          "ris_study_id",
+          "result_id"
+        ],
+        "projection_pk": "key"
+      },
+      "Series": {
+        "source": "dwd_dp_series_info",
+        "physical_pk": [
+          "organ_code",
+          "system_id",
+          "ris_study_id",
+          "pacs_series_id"
+        ],
+        "projection_pk": "key"
+      },
+      "StoredImage": {
+        "source": "dwd_dp_oss_image_info",
+        "physical_pk": [
+          "object_key"
+        ],
+        "projection_pk": "key"
+      },
+      "Settlement": {
+        "source": "ods_dp_settlement_info_duplicate",
+        "physical_pk": [
+          "organ_code",
+          "data_source",
+          "setl_hos_id"
+        ],
+        "projection_pk": "key"
+      },
+      "FeeLine": {
+        "source": "ods_dp_settlement_detail_duplicate",
+        "physical_pk": [
+          "organ_code",
+          "data_source",
+          "setl_hos_id",
+          "setl_fee_list_id"
+        ],
+        "projection_pk": "key"
+      },
+      "Refund": {
+        "source": "ods_dp_settlement_refund_duplicate",
+        "physical_pk": [
+          "organ_code",
+          "data_source",
+          "setl_hos_id"
+        ],
+        "projection_pk": "key"
+      }
+    },
+    "properties": {
+      "registeredAt": {
+        "type": "object",
+        "domain": "Patient",
+        "range": "Hospital",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "forPatient": {
+        "type": "object",
+        "domain": "Visit",
+        "range": "Patient",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "inVisit": {
+        "type": "object",
+        "domain": "Application",
+        "range": "Visit",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "requestsStudy": {
+        "type": "object",
+        "domain": "Application",
+        "range": "Study",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "reportsStudy": {
+        "type": "object",
+        "domain": "Report",
+        "range": "Study",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "seriesOf": {
+        "type": "object",
+        "domain": "Series",
+        "range": "Study",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "storedIn": {
+        "type": "object",
+        "domain": "StoredImage",
+        "range": "Series",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "settlesVisit": {
+        "type": "object",
+        "domain": "Settlement",
+        "range": "Visit",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "billedOn": {
+        "type": "object",
+        "domain": "FeeLine",
+        "range": "Settlement",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "forApplication": {
+        "type": "object",
+        "domain": "FeeLine",
+        "range": "Application",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "reversesLine": {
+        "type": "object",
+        "domain": "FeeLine",
+        "range": "FeeLine",
+        "cardinality": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "reversal": {
+        "type": "object",
+        "domain": "Refund",
+        "range": "Settlement",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "original": {
+        "type": "object",
+        "domain": "Refund",
+        "range": "Settlement",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "hospitalName": {
+        "type": "data",
+        "domain": "Hospital",
+        "range": "string",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "fixedProviderCode": {
+        "type": "data",
+        "domain": "Hospital",
+        "range": "string",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "visitNumber": {
+        "type": "data",
+        "domain": "Visit",
+        "range": "string",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "registrationNumber": {
+        "type": "data",
+        "domain": "Visit",
+        "range": "string",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "department": {
+        "type": "data",
+        "domain": "Visit",
+        "range": "string",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "cancelled": {
+        "type": "data",
+        "domain": "Visit",
+        "range": "integer",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "requestNumber": {
+        "type": "data",
+        "domain": "Application",
+        "range": "string",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "applicationId": {
+        "type": "data",
+        "domain": "Application",
+        "range": "string",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "applyingDoctorCode": {
+        "type": "data",
+        "domain": "Application",
+        "range": "string",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "imagingSystem": {
+        "type": "data",
+        "domain": "Study",
+        "range": "string",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "risNumber": {
+        "type": "data",
+        "domain": "Study",
+        "range": "string",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "modality": {
+        "type": "data",
+        "domain": "Study",
+        "range": "string",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "examName": {
+        "type": "data",
+        "domain": "Study",
+        "range": "string",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "examPartCode": {
+        "type": "data",
+        "domain": "Study",
+        "range": "string",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "deviceCode": {
+        "type": "data",
+        "domain": "Study",
+        "range": "string",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "imageTotal": {
+        "type": "data",
+        "domain": "Study",
+        "range": "integer",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "resultId": {
+        "type": "data",
+        "domain": "Report",
+        "range": "string",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "reportingDoctorCode": {
+        "type": "data",
+        "domain": "Report",
+        "range": "string",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "reportStatus": {
+        "type": "data",
+        "domain": "Report",
+        "range": "string",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "secondReviewTime": {
+        "type": "data",
+        "domain": "Report",
+        "range": "string",
+        "cardinality": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "criticalFlag": {
+        "type": "data",
+        "domain": "Report",
+        "range": "integer",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "seriesNumber": {
+        "type": "data",
+        "domain": "Series",
+        "range": "string",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "imageCount": {
+        "type": "data",
+        "domain": "Series",
+        "range": "integer",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "instanceIndex": {
+        "type": "data",
+        "domain": "StoredImage",
+        "range": "integer",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "objectBytes": {
+        "type": "data",
+        "domain": "StoredImage",
+        "range": "integer",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "localNumber": {
+        "type": "data",
+        "domain": "Settlement",
+        "range": "string",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "billingSystem": {
+        "type": "data",
+        "domain": "Settlement",
+        "range": "string",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "reversalFlag": {
+        "type": "data",
+        "domain": "Settlement",
+        "range": "integer",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "insured": {
+        "type": "data",
+        "domain": "Settlement",
+        "range": "integer",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "totalFen": {
+        "type": "data",
+        "domain": "Settlement",
+        "range": "integer",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "lineCount": {
+        "type": "data",
+        "domain": "Settlement",
+        "range": "integer",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "recordedAt": {
+        "type": "data",
+        "domain": "Settlement",
+        "range": "string",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "feeSerial": {
+        "type": "data",
+        "domain": "FeeLine",
+        "range": "string",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "feeItem": {
+        "type": "data",
+        "domain": "FeeLine",
+        "range": "string",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "quantity": {
+        "type": "data",
+        "domain": "FeeLine",
+        "range": "integer",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "priceFen": {
+        "type": "data",
+        "domain": "FeeLine",
+        "range": "integer",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "lineFen": {
+        "type": "data",
+        "domain": "FeeLine",
+        "range": "integer",
+        "cardinality": {
+          "min": 1,
+          "max": 1
+        }
+      }
+    }
+  }
+}

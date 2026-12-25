@@ -1,0 +1,1501 @@
+{
+  "groups": {
+    "dictionary+PythonSession": {
+      "semantica_loaded": false,
+      "states_compared": 14,
+      "equal": true
+    },
+    "dictionary+SemanticaSession": {
+      "semantica_loaded": true,
+      "states_compared": 14,
+      "equal": true
+    },
+    "OWL+PythonSession": {
+      "semantica_loaded": true,
+      "states_compared": 14,
+      "equal": true
+    },
+    "OWL+SemanticaSession": {
+      "semantica_loaded": true,
+      "states_compared": 14,
+      "equal": true
+    }
+  },
+  "evidence": {
+    "bindings": {
+      "R": "R12320411467389527W_2026061061000101",
+      "A": "6b67f1c105266c558aeae55c67efac18",
+      "S": "0b05c8a072117035255c45abf41d592c"
+    },
+    "supports": {
+      "E1": {
+        "fact": "linked(R)",
+        "keys": [
+          "R12320411467389527W_2026061061000101",
+          "12320411467389527W_HIS1_2026061061000100",
+          "12320411467389527W_HIS1_2026061061000101",
+          "12320411467389527W_20260610100278"
+        ]
+      },
+      "E2": {
+        "fact": "offset(R, A)",
+        "keys": [
+          "12320411467389527W_HIS1_3204220260610150001002",
+          "12320411467389527W_HIS1_3204220260610150001012",
+          "6b67f1c105266c558aeae55c67efac18",
+          "R12320411467389527W_2026061061000101"
+        ]
+      },
+      "E3": {
+        "fact": "recharged(R, A)",
+        "keys": [
+          "12320411467389527W_HIS1_3204220260610150001002",
+          "12320411467389527W_HIS1_3204220260610150001022",
+          "12320411467389527W_HIS1_2026061061000102",
+          "12320411467389527W_HIS1_2026061061000101",
+          "6b67f1c105266c558aeae55c67efac18",
+          "12320411467389527W_20260610100278"
+        ]
+      },
+      "E4": {
+        "fact": "requested(A, S)",
+        "keys": [
+          "6b67f1c105266c558aeae55c67efac18",
+          "0b05c8a072117035255c45abf41d592c"
+        ]
+      },
+      "E5": {
+        "fact": "report(S)",
+        "keys": [
+          "db01babd5687d4afdabd267d0719d45e",
+          "0b05c8a072117035255c45abf41d592c"
+        ]
+      },
+      "E6": {
+        "fact": "objects(S)",
+        "keys": [
+          "0b05c8a072117035255c45abf41d592c",
+          "cf6d39234735157589befa23ada806ee",
+          "f6b3da8b146b4115d41bf516708a95c4",
+          "6e761628a6c3eb47e5c46b8de6c0e7be",
+          "6148ca470b388510fd2c49de248ba625"
+        ]
+      }
+    },
+    "edge_count": 112
+  },
+  "controls": {
+    "rejected": [
+      "StoredImage",
+      "storedIn",
+      "Study"
+    ],
+    "wrongApplication": "类型通过，人工定义的同申请核对失败"
+  },
+  "rules": {
+    "F1": [
+      [
+        "linked(R)",
+        "offset(R, A)"
+      ],
+      "balanced(R)"
+    ],
+    "F2": [
+      [
+        "balanced(R)",
+        "recharged(R, A)",
+        "requested(A, S)"
+      ],
+      "rebilled(R, S)"
+    ],
+    "Q1": [
+      [
+        "report(S)"
+      ],
+      "supported(S)"
+    ],
+    "Q2": [
+      [
+        "objects(S)"
+      ],
+      "supported(S)"
+    ],
+    "Q3": [
+      [
+        "report(S)",
+        "objects(S)"
+      ],
+      "both(S)"
+    ],
+    "A1": [
+      [
+        "rebilled(R, S)",
+        "supported(S)"
+      ],
+      "review(R, S)"
+    ]
+  },
+  "timeline": [
+    {
+      "event": "初始",
+      "row": null,
+      "assertions": {
+        "E1": "linked(R)",
+        "E2": "offset(R, A)",
+        "E3": "recharged(R, A)",
+        "E4": "requested(A, S)",
+        "E5": "report(S)",
+        "E6": "objects(S)"
+      },
+      "retractions": [],
+      "added": [
+        "balanced(R)",
+        "both(S)",
+        "linked(R)",
+        "objects(S)",
+        "offset(R, A)",
+        "rebilled(R, S)",
+        "recharged(R, A)",
+        "report(S)",
+        "requested(A, S)",
+        "review(R, S)",
+        "supported(S)"
+      ],
+      "lost": [],
+      "proofs": {
+        "balanced(R)": {
+          "sources": [],
+          "via": {
+            "F1": [
+              "linked(R)",
+              "offset(R, A)"
+            ]
+          }
+        },
+        "both(S)": {
+          "sources": [],
+          "via": {
+            "Q3": [
+              "report(S)",
+              "objects(S)"
+            ]
+          }
+        },
+        "linked(R)": {
+          "sources": [
+            "E1"
+          ],
+          "via": {}
+        },
+        "objects(S)": {
+          "sources": [
+            "E6"
+          ],
+          "via": {}
+        },
+        "offset(R, A)": {
+          "sources": [
+            "E2"
+          ],
+          "via": {}
+        },
+        "rebilled(R, S)": {
+          "sources": [],
+          "via": {
+            "F2": [
+              "balanced(R)",
+              "recharged(R, A)",
+              "requested(A, S)"
+            ]
+          }
+        },
+        "recharged(R, A)": {
+          "sources": [
+            "E3"
+          ],
+          "via": {}
+        },
+        "report(S)": {
+          "sources": [
+            "E5"
+          ],
+          "via": {}
+        },
+        "requested(A, S)": {
+          "sources": [
+            "E4"
+          ],
+          "via": {}
+        },
+        "review(R, S)": {
+          "sources": [],
+          "via": {
+            "A1": [
+              "rebilled(R, S)",
+              "supported(S)"
+            ]
+          }
+        },
+        "supported(S)": {
+          "sources": [],
+          "via": {
+            "Q1": [
+              "report(S)"
+            ],
+            "Q2": [
+              "objects(S)"
+            ]
+          }
+        }
+      },
+      "apps": {
+        "finance": {
+          "原行冲退配平": true,
+          "同检查重收候选": true
+        },
+        "quality": {
+          "达到佐证门槛": true,
+          "报告和对象计数均有佐证": true
+        },
+        "audit": "建议人工复核解除预警"
+      }
+    },
+    {
+      "event": "撤报告",
+      "row": "db01babd5687d4afdabd267d0719d45e",
+      "assertions": {},
+      "retractions": [
+        "E5"
+      ],
+      "added": [],
+      "lost": [
+        "both(S)",
+        "report(S)"
+      ],
+      "proofs": {
+        "balanced(R)": {
+          "sources": [],
+          "via": {
+            "F1": [
+              "linked(R)",
+              "offset(R, A)"
+            ]
+          }
+        },
+        "linked(R)": {
+          "sources": [
+            "E1"
+          ],
+          "via": {}
+        },
+        "objects(S)": {
+          "sources": [
+            "E6"
+          ],
+          "via": {}
+        },
+        "offset(R, A)": {
+          "sources": [
+            "E2"
+          ],
+          "via": {}
+        },
+        "rebilled(R, S)": {
+          "sources": [],
+          "via": {
+            "F2": [
+              "balanced(R)",
+              "recharged(R, A)",
+              "requested(A, S)"
+            ]
+          }
+        },
+        "recharged(R, A)": {
+          "sources": [
+            "E3"
+          ],
+          "via": {}
+        },
+        "requested(A, S)": {
+          "sources": [
+            "E4"
+          ],
+          "via": {}
+        },
+        "review(R, S)": {
+          "sources": [],
+          "via": {
+            "A1": [
+              "rebilled(R, S)",
+              "supported(S)"
+            ]
+          }
+        },
+        "supported(S)": {
+          "sources": [],
+          "via": {
+            "Q2": [
+              "objects(S)"
+            ]
+          }
+        }
+      },
+      "apps": {
+        "finance": {
+          "原行冲退配平": true,
+          "同检查重收候选": true
+        },
+        "quality": {
+          "达到佐证门槛": true,
+          "报告和对象计数均有佐证": false
+        },
+        "audit": "建议人工复核解除预警"
+      }
+    },
+    {
+      "event": "再撤一个对象",
+      "row": "6148ca470b388510fd2c49de248ba625",
+      "assertions": {},
+      "retractions": [
+        "E6"
+      ],
+      "added": [],
+      "lost": [
+        "objects(S)",
+        "review(R, S)",
+        "supported(S)"
+      ],
+      "proofs": {
+        "balanced(R)": {
+          "sources": [],
+          "via": {
+            "F1": [
+              "linked(R)",
+              "offset(R, A)"
+            ]
+          }
+        },
+        "linked(R)": {
+          "sources": [
+            "E1"
+          ],
+          "via": {}
+        },
+        "offset(R, A)": {
+          "sources": [
+            "E2"
+          ],
+          "via": {}
+        },
+        "rebilled(R, S)": {
+          "sources": [],
+          "via": {
+            "F2": [
+              "balanced(R)",
+              "recharged(R, A)",
+              "requested(A, S)"
+            ]
+          }
+        },
+        "recharged(R, A)": {
+          "sources": [
+            "E3"
+          ],
+          "via": {}
+        },
+        "requested(A, S)": {
+          "sources": [
+            "E4"
+          ],
+          "via": {}
+        }
+      },
+      "apps": {
+        "finance": {
+          "原行冲退配平": true,
+          "同检查重收候选": true
+        },
+        "quality": {
+          "达到佐证门槛": false,
+          "报告和对象计数均有佐证": false
+        },
+        "audit": "保留预警，待补证"
+      }
+    },
+    {
+      "event": "仅恢复报告",
+      "row": "db01babd5687d4afdabd267d0719d45e",
+      "assertions": {
+        "E5": "report(S)"
+      },
+      "retractions": [],
+      "added": [
+        "report(S)",
+        "review(R, S)",
+        "supported(S)"
+      ],
+      "lost": [],
+      "proofs": {
+        "balanced(R)": {
+          "sources": [],
+          "via": {
+            "F1": [
+              "linked(R)",
+              "offset(R, A)"
+            ]
+          }
+        },
+        "linked(R)": {
+          "sources": [
+            "E1"
+          ],
+          "via": {}
+        },
+        "offset(R, A)": {
+          "sources": [
+            "E2"
+          ],
+          "via": {}
+        },
+        "rebilled(R, S)": {
+          "sources": [],
+          "via": {
+            "F2": [
+              "balanced(R)",
+              "recharged(R, A)",
+              "requested(A, S)"
+            ]
+          }
+        },
+        "recharged(R, A)": {
+          "sources": [
+            "E3"
+          ],
+          "via": {}
+        },
+        "report(S)": {
+          "sources": [
+            "E5"
+          ],
+          "via": {}
+        },
+        "requested(A, S)": {
+          "sources": [
+            "E4"
+          ],
+          "via": {}
+        },
+        "review(R, S)": {
+          "sources": [],
+          "via": {
+            "A1": [
+              "rebilled(R, S)",
+              "supported(S)"
+            ]
+          }
+        },
+        "supported(S)": {
+          "sources": [],
+          "via": {
+            "Q1": [
+              "report(S)"
+            ]
+          }
+        }
+      },
+      "apps": {
+        "finance": {
+          "原行冲退配平": true,
+          "同检查重收候选": true
+        },
+        "quality": {
+          "达到佐证门槛": true,
+          "报告和对象计数均有佐证": false
+        },
+        "audit": "建议人工复核解除预警"
+      }
+    },
+    {
+      "event": "恢复对象",
+      "row": "6148ca470b388510fd2c49de248ba625",
+      "assertions": {
+        "E6": "objects(S)"
+      },
+      "retractions": [],
+      "added": [
+        "both(S)",
+        "objects(S)"
+      ],
+      "lost": [],
+      "proofs": {
+        "balanced(R)": {
+          "sources": [],
+          "via": {
+            "F1": [
+              "linked(R)",
+              "offset(R, A)"
+            ]
+          }
+        },
+        "both(S)": {
+          "sources": [],
+          "via": {
+            "Q3": [
+              "report(S)",
+              "objects(S)"
+            ]
+          }
+        },
+        "linked(R)": {
+          "sources": [
+            "E1"
+          ],
+          "via": {}
+        },
+        "objects(S)": {
+          "sources": [
+            "E6"
+          ],
+          "via": {}
+        },
+        "offset(R, A)": {
+          "sources": [
+            "E2"
+          ],
+          "via": {}
+        },
+        "rebilled(R, S)": {
+          "sources": [],
+          "via": {
+            "F2": [
+              "balanced(R)",
+              "recharged(R, A)",
+              "requested(A, S)"
+            ]
+          }
+        },
+        "recharged(R, A)": {
+          "sources": [
+            "E3"
+          ],
+          "via": {}
+        },
+        "report(S)": {
+          "sources": [
+            "E5"
+          ],
+          "via": {}
+        },
+        "requested(A, S)": {
+          "sources": [
+            "E4"
+          ],
+          "via": {}
+        },
+        "review(R, S)": {
+          "sources": [],
+          "via": {
+            "A1": [
+              "rebilled(R, S)",
+              "supported(S)"
+            ]
+          }
+        },
+        "supported(S)": {
+          "sources": [],
+          "via": {
+            "Q1": [
+              "report(S)"
+            ],
+            "Q2": [
+              "objects(S)"
+            ]
+          }
+        }
+      },
+      "apps": {
+        "finance": {
+          "原行冲退配平": true,
+          "同检查重收候选": true
+        },
+        "quality": {
+          "达到佐证门槛": true,
+          "报告和对象计数均有佐证": true
+        },
+        "audit": "建议人工复核解除预警"
+      }
+    },
+    {
+      "event": "撤冲退明细",
+      "row": "12320411467389527W_HIS1_3204220260610150001012",
+      "assertions": {},
+      "retractions": [
+        "E2"
+      ],
+      "added": [],
+      "lost": [
+        "balanced(R)",
+        "offset(R, A)",
+        "rebilled(R, S)",
+        "review(R, S)"
+      ],
+      "proofs": {
+        "both(S)": {
+          "sources": [],
+          "via": {
+            "Q3": [
+              "report(S)",
+              "objects(S)"
+            ]
+          }
+        },
+        "linked(R)": {
+          "sources": [
+            "E1"
+          ],
+          "via": {}
+        },
+        "objects(S)": {
+          "sources": [
+            "E6"
+          ],
+          "via": {}
+        },
+        "recharged(R, A)": {
+          "sources": [
+            "E3"
+          ],
+          "via": {}
+        },
+        "report(S)": {
+          "sources": [
+            "E5"
+          ],
+          "via": {}
+        },
+        "requested(A, S)": {
+          "sources": [
+            "E4"
+          ],
+          "via": {}
+        },
+        "supported(S)": {
+          "sources": [],
+          "via": {
+            "Q1": [
+              "report(S)"
+            ],
+            "Q2": [
+              "objects(S)"
+            ]
+          }
+        }
+      },
+      "apps": {
+        "finance": {
+          "原行冲退配平": false,
+          "同检查重收候选": false
+        },
+        "quality": {
+          "达到佐证门槛": true,
+          "报告和对象计数均有佐证": true
+        },
+        "audit": "保留预警，待补证"
+      }
+    },
+    {
+      "event": "恢复冲退明细",
+      "row": "12320411467389527W_HIS1_3204220260610150001012",
+      "assertions": {
+        "E2": "offset(R, A)"
+      },
+      "retractions": [],
+      "added": [
+        "balanced(R)",
+        "offset(R, A)",
+        "rebilled(R, S)",
+        "review(R, S)"
+      ],
+      "lost": [],
+      "proofs": {
+        "balanced(R)": {
+          "sources": [],
+          "via": {
+            "F1": [
+              "linked(R)",
+              "offset(R, A)"
+            ]
+          }
+        },
+        "both(S)": {
+          "sources": [],
+          "via": {
+            "Q3": [
+              "report(S)",
+              "objects(S)"
+            ]
+          }
+        },
+        "linked(R)": {
+          "sources": [
+            "E1"
+          ],
+          "via": {}
+        },
+        "objects(S)": {
+          "sources": [
+            "E6"
+          ],
+          "via": {}
+        },
+        "offset(R, A)": {
+          "sources": [
+            "E2"
+          ],
+          "via": {}
+        },
+        "rebilled(R, S)": {
+          "sources": [],
+          "via": {
+            "F2": [
+              "balanced(R)",
+              "recharged(R, A)",
+              "requested(A, S)"
+            ]
+          }
+        },
+        "recharged(R, A)": {
+          "sources": [
+            "E3"
+          ],
+          "via": {}
+        },
+        "report(S)": {
+          "sources": [
+            "E5"
+          ],
+          "via": {}
+        },
+        "requested(A, S)": {
+          "sources": [
+            "E4"
+          ],
+          "via": {}
+        },
+        "review(R, S)": {
+          "sources": [],
+          "via": {
+            "A1": [
+              "rebilled(R, S)",
+              "supported(S)"
+            ]
+          }
+        },
+        "supported(S)": {
+          "sources": [],
+          "via": {
+            "Q1": [
+              "report(S)"
+            ],
+            "Q2": [
+              "objects(S)"
+            ]
+          }
+        }
+      },
+      "apps": {
+        "finance": {
+          "原行冲退配平": true,
+          "同检查重收候选": true
+        },
+        "quality": {
+          "达到佐证门槛": true,
+          "报告和对象计数均有佐证": true
+        },
+        "audit": "建议人工复核解除预警"
+      }
+    }
+  ],
+  "strict_rules": {
+    "F1": [
+      [
+        "linked(R)",
+        "offset(R, A)"
+      ],
+      "balanced(R)"
+    ],
+    "F2": [
+      [
+        "balanced(R)",
+        "recharged(R, A)",
+        "requested(A, S)"
+      ],
+      "rebilled(R, S)"
+    ],
+    "Q3": [
+      [
+        "report(S)",
+        "objects(S)"
+      ],
+      "both(S)"
+    ],
+    "A1": [
+      [
+        "rebilled(R, S)",
+        "supported(S)"
+      ],
+      "review(R, S)"
+    ],
+    "Q4": [
+      [
+        "both(S)"
+      ],
+      "supported(S)"
+    ]
+  },
+  "changed_apps": {
+    "1": [
+      "quality",
+      "audit"
+    ],
+    "3": [
+      "quality",
+      "audit"
+    ]
+  },
+  "strict_timeline": [
+    {
+      "event": "初始",
+      "row": null,
+      "assertions": {
+        "E1": "linked(R)",
+        "E2": "offset(R, A)",
+        "E3": "recharged(R, A)",
+        "E4": "requested(A, S)",
+        "E5": "report(S)",
+        "E6": "objects(S)"
+      },
+      "retractions": [],
+      "added": [
+        "balanced(R)",
+        "both(S)",
+        "linked(R)",
+        "objects(S)",
+        "offset(R, A)",
+        "rebilled(R, S)",
+        "recharged(R, A)",
+        "report(S)",
+        "requested(A, S)",
+        "review(R, S)",
+        "supported(S)"
+      ],
+      "lost": [],
+      "proofs": {
+        "balanced(R)": {
+          "sources": [],
+          "via": {
+            "F1": [
+              "linked(R)",
+              "offset(R, A)"
+            ]
+          }
+        },
+        "both(S)": {
+          "sources": [],
+          "via": {
+            "Q3": [
+              "report(S)",
+              "objects(S)"
+            ]
+          }
+        },
+        "linked(R)": {
+          "sources": [
+            "E1"
+          ],
+          "via": {}
+        },
+        "objects(S)": {
+          "sources": [
+            "E6"
+          ],
+          "via": {}
+        },
+        "offset(R, A)": {
+          "sources": [
+            "E2"
+          ],
+          "via": {}
+        },
+        "rebilled(R, S)": {
+          "sources": [],
+          "via": {
+            "F2": [
+              "balanced(R)",
+              "recharged(R, A)",
+              "requested(A, S)"
+            ]
+          }
+        },
+        "recharged(R, A)": {
+          "sources": [
+            "E3"
+          ],
+          "via": {}
+        },
+        "report(S)": {
+          "sources": [
+            "E5"
+          ],
+          "via": {}
+        },
+        "requested(A, S)": {
+          "sources": [
+            "E4"
+          ],
+          "via": {}
+        },
+        "review(R, S)": {
+          "sources": [],
+          "via": {
+            "A1": [
+              "rebilled(R, S)",
+              "supported(S)"
+            ]
+          }
+        },
+        "supported(S)": {
+          "sources": [],
+          "via": {
+            "Q4": [
+              "both(S)"
+            ]
+          }
+        }
+      },
+      "apps": {
+        "finance": {
+          "原行冲退配平": true,
+          "同检查重收候选": true
+        },
+        "quality": {
+          "达到佐证门槛": true,
+          "报告和对象计数均有佐证": true
+        },
+        "audit": "建议人工复核解除预警"
+      }
+    },
+    {
+      "event": "撤报告",
+      "row": "db01babd5687d4afdabd267d0719d45e",
+      "assertions": {},
+      "retractions": [
+        "E5"
+      ],
+      "added": [],
+      "lost": [
+        "both(S)",
+        "report(S)",
+        "review(R, S)",
+        "supported(S)"
+      ],
+      "proofs": {
+        "balanced(R)": {
+          "sources": [],
+          "via": {
+            "F1": [
+              "linked(R)",
+              "offset(R, A)"
+            ]
+          }
+        },
+        "linked(R)": {
+          "sources": [
+            "E1"
+          ],
+          "via": {}
+        },
+        "objects(S)": {
+          "sources": [
+            "E6"
+          ],
+          "via": {}
+        },
+        "offset(R, A)": {
+          "sources": [
+            "E2"
+          ],
+          "via": {}
+        },
+        "rebilled(R, S)": {
+          "sources": [],
+          "via": {
+            "F2": [
+              "balanced(R)",
+              "recharged(R, A)",
+              "requested(A, S)"
+            ]
+          }
+        },
+        "recharged(R, A)": {
+          "sources": [
+            "E3"
+          ],
+          "via": {}
+        },
+        "requested(A, S)": {
+          "sources": [
+            "E4"
+          ],
+          "via": {}
+        }
+      },
+      "apps": {
+        "finance": {
+          "原行冲退配平": true,
+          "同检查重收候选": true
+        },
+        "quality": {
+          "达到佐证门槛": false,
+          "报告和对象计数均有佐证": false
+        },
+        "audit": "保留预警，待补证"
+      }
+    },
+    {
+      "event": "再撤一个对象",
+      "row": "6148ca470b388510fd2c49de248ba625",
+      "assertions": {},
+      "retractions": [
+        "E6"
+      ],
+      "added": [],
+      "lost": [
+        "objects(S)"
+      ],
+      "proofs": {
+        "balanced(R)": {
+          "sources": [],
+          "via": {
+            "F1": [
+              "linked(R)",
+              "offset(R, A)"
+            ]
+          }
+        },
+        "linked(R)": {
+          "sources": [
+            "E1"
+          ],
+          "via": {}
+        },
+        "offset(R, A)": {
+          "sources": [
+            "E2"
+          ],
+          "via": {}
+        },
+        "rebilled(R, S)": {
+          "sources": [],
+          "via": {
+            "F2": [
+              "balanced(R)",
+              "recharged(R, A)",
+              "requested(A, S)"
+            ]
+          }
+        },
+        "recharged(R, A)": {
+          "sources": [
+            "E3"
+          ],
+          "via": {}
+        },
+        "requested(A, S)": {
+          "sources": [
+            "E4"
+          ],
+          "via": {}
+        }
+      },
+      "apps": {
+        "finance": {
+          "原行冲退配平": true,
+          "同检查重收候选": true
+        },
+        "quality": {
+          "达到佐证门槛": false,
+          "报告和对象计数均有佐证": false
+        },
+        "audit": "保留预警，待补证"
+      }
+    },
+    {
+      "event": "仅恢复报告",
+      "row": "db01babd5687d4afdabd267d0719d45e",
+      "assertions": {
+        "E5": "report(S)"
+      },
+      "retractions": [],
+      "added": [
+        "report(S)"
+      ],
+      "lost": [],
+      "proofs": {
+        "balanced(R)": {
+          "sources": [],
+          "via": {
+            "F1": [
+              "linked(R)",
+              "offset(R, A)"
+            ]
+          }
+        },
+        "linked(R)": {
+          "sources": [
+            "E1"
+          ],
+          "via": {}
+        },
+        "offset(R, A)": {
+          "sources": [
+            "E2"
+          ],
+          "via": {}
+        },
+        "rebilled(R, S)": {
+          "sources": [],
+          "via": {
+            "F2": [
+              "balanced(R)",
+              "recharged(R, A)",
+              "requested(A, S)"
+            ]
+          }
+        },
+        "recharged(R, A)": {
+          "sources": [
+            "E3"
+          ],
+          "via": {}
+        },
+        "report(S)": {
+          "sources": [
+            "E5"
+          ],
+          "via": {}
+        },
+        "requested(A, S)": {
+          "sources": [
+            "E4"
+          ],
+          "via": {}
+        }
+      },
+      "apps": {
+        "finance": {
+          "原行冲退配平": true,
+          "同检查重收候选": true
+        },
+        "quality": {
+          "达到佐证门槛": false,
+          "报告和对象计数均有佐证": false
+        },
+        "audit": "保留预警，待补证"
+      }
+    },
+    {
+      "event": "恢复对象",
+      "row": "6148ca470b388510fd2c49de248ba625",
+      "assertions": {
+        "E6": "objects(S)"
+      },
+      "retractions": [],
+      "added": [
+        "both(S)",
+        "objects(S)",
+        "review(R, S)",
+        "supported(S)"
+      ],
+      "lost": [],
+      "proofs": {
+        "balanced(R)": {
+          "sources": [],
+          "via": {
+            "F1": [
+              "linked(R)",
+              "offset(R, A)"
+            ]
+          }
+        },
+        "both(S)": {
+          "sources": [],
+          "via": {
+            "Q3": [
+              "report(S)",
+              "objects(S)"
+            ]
+          }
+        },
+        "linked(R)": {
+          "sources": [
+            "E1"
+          ],
+          "via": {}
+        },
+        "objects(S)": {
+          "sources": [
+            "E6"
+          ],
+          "via": {}
+        },
+        "offset(R, A)": {
+          "sources": [
+            "E2"
+          ],
+          "via": {}
+        },
+        "rebilled(R, S)": {
+          "sources": [],
+          "via": {
+            "F2": [
+              "balanced(R)",
+              "recharged(R, A)",
+              "requested(A, S)"
+            ]
+          }
+        },
+        "recharged(R, A)": {
+          "sources": [
+            "E3"
+          ],
+          "via": {}
+        },
+        "report(S)": {
+          "sources": [
+            "E5"
+          ],
+          "via": {}
+        },
+        "requested(A, S)": {
+          "sources": [
+            "E4"
+          ],
+          "via": {}
+        },
+        "review(R, S)": {
+          "sources": [],
+          "via": {
+            "A1": [
+              "rebilled(R, S)",
+              "supported(S)"
+            ]
+          }
+        },
+        "supported(S)": {
+          "sources": [],
+          "via": {
+            "Q4": [
+              "both(S)"
+            ]
+          }
+        }
+      },
+      "apps": {
+        "finance": {
+          "原行冲退配平": true,
+          "同检查重收候选": true
+        },
+        "quality": {
+          "达到佐证门槛": true,
+          "报告和对象计数均有佐证": true
+        },
+        "audit": "建议人工复核解除预警"
+      }
+    },
+    {
+      "event": "撤冲退明细",
+      "row": "12320411467389527W_HIS1_3204220260610150001012",
+      "assertions": {},
+      "retractions": [
+        "E2"
+      ],
+      "added": [],
+      "lost": [
+        "balanced(R)",
+        "offset(R, A)",
+        "rebilled(R, S)",
+        "review(R, S)"
+      ],
+      "proofs": {
+        "both(S)": {
+          "sources": [],
+          "via": {
+            "Q3": [
+              "report(S)",
+              "objects(S)"
+            ]
+          }
+        },
+        "linked(R)": {
+          "sources": [
+            "E1"
+          ],
+          "via": {}
+        },
+        "objects(S)": {
+          "sources": [
+            "E6"
+          ],
+          "via": {}
+        },
+        "recharged(R, A)": {
+          "sources": [
+            "E3"
+          ],
+          "via": {}
+        },
+        "report(S)": {
+          "sources": [
+            "E5"
+          ],
+          "via": {}
+        },
+        "requested(A, S)": {
+          "sources": [
+            "E4"
+          ],
+          "via": {}
+        },
+        "supported(S)": {
+          "sources": [],
+          "via": {
+            "Q4": [
+              "both(S)"
+            ]
+          }
+        }
+      },
+      "apps": {
+        "finance": {
+          "原行冲退配平": false,
+          "同检查重收候选": false
+        },
+        "quality": {
+          "达到佐证门槛": true,
+          "报告和对象计数均有佐证": true
+        },
+        "audit": "保留预警，待补证"
+      }
+    },
+    {
+      "event": "恢复冲退明细",
+      "row": "12320411467389527W_HIS1_3204220260610150001012",
+      "assertions": {
+        "E2": "offset(R, A)"
+      },
+      "retractions": [],
+      "added": [
+        "balanced(R)",
+        "offset(R, A)",
+        "rebilled(R, S)",
+        "review(R, S)"
+      ],
+      "lost": [],
+      "proofs": {
+        "balanced(R)": {
+          "sources": [],
+          "via": {
+            "F1": [
+              "linked(R)",
+              "offset(R, A)"
+            ]
+          }
+        },
+        "both(S)": {
+          "sources": [],
+          "via": {
+            "Q3": [
+              "report(S)",
+              "objects(S)"
+            ]
+          }
+        },
+        "linked(R)": {
+          "sources": [
+            "E1"
+          ],
+          "via": {}
+        },
+        "objects(S)": {
+          "sources": [
+            "E6"
+          ],
+          "via": {}
+        },
+        "offset(R, A)": {
+          "sources": [
+            "E2"
+          ],
+          "via": {}
+        },
+        "rebilled(R, S)": {
+          "sources": [],
+          "via": {
+            "F2": [
+              "balanced(R)",
+              "recharged(R, A)",
+              "requested(A, S)"
+            ]
+          }
+        },
+        "recharged(R, A)": {
+          "sources": [
+            "E3"
+          ],
+          "via": {}
+        },
+        "report(S)": {
+          "sources": [
+            "E5"
+          ],
+          "via": {}
+        },
+        "requested(A, S)": {
+          "sources": [
+            "E4"
+          ],
+          "via": {}
+        },
+        "review(R, S)": {
+          "sources": [],
+          "via": {
+            "A1": [
+              "rebilled(R, S)",
+              "supported(S)"
+            ]
+          }
+        },
+        "supported(S)": {
+          "sources": [],
+          "via": {
+            "Q4": [
+              "both(S)"
+            ]
+          }
+        }
+      },
+      "apps": {
+        "finance": {
+          "原行冲退配平": true,
+          "同检查重收候选": true
+        },
+        "quality": {
+          "达到佐证门槛": true,
+          "报告和对象计数均有佐证": true
+        },
+        "audit": "建议人工复核解除预警"
+      }
+    }
+  ]
+}

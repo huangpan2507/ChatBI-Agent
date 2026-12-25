@@ -1,0 +1,133 @@
+@prefix i: <https://example.org/imaging/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+i: a owl:Ontology ; owl:versionInfo "1.0.0" ;
+    rdfs:comment "医保影像云对账教学模型，源数据为合成快照。所有金额采用整数分。"@zh .
+
+i:Hospital a owl:Class ; skos:prefLabel "医疗机构"@zh ;
+    rdfs:comment "机构代码为主键。"@zh .
+i:Patient a owl:Class ; skos:prefLabel "院内患者"@zh ;
+    rdfs:comment "院内主索引只在同一家医院解释。"@zh .
+i:Visit a owl:Class ; skos:prefLabel "挂号就诊记录"@zh ;
+    rdfs:comment "按机构与就诊流水定位。保留退号记录，退号可以没有申请。"@zh .
+i:Application a owl:Class ; skos:prefLabel "影像申请"@zh ;
+    rdfs:comment "申请唯一键来自卫健侧四列主键摘要。院内申请单号用于对接医保。"@zh .
+i:Study a owl:Class ; skos:prefLabel "影像检查"@zh ;
+    rdfs:comment "检查主键为 link_id。系统内 RIS 号不跨系统唯一。"@zh .
+i:Report a owl:Class ; skos:prefLabel "检查报告"@zh ;
+    rdfs:comment "保留报告身份和审核状态。二审字段可缺省。"@zh .
+i:Series a owl:Class ; skos:prefLabel "影像序列"@zh ;
+    rdfs:comment "检查下的序列，使用四列主键摘要标识。"@zh .
+i:StoredImage a owl:Class ; skos:prefLabel "影像存储对象"@zh ;
+    rdfs:comment "仅使用 OSS 元数据。"@zh .
+i:Settlement a owl:Class ; skos:prefLabel "院内结算流水"@zh ;
+    rdfs:comment "一笔正向或冲退结算。总额为有符号人民币分。"@zh .
+i:FeeLine a owl:Class ; skos:prefLabel "费用明细行"@zh ;
+    rdfs:comment "按机构、收费系统、费用流水定位。数量带符号，单价非负，允许零价超层。"@zh .
+i:Refund a owl:Class ; skos:prefLabel "退费关联记录"@zh ;
+    rdfs:comment "用院内唯一的冲退流水与机构定位。分别指向原缴费和本次冲退。"@zh .
+
+i:registeredAt a owl:ObjectProperty ; skos:prefLabel "建档机构"@zh ;
+    rdfs:domain i:Patient ; rdfs:range i:Hospital .
+i:forPatient a owl:ObjectProperty ; skos:prefLabel "对应患者"@zh ;
+    rdfs:domain i:Visit ; rdfs:range i:Patient .
+i:inVisit a owl:ObjectProperty ; skos:prefLabel "开单就诊"@zh ;
+    rdfs:domain i:Application ; rdfs:range i:Visit .
+i:requestsStudy a owl:ObjectProperty ; skos:prefLabel "申请的检查"@zh ;
+    rdfs:domain i:Application ; rdfs:range i:Study .
+i:reportsStudy a owl:ObjectProperty ; skos:prefLabel "报告对应检查"@zh ;
+    rdfs:domain i:Report ; rdfs:range i:Study .
+i:seriesOf a owl:ObjectProperty ; skos:prefLabel "序列所属检查"@zh ;
+    rdfs:domain i:Series ; rdfs:range i:Study .
+i:storedIn a owl:ObjectProperty ; skos:prefLabel "对象所属序列"@zh ;
+    rdfs:domain i:StoredImage ; rdfs:range i:Series .
+i:settlesVisit a owl:ObjectProperty ; skos:prefLabel "结算对应就诊"@zh ;
+    rdfs:domain i:Settlement ; rdfs:range i:Visit .
+i:billedOn a owl:ObjectProperty ; skos:prefLabel "明细所属结算"@zh ;
+    rdfs:domain i:FeeLine ; rdfs:range i:Settlement .
+i:forApplication a owl:ObjectProperty ; skos:prefLabel "收费对应申请"@zh ;
+    rdfs:domain i:FeeLine ; rdfs:range i:Application .
+i:reversesLine a owl:ObjectProperty ; skos:prefLabel "冲销的原费用行"@zh ;
+    rdfs:domain i:FeeLine ; rdfs:range i:FeeLine .
+i:reversal a owl:ObjectProperty ; skos:prefLabel "本次冲退"@zh ;
+    rdfs:domain i:Refund ; rdfs:range i:Settlement .
+i:original a owl:ObjectProperty ; skos:prefLabel "原缴费"@zh ;
+    rdfs:domain i:Refund ; rdfs:range i:Settlement .
+
+i:hospitalName a owl:DatatypeProperty ; skos:prefLabel "医院名称"@zh ;
+    rdfs:domain i:Hospital ; rdfs:range xsd:string .
+
+
+i:visitNumber a owl:DatatypeProperty ; skos:prefLabel "就诊流水"@zh ;
+    rdfs:domain i:Visit ; rdfs:range xsd:string .
+i:registrationNumber a owl:DatatypeProperty ; skos:prefLabel "挂号编号"@zh ;
+    rdfs:domain i:Visit ; rdfs:range xsd:string .
+i:department a owl:DatatypeProperty ; skos:prefLabel "挂号科室"@zh ;
+    rdfs:domain i:Visit ; rdfs:range xsd:string .
+i:cancelled a owl:DatatypeProperty ; skos:prefLabel "退号标志"@zh ;
+    rdfs:domain i:Visit ; rdfs:range xsd:integer .
+
+i:requestNumber a owl:DatatypeProperty ; skos:prefLabel "申请单号"@zh ;
+    rdfs:domain i:Application ; rdfs:range xsd:string .
+i:applicationId a owl:DatatypeProperty ; skos:prefLabel "申请ID"@zh ;
+    rdfs:domain i:Application ; rdfs:range xsd:string .
+
+i:imagingSystem a owl:DatatypeProperty ; skos:prefLabel "影像系统"@zh ;
+    rdfs:domain i:Study ; rdfs:range xsd:string .
+i:risNumber a owl:DatatypeProperty ; skos:prefLabel "RIS检查号"@zh ;
+    rdfs:domain i:Study ; rdfs:range xsd:string .
+i:modality a owl:DatatypeProperty ; skos:prefLabel "模态"@zh ;
+    rdfs:domain i:Study ; rdfs:range xsd:string .
+i:examName a owl:DatatypeProperty ; skos:prefLabel "项目名称"@zh ;
+    rdfs:domain i:Study ; rdfs:range xsd:string .
+i:imageTotal a owl:DatatypeProperty ; skos:prefLabel "总图像数"@zh ;
+    rdfs:domain i:Study ; rdfs:range xsd:integer .
+
+i:resultId a owl:DatatypeProperty ; skos:prefLabel "报告ID"@zh ;
+    rdfs:domain i:Report ; rdfs:range xsd:string .
+i:reportStatus a owl:DatatypeProperty ; skos:prefLabel "报告状态"@zh ;
+    rdfs:domain i:Report ; rdfs:range xsd:string .
+i:secondReviewTime a owl:DatatypeProperty ; skos:prefLabel "二审时间"@zh ;
+    rdfs:domain i:Report ; rdfs:range xsd:string .
+i:criticalFlag a owl:DatatypeProperty ; skos:prefLabel "危急值标志"@zh ;
+    rdfs:domain i:Report ; rdfs:range xsd:integer .
+
+i:seriesNumber a owl:DatatypeProperty ; skos:prefLabel "序列ID"@zh ;
+    rdfs:domain i:Series ; rdfs:range xsd:string .
+i:imageCount a owl:DatatypeProperty ; skos:prefLabel "序列张数"@zh ;
+    rdfs:domain i:Series ; rdfs:range xsd:integer .
+
+i:instanceIndex a owl:DatatypeProperty ; skos:prefLabel "图像序号"@zh ;
+    rdfs:domain i:StoredImage ; rdfs:range xsd:integer .
+i:objectBytes a owl:DatatypeProperty ; skos:prefLabel "文件字节数"@zh ;
+    rdfs:domain i:StoredImage ; rdfs:range xsd:integer .
+
+i:localNumber a owl:DatatypeProperty ; skos:prefLabel "院内结算号"@zh ;
+    rdfs:domain i:Settlement ; rdfs:range xsd:string .
+i:billingSystem a owl:DatatypeProperty ; skos:prefLabel "结算系统"@zh ;
+    rdfs:domain i:Settlement ; rdfs:range xsd:string .
+i:reversalFlag a owl:DatatypeProperty ; skos:prefLabel "冲退标志"@zh ;
+    rdfs:domain i:Settlement ; rdfs:range xsd:integer .
+i:insured a owl:DatatypeProperty ; skos:prefLabel "医保标志"@zh ;
+    rdfs:domain i:Settlement ; rdfs:range xsd:integer .
+i:totalFen a owl:DatatypeProperty ; skos:prefLabel "结算总额（分）"@zh ;
+    rdfs:domain i:Settlement ; rdfs:range xsd:integer .
+i:lineCount a owl:DatatypeProperty ; skos:prefLabel "明细行数"@zh ;
+    rdfs:domain i:Settlement ; rdfs:range xsd:integer .
+i:recordedAt a owl:DatatypeProperty ; skos:prefLabel "收退时间"@zh ;
+    rdfs:domain i:Settlement ; rdfs:range xsd:string .
+
+i:feeSerial a owl:DatatypeProperty ; skos:prefLabel "费用流水"@zh ;
+    rdfs:domain i:FeeLine ; rdfs:range xsd:string .
+i:feeItem a owl:DatatypeProperty ; skos:prefLabel "收费项"@zh ;
+    rdfs:domain i:FeeLine ; rdfs:range xsd:string .
+i:quantity a owl:DatatypeProperty ; skos:prefLabel "有符号数量"@zh ;
+    rdfs:domain i:FeeLine ; rdfs:range xsd:integer .
+i:priceFen a owl:DatatypeProperty ; skos:prefLabel "单价（分）"@zh ;
+    rdfs:domain i:FeeLine ; rdfs:range xsd:integer .
+i:lineFen a owl:DatatypeProperty ; skos:prefLabel "明细金额（分）"@zh ;
+    rdfs:domain i:FeeLine ; rdfs:range xsd:integer .
+

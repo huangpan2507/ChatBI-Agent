@@ -1,0 +1,107 @@
+{
+  "database": {
+    "table": 10,
+    "view": 6
+  },
+  "sha256": {
+    "imaging.sqlite": "5bd4354545962bc2adff3343c0d80803aabb6afda9b0303bc2f99907cb00d613",
+    "imaging.ttl": "9de077046cca1b94d26dca4c1304f75223a75d12018a9132082692dc723290f9",
+    "mapping.sql": "e33cef5cd79bdabaa1dc46cf8a68b9cd6bce7aed0d073cce1c317c46a58e43ea"
+  },
+  "projections": {
+    "Refund": 21,
+    "Settlement": 186,
+    "FeeLine": 274,
+    "Application": 171,
+    "Study": 171,
+    "Report": 171,
+    "Series": 387,
+    "StoredImage": 8669
+  },
+  "foreign_keys": [
+    {
+      "table": "Application",
+      "column": "requestsStudy_key",
+      "predicate": "requestsStudy",
+      "references": [
+        "Study",
+        "key"
+      ]
+    },
+    {
+      "table": "Report",
+      "column": "reportsStudy_key",
+      "predicate": "reportsStudy",
+      "references": [
+        "Study",
+        "key"
+      ]
+    },
+    {
+      "table": "Series",
+      "column": "seriesOf_key",
+      "predicate": "seriesOf",
+      "references": [
+        "Study",
+        "key"
+      ]
+    },
+    {
+      "table": "StoredImage",
+      "column": "storedIn_key",
+      "predicate": "storedIn",
+      "references": [
+        "Series",
+        "key"
+      ]
+    },
+    {
+      "table": "FeeLine",
+      "column": "billedOn_key",
+      "predicate": "billedOn",
+      "references": [
+        "Settlement",
+        "key"
+      ]
+    },
+    {
+      "table": "FeeLine",
+      "column": "forApplication_key",
+      "predicate": "forApplication",
+      "references": [
+        "Application",
+        "key"
+      ]
+    },
+    {
+      "table": "FeeLine",
+      "column": "reversesLine_key",
+      "predicate": "reversesLine",
+      "references": [
+        "FeeLine",
+        "key"
+      ]
+    },
+    {
+      "table": "Refund",
+      "column": "reversal_key",
+      "predicate": "reversal",
+      "references": [
+        "Settlement",
+        "key"
+      ]
+    },
+    {
+      "table": "Refund",
+      "column": "original_key",
+      "predicate": "original",
+      "references": [
+        "Settlement",
+        "key"
+      ]
+    }
+  ],
+  "entities": 10050,
+  "edges": 10011,
+  "triples": 20091
+}

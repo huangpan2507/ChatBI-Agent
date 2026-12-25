@@ -1,0 +1,705 @@
+{
+  "discovery": {
+    "mode": "gateway",
+    "tools/list": [
+      "call_tool",
+      "get_instance_info",
+      "health_check",
+      "search_tools"
+    ],
+    "search_tools": [
+      {},
+      {
+        "query": "dataset sql chart dashboard"
+      }
+    ],
+    "available": [
+      "add_chart_to_existing_dashboard",
+      "call_tool",
+      "create_dataset",
+      "create_virtual_dataset",
+      "duplicate_dashboard",
+      "execute_sql",
+      "find_users",
+      "generate_bug_report",
+      "generate_chart",
+      "generate_dashboard",
+      "generate_explore_link",
+      "get_annotation_layer_info",
+      "get_chart_data",
+      "get_chart_info",
+      "get_chart_preview",
+      "get_chart_sql",
+      "get_chart_type_schema",
+      "get_dashboard_datasets",
+      "get_dashboard_info",
+      "get_dashboard_layout",
+      "get_database_info",
+      "get_dataset_info",
+      "get_instance_info",
+      "get_layer_annotation_info",
+      "get_query_info",
+      "get_report_info",
+      "get_rls_filter_info",
+      "get_saved_query_info",
+      "get_schema",
+      "get_tag_info",
+      "health_check",
+      "list_annotation_layers",
+      "list_charts",
+      "list_dashboards",
+      "list_databases",
+      "list_datasets",
+      "list_layer_annotations",
+      "list_queries",
+      "list_reports",
+      "list_rls_filters",
+      "list_saved_queries",
+      "list_tags",
+      "manage_native_filters",
+      "open_sql_lab_with_context",
+      "query_dataset",
+      "remove_chart_from_dashboard",
+      "save_sql_query",
+      "search_tools",
+      "update_chart",
+      "update_chart_preview",
+      "update_dashboard"
+    ]
+  },
+  "tool": "execute_sql",
+  "input": {
+    "database_id": 2,
+    "sql": "SELECT link_id,organ_name,proj_name,dev_code FROM dwd_dp_study_info WHERE link_id IN ('086a33727b3f63e5050463de6f0862fb','08c4f4f7ff48803d190490c20804c9e6','0b05c8a072117035255c45abf41d592c','13680989ffe1d34dad91d3d9326e3444','172e83b66d99632c5a8af3fc56f7dc25','226b9e87be4c625cb937f25c96b867fa','254abaea588c1780915f357aee502209','2dd2c05b4b5872f9d5ac639089f676a6','2ec68dd74a679b85dfcf3cec170b39f3','417e47433eb4d57ab01b83bb3a4ee544','4412431a6b7073797407bc27c5ab2e12','4530ec7f054ead607176a33752d6f8c5','4674dcd54002912c2532720645ffae70','476481849e8203a47f2b21a4ea70f320','4cd767c0a732e9825c629a698365eebc','4e238d7adbdfae77191ee38d847d29b0','502b9c5e70e2eb17336ad3f74caf3f2d','532f955680400747546669816c7cbcd4','54bd5d045f228d0dac2fb99d2d706ffe','55f5e1ec99f4f57e8b09ec36ce4b7661','602fdd8e4864de9c6bdf5807ccfdf1d0','641ce3d48857f3f193cdde0b906b4613','7019ae909a1066a9aa682688b3c11fe4','74bb82af07213354b0b85a91e2014b3a','767cda29bfe46764eee6252193699f4d','795ef0d19c453c93142e619aadb33bca','802e483099c0404ee1ef6a391142da41','855846317094026cfb2f1f5553612db7','8f37247c491a88fa42ebc52286060dce','96ff781d7d6783a10f0bb24a31b76057','9aa1b70241d9ae3dd0cabbb853469928','a20f486725ee17a20dc1c94a5710d268','ae86d36e80763f5f04a95400e46270ce','c07cbb8092608cdd6915caeb1fe1c8a7','c4629566095dd022b6db344e2aa602cb','c60e07bcff9cb3da098b838ec336b503','d5a31870e7dde45b7c4cae7254b85f2e','d87a6b611672add42fddf690e5c47bc6','dd3b886973daf48bf938b59624c87eaa','e2374d09f43aa69fd9cf34265ab8780b','eca90721bbaf3476633c71f3f5cc37c4','f0c15e4acbaa094782ca18c364a65aaa','f0e375699b8e06dda0ff81f8fe6521d4','f5e9ecaff1c6f1238d9c4e3c2d5ec6b0','f7b4dc74171aa56ae0b2ba58e28dadfd') ORDER BY link_id",
+    "limit": 200,
+    "schema": "main"
+  },
+  "output": {
+    "success": true,
+    "rows": [
+      {
+        "link_id": "086a33727b3f63e5050463de6f0862fb",
+        "organ_name": "常州市江南瑞和医院",
+        "proj_name": "DR全胸片正位",
+        "dev_code": "CZ03DR01"
+      },
+      {
+        "link_id": "08c4f4f7ff48803d190490c20804c9e6",
+        "organ_name": "常州市江南瑞和医院",
+        "proj_name": "胸部CT平扫+肺结节重建",
+        "dev_code": "CZ03CT01"
+      },
+      {
+        "link_id": "0b05c8a072117035255c45abf41d592c",
+        "organ_name": "常州明澜医院",
+        "proj_name": "DR右髋关节正侧位",
+        "dev_code": "CZ02DR01"
+      },
+      {
+        "link_id": "13680989ffe1d34dad91d3d9326e3444",
+        "organ_name": "常州市澄湖医院",
+        "proj_name": "胸部CT平扫+肺结节重建",
+        "dev_code": "CZ01CT01"
+      },
+      {
+        "link_id": "172e83b66d99632c5a8af3fc56f7dc25",
+        "organ_name": "常州明澜医院",
+        "proj_name": "颅脑CT平扫",
+        "dev_code": "CZ02CT01"
+      },
+      {
+        "link_id": "226b9e87be4c625cb937f25c96b867fa",
+        "organ_name": "常州市江南瑞和医院",
+        "proj_name": "DR右髋关节正侧位",
+        "dev_code": "CZ03DR01"
+      },
+      {
+        "link_id": "254abaea588c1780915f357aee502209",
+        "organ_name": "常州明澜医院",
+        "proj_name": "右膝关节磁共振平扫",
+        "dev_code": "CZ02MR01"
+      },
+      {
+        "link_id": "2dd2c05b4b5872f9d5ac639089f676a6",
+        "organ_name": "常州市江南瑞和医院",
+        "proj_name": "DR右髋关节正侧位",
+        "dev_code": "CZ03DR01"
+      },
+      {
+        "link_id": "2ec68dd74a679b85dfcf3cec170b39f3",
+        "organ_name": "常州市澄湖医院",
+        "proj_name": "DR右髋关节正侧位",
+        "dev_code": "CZ01DR01"
+      },
+      {
+        "link_id": "417e47433eb4d57ab01b83bb3a4ee544",
+        "organ_name": "常州明澜医院",
+        "proj_name": "颅脑CT平扫",
+        "dev_code": "CZ02CT01"
+      },
+      {
+        "link_id": "4412431a6b7073797407bc27c5ab2e12",
+        "organ_name": "常州明澜医院",
+        "proj_name": "上腹部彩色多普勒超声",
+        "dev_code": "CZ02US01"
+      },
+      {
+        "link_id": "4530ec7f054ead607176a33752d6f8c5",
+        "organ_name": "常州市澄湖医院",
+        "proj_name": "颅脑CT平扫",
+        "dev_code": "CZ01CT01"
+      },
+      {
+        "link_id": "4674dcd54002912c2532720645ffae70",
+        "organ_name": "常州市澄湖医院",
+        "proj_name": "颅脑CT平扫",
+        "dev_code": "CZ01CT01"
+      },
+      {
+        "link_id": "476481849e8203a47f2b21a4ea70f320",
+        "organ_name": "常州市江南瑞和医院",
+        "proj_name": "胸部CT平扫+肺结节重建",
+        "dev_code": "CZ03CT01"
+      },
+      {
+        "link_id": "4cd767c0a732e9825c629a698365eebc",
+        "organ_name": "常州市江南瑞和医院",
+        "proj_name": "甲状腺及颈部淋巴结彩超",
+        "dev_code": "CZ03US01"
+      },
+      {
+        "link_id": "4e238d7adbdfae77191ee38d847d29b0",
+        "organ_name": "常州市澄湖医院",
+        "proj_name": "胸部CT平扫+肺结节重建",
+        "dev_code": "CZ01CT01"
+      },
+      {
+        "link_id": "502b9c5e70e2eb17336ad3f74caf3f2d",
+        "organ_name": "常州市江南瑞和医院",
+        "proj_name": "DR右髋关节正侧位",
+        "dev_code": "CZ03DR01"
+      },
+      {
+        "link_id": "532f955680400747546669816c7cbcd4",
+        "organ_name": "常州市澄湖医院",
+        "proj_name": "右膝关节磁共振平扫",
+        "dev_code": "CZ01MR01"
+      },
+      {
+        "link_id": "54bd5d045f228d0dac2fb99d2d706ffe",
+        "organ_name": "常州市江南瑞和医院",
+        "proj_name": "颅脑CT平扫",
+        "dev_code": "CZ03CT01"
+      },
+      {
+        "link_id": "55f5e1ec99f4f57e8b09ec36ce4b7661",
+        "organ_name": "常州明澜医院",
+        "proj_name": "颅脑CT平扫",
+        "dev_code": "CZ02CT01"
+      },
+      {
+        "link_id": "602fdd8e4864de9c6bdf5807ccfdf1d0",
+        "organ_name": "常州市澄湖医院",
+        "proj_name": "DR右髋关节正侧位",
+        "dev_code": "CZ01DR01"
+      },
+      {
+        "link_id": "641ce3d48857f3f193cdde0b906b4613",
+        "organ_name": "常州市澄湖医院",
+        "proj_name": "甲状腺及颈部淋巴结彩超",
+        "dev_code": "CZ01US01"
+      },
+      {
+        "link_id": "7019ae909a1066a9aa682688b3c11fe4",
+        "organ_name": "常州市澄湖医院",
+        "proj_name": "颅脑CT平扫",
+        "dev_code": "CZ01CT01"
+      },
+      {
+        "link_id": "74bb82af07213354b0b85a91e2014b3a",
+        "organ_name": "常州明澜医院",
+        "proj_name": "DR右髋关节正侧位",
+        "dev_code": "CZ02DR01"
+      },
+      {
+        "link_id": "767cda29bfe46764eee6252193699f4d",
+        "organ_name": "常州明澜医院",
+        "proj_name": "DR右髋关节正侧位",
+        "dev_code": "CZ02DR01"
+      },
+      {
+        "link_id": "795ef0d19c453c93142e619aadb33bca",
+        "organ_name": "常州市澄湖医院",
+        "proj_name": "DR全胸片正位",
+        "dev_code": "CZ01DR01"
+      },
+      {
+        "link_id": "802e483099c0404ee1ef6a391142da41",
+        "organ_name": "常州市江南瑞和医院",
+        "proj_name": "DR右髋关节正侧位",
+        "dev_code": "CZ03DR01"
+      },
+      {
+        "link_id": "855846317094026cfb2f1f5553612db7",
+        "organ_name": "常州明澜医院",
+        "proj_name": "DR右髋关节正侧位",
+        "dev_code": "CZ02DR01"
+      },
+      {
+        "link_id": "8f37247c491a88fa42ebc52286060dce",
+        "organ_name": "常州明澜医院",
+        "proj_name": "DR右髋关节正侧位",
+        "dev_code": "CZ02DR01"
+      },
+      {
+        "link_id": "96ff781d7d6783a10f0bb24a31b76057",
+        "organ_name": "常州市澄湖医院",
+        "proj_name": "DR右髋关节正侧位",
+        "dev_code": "CZ01DR01"
+      },
+      {
+        "link_id": "9aa1b70241d9ae3dd0cabbb853469928",
+        "organ_name": "常州市澄湖医院",
+        "proj_name": "甲状腺及颈部淋巴结彩超",
+        "dev_code": "CZ01US01"
+      },
+      {
+        "link_id": "a20f486725ee17a20dc1c94a5710d268",
+        "organ_name": "常州明澜医院",
+        "proj_name": "上腹部彩色多普勒超声",
+        "dev_code": "CZ02US01"
+      },
+      {
+        "link_id": "ae86d36e80763f5f04a95400e46270ce",
+        "organ_name": "常州市江南瑞和医院",
+        "proj_name": "右膝关节磁共振平扫",
+        "dev_code": "CZ03MR01"
+      },
+      {
+        "link_id": "c07cbb8092608cdd6915caeb1fe1c8a7",
+        "organ_name": "常州明澜医院",
+        "proj_name": "DR右髋关节正侧位",
+        "dev_code": "CZ02DR01"
+      },
+      {
+        "link_id": "c4629566095dd022b6db344e2aa602cb",
+        "organ_name": "常州明澜医院",
+        "proj_name": "腰椎磁共振平扫",
+        "dev_code": "CZ02MR01"
+      },
+      {
+        "link_id": "c60e07bcff9cb3da098b838ec336b503",
+        "organ_name": "常州市江南瑞和医院",
+        "proj_name": "腰椎磁共振平扫",
+        "dev_code": "CZ03MR01"
+      },
+      {
+        "link_id": "d5a31870e7dde45b7c4cae7254b85f2e",
+        "organ_name": "常州市江南瑞和医院",
+        "proj_name": "DR全胸片正位",
+        "dev_code": "CZ03DR01"
+      },
+      {
+        "link_id": "d87a6b611672add42fddf690e5c47bc6",
+        "organ_name": "常州市江南瑞和医院",
+        "proj_name": "胸部CT平扫+肺结节重建",
+        "dev_code": "CZ03CT01"
+      },
+      {
+        "link_id": "dd3b886973daf48bf938b59624c87eaa",
+        "organ_name": "常州市澄湖医院",
+        "proj_name": "DR全胸片正位",
+        "dev_code": "CZ01DR01"
+      },
+      {
+        "link_id": "e2374d09f43aa69fd9cf34265ab8780b",
+        "organ_name": "常州市澄湖医院",
+        "proj_name": "DR全胸片正位",
+        "dev_code": "CZ01DR01"
+      },
+      {
+        "link_id": "eca90721bbaf3476633c71f3f5cc37c4",
+        "organ_name": "常州明澜医院",
+        "proj_name": "DR右髋关节正侧位",
+        "dev_code": "CZ02DR01"
+      },
+      {
+        "link_id": "f0c15e4acbaa094782ca18c364a65aaa",
+        "organ_name": "常州市江南瑞和医院",
+        "proj_name": "右膝关节磁共振平扫",
+        "dev_code": "CZ03MR01"
+      },
+      {
+        "link_id": "f0e375699b8e06dda0ff81f8fe6521d4",
+        "organ_name": "常州市江南瑞和医院",
+        "proj_name": "颅脑CT平扫",
+        "dev_code": "CZ03CT01"
+      },
+      {
+        "link_id": "f5e9ecaff1c6f1238d9c4e3c2d5ec6b0",
+        "organ_name": "常州明澜医院",
+        "proj_name": "颅脑CT平扫",
+        "dev_code": "CZ02CT01"
+      },
+      {
+        "link_id": "f7b4dc74171aa56ae0b2ba58e28dadfd",
+        "organ_name": "常州市澄湖医院",
+        "proj_name": "DR右髋关节正侧位",
+        "dev_code": "CZ01DR01"
+      }
+    ],
+    "columns": [
+      {
+        "name": "link_id",
+        "type": "object",
+        "is_nullable": null
+      },
+      {
+        "name": "organ_name",
+        "type": "object",
+        "is_nullable": null
+      },
+      {
+        "name": "proj_name",
+        "type": "object",
+        "is_nullable": null
+      },
+      {
+        "name": "dev_code",
+        "type": "object",
+        "is_nullable": null
+      }
+    ],
+    "row_count": 45,
+    "affected_rows": null,
+    "execution_time": 0.07973170280456543,
+    "error": null,
+    "error_type": null,
+    "statements": [
+      {
+        "original_sql": "SELECT\n  link_id,\n  organ_name,\n  proj_name,\n  dev_code\nFROM dwd_dp_study_info\nWHERE\n  link_id IN (\n    '086a33727b3f63e5050463de6f0862fb',\n    '08c4f4f7ff48803d190490c20804c9e6',\n    '0b05c8a072117035255c45abf41d592c',\n    '13680989ffe1d34dad91d3d9326e3444',\n    '172e83b66d99632c5a8af3fc56f7dc25',\n    '226b9e87be4c625cb937f25c96b867fa',\n    '254abaea588c1780915f357aee502209',\n    '2dd2c05b4b5872f9d5ac639089f676a6',\n    '2ec68dd74a679b85dfcf3cec170b39f3',\n    '417e47433eb4d57ab01b83bb3a4ee544',\n    '4412431a6b7073797407bc27c5ab2e12',\n    '4530ec7f054ead607176a33752d6f8c5',\n    '4674dcd54002912c2532720645ffae70',\n    '476481849e8203a47f2b21a4ea70f320',\n    '4cd767c0a732e9825c629a698365eebc',\n    '4e238d7adbdfae77191ee38d847d29b0',\n    '502b9c5e70e2eb17336ad3f74caf3f2d',\n    '532f955680400747546669816c7cbcd4',\n    '54bd5d045f228d0dac2fb99d2d706ffe',\n    '55f5e1ec99f4f57e8b09ec36ce4b7661',\n    '602fdd8e4864de9c6bdf5807ccfdf1d0',\n    '641ce3d48857f3f193cdde0b906b4613',\n    '7019ae909a1066a9aa682688b3c11fe4',\n    '74bb82af07213354b0b85a91e2014b3a',\n    '767cda29bfe46764eee6252193699f4d',\n    '795ef0d19c453c93142e619aadb33bca',\n    '802e483099c0404ee1ef6a391142da41',\n    '855846317094026cfb2f1f5553612db7',\n    '8f37247c491a88fa42ebc52286060dce',\n    '96ff781d7d6783a10f0bb24a31b76057',\n    '9aa1b70241d9ae3dd0cabbb853469928',\n    'a20f486725ee17a20dc1c94a5710d268',\n    'ae86d36e80763f5f04a95400e46270ce',\n    'c07cbb8092608cdd6915caeb1fe1c8a7',\n    'c4629566095dd022b6db344e2aa602cb',\n    'c60e07bcff9cb3da098b838ec336b503',\n    'd5a31870e7dde45b7c4cae7254b85f2e',\n    'd87a6b611672add42fddf690e5c47bc6',\n    'dd3b886973daf48bf938b59624c87eaa',\n    'e2374d09f43aa69fd9cf34265ab8780b',\n    'eca90721bbaf3476633c71f3f5cc37c4',\n    'f0c15e4acbaa094782ca18c364a65aaa',\n    'f0e375699b8e06dda0ff81f8fe6521d4',\n    'f5e9ecaff1c6f1238d9c4e3c2d5ec6b0',\n    'f7b4dc74171aa56ae0b2ba58e28dadfd'\n  )\nORDER BY\n  link_id",
+        "executed_sql": "SELECT\n  link_id,\n  organ_name,\n  proj_name,\n  dev_code\nFROM dwd_dp_study_info\nWHERE\n  link_id IN (\n    '086a33727b3f63e5050463de6f0862fb',\n    '08c4f4f7ff48803d190490c20804c9e6',\n    '0b05c8a072117035255c45abf41d592c',\n    '13680989ffe1d34dad91d3d9326e3444',\n    '172e83b66d99632c5a8af3fc56f7dc25',\n    '226b9e87be4c625cb937f25c96b867fa',\n    '254abaea588c1780915f357aee502209',\n    '2dd2c05b4b5872f9d5ac639089f676a6',\n    '2ec68dd74a679b85dfcf3cec170b39f3',\n    '417e47433eb4d57ab01b83bb3a4ee544',\n    '4412431a6b7073797407bc27c5ab2e12',\n    '4530ec7f054ead607176a33752d6f8c5',\n    '4674dcd54002912c2532720645ffae70',\n    '476481849e8203a47f2b21a4ea70f320',\n    '4cd767c0a732e9825c629a698365eebc',\n    '4e238d7adbdfae77191ee38d847d29b0',\n    '502b9c5e70e2eb17336ad3f74caf3f2d',\n    '532f955680400747546669816c7cbcd4',\n    '54bd5d045f228d0dac2fb99d2d706ffe',\n    '55f5e1ec99f4f57e8b09ec36ce4b7661',\n    '602fdd8e4864de9c6bdf5807ccfdf1d0',\n    '641ce3d48857f3f193cdde0b906b4613',\n    '7019ae909a1066a9aa682688b3c11fe4',\n    '74bb82af07213354b0b85a91e2014b3a',\n    '767cda29bfe46764eee6252193699f4d',\n    '795ef0d19c453c93142e619aadb33bca',\n    '802e483099c0404ee1ef6a391142da41',\n    '855846317094026cfb2f1f5553612db7',\n    '8f37247c491a88fa42ebc52286060dce',\n    '96ff781d7d6783a10f0bb24a31b76057',\n    '9aa1b70241d9ae3dd0cabbb853469928',\n    'a20f486725ee17a20dc1c94a5710d268',\n    'ae86d36e80763f5f04a95400e46270ce',\n    'c07cbb8092608cdd6915caeb1fe1c8a7',\n    'c4629566095dd022b6db344e2aa602cb',\n    'c60e07bcff9cb3da098b838ec336b503',\n    'd5a31870e7dde45b7c4cae7254b85f2e',\n    'd87a6b611672add42fddf690e5c47bc6',\n    'dd3b886973daf48bf938b59624c87eaa',\n    'e2374d09f43aa69fd9cf34265ab8780b',\n    'eca90721bbaf3476633c71f3f5cc37c4',\n    'f0c15e4acbaa094782ca18c364a65aaa',\n    'f0e375699b8e06dda0ff81f8fe6521d4',\n    'f5e9ecaff1c6f1238d9c4e3c2d5ec6b0',\n    'f7b4dc74171aa56ae0b2ba58e28dadfd'\n  )\nORDER BY\n  link_id\nLIMIT 200",
+        "row_count": 45,
+        "execution_time_ms": 4.555702209472656,
+        "data": {
+          "rows": [
+            {
+              "link_id": "086a33727b3f63e5050463de6f0862fb",
+              "organ_name": "常州市江南瑞和医院",
+              "proj_name": "DR全胸片正位",
+              "dev_code": "CZ03DR01"
+            },
+            {
+              "link_id": "08c4f4f7ff48803d190490c20804c9e6",
+              "organ_name": "常州市江南瑞和医院",
+              "proj_name": "胸部CT平扫+肺结节重建",
+              "dev_code": "CZ03CT01"
+            },
+            {
+              "link_id": "0b05c8a072117035255c45abf41d592c",
+              "organ_name": "常州明澜医院",
+              "proj_name": "DR右髋关节正侧位",
+              "dev_code": "CZ02DR01"
+            },
+            {
+              "link_id": "13680989ffe1d34dad91d3d9326e3444",
+              "organ_name": "常州市澄湖医院",
+              "proj_name": "胸部CT平扫+肺结节重建",
+              "dev_code": "CZ01CT01"
+            },
+            {
+              "link_id": "172e83b66d99632c5a8af3fc56f7dc25",
+              "organ_name": "常州明澜医院",
+              "proj_name": "颅脑CT平扫",
+              "dev_code": "CZ02CT01"
+            },
+            {
+              "link_id": "226b9e87be4c625cb937f25c96b867fa",
+              "organ_name": "常州市江南瑞和医院",
+              "proj_name": "DR右髋关节正侧位",
+              "dev_code": "CZ03DR01"
+            },
+            {
+              "link_id": "254abaea588c1780915f357aee502209",
+              "organ_name": "常州明澜医院",
+              "proj_name": "右膝关节磁共振平扫",
+              "dev_code": "CZ02MR01"
+            },
+            {
+              "link_id": "2dd2c05b4b5872f9d5ac639089f676a6",
+              "organ_name": "常州市江南瑞和医院",
+              "proj_name": "DR右髋关节正侧位",
+              "dev_code": "CZ03DR01"
+            },
+            {
+              "link_id": "2ec68dd74a679b85dfcf3cec170b39f3",
+              "organ_name": "常州市澄湖医院",
+              "proj_name": "DR右髋关节正侧位",
+              "dev_code": "CZ01DR01"
+            },
+            {
+              "link_id": "417e47433eb4d57ab01b83bb3a4ee544",
+              "organ_name": "常州明澜医院",
+              "proj_name": "颅脑CT平扫",
+              "dev_code": "CZ02CT01"
+            },
+            {
+              "link_id": "4412431a6b7073797407bc27c5ab2e12",
+              "organ_name": "常州明澜医院",
+              "proj_name": "上腹部彩色多普勒超声",
+              "dev_code": "CZ02US01"
+            },
+            {
+              "link_id": "4530ec7f054ead607176a33752d6f8c5",
+              "organ_name": "常州市澄湖医院",
+              "proj_name": "颅脑CT平扫",
+              "dev_code": "CZ01CT01"
+            },
+            {
+              "link_id": "4674dcd54002912c2532720645ffae70",
+              "organ_name": "常州市澄湖医院",
+              "proj_name": "颅脑CT平扫",
+              "dev_code": "CZ01CT01"
+            },
+            {
+              "link_id": "476481849e8203a47f2b21a4ea70f320",
+              "organ_name": "常州市江南瑞和医院",
+              "proj_name": "胸部CT平扫+肺结节重建",
+              "dev_code": "CZ03CT01"
+            },
+            {
+              "link_id": "4cd767c0a732e9825c629a698365eebc",
+              "organ_name": "常州市江南瑞和医院",
+              "proj_name": "甲状腺及颈部淋巴结彩超",
+              "dev_code": "CZ03US01"
+            },
+            {
+              "link_id": "4e238d7adbdfae77191ee38d847d29b0",
+              "organ_name": "常州市澄湖医院",
+              "proj_name": "胸部CT平扫+肺结节重建",
+              "dev_code": "CZ01CT01"
+            },
+            {
+              "link_id": "502b9c5e70e2eb17336ad3f74caf3f2d",
+              "organ_name": "常州市江南瑞和医院",
+              "proj_name": "DR右髋关节正侧位",
+              "dev_code": "CZ03DR01"
+            },
+            {
+              "link_id": "532f955680400747546669816c7cbcd4",
+              "organ_name": "常州市澄湖医院",
+              "proj_name": "右膝关节磁共振平扫",
+              "dev_code": "CZ01MR01"
+            },
+            {
+              "link_id": "54bd5d045f228d0dac2fb99d2d706ffe",
+              "organ_name": "常州市江南瑞和医院",
+              "proj_name": "颅脑CT平扫",
+              "dev_code": "CZ03CT01"
+            },
+            {
+              "link_id": "55f5e1ec99f4f57e8b09ec36ce4b7661",
+              "organ_name": "常州明澜医院",
+              "proj_name": "颅脑CT平扫",
+              "dev_code": "CZ02CT01"
+            },
+            {
+              "link_id": "602fdd8e4864de9c6bdf5807ccfdf1d0",
+              "organ_name": "常州市澄湖医院",
+              "proj_name": "DR右髋关节正侧位",
+              "dev_code": "CZ01DR01"
+            },
+            {
+              "link_id": "641ce3d48857f3f193cdde0b906b4613",
+              "organ_name": "常州市澄湖医院",
+              "proj_name": "甲状腺及颈部淋巴结彩超",
+              "dev_code": "CZ01US01"
+            },
+            {
+              "link_id": "7019ae909a1066a9aa682688b3c11fe4",
+              "organ_name": "常州市澄湖医院",
+              "proj_name": "颅脑CT平扫",
+              "dev_code": "CZ01CT01"
+            },
+            {
+              "link_id": "74bb82af07213354b0b85a91e2014b3a",
+              "organ_name": "常州明澜医院",
+              "proj_name": "DR右髋关节正侧位",
+              "dev_code": "CZ02DR01"
+            },
+            {
+              "link_id": "767cda29bfe46764eee6252193699f4d",
+              "organ_name": "常州明澜医院",
+              "proj_name": "DR右髋关节正侧位",
+              "dev_code": "CZ02DR01"
+            },
+            {
+              "link_id": "795ef0d19c453c93142e619aadb33bca",
+              "organ_name": "常州市澄湖医院",
+              "proj_name": "DR全胸片正位",
+              "dev_code": "CZ01DR01"
+            },
+            {
+              "link_id": "802e483099c0404ee1ef6a391142da41",
+              "organ_name": "常州市江南瑞和医院",
+              "proj_name": "DR右髋关节正侧位",
+              "dev_code": "CZ03DR01"
+            },
+            {
+              "link_id": "855846317094026cfb2f1f5553612db7",
+              "organ_name": "常州明澜医院",
+              "proj_name": "DR右髋关节正侧位",
+              "dev_code": "CZ02DR01"
+            },
+            {
+              "link_id": "8f37247c491a88fa42ebc52286060dce",
+              "organ_name": "常州明澜医院",
+              "proj_name": "DR右髋关节正侧位",
+              "dev_code": "CZ02DR01"
+            },
+            {
+              "link_id": "96ff781d7d6783a10f0bb24a31b76057",
+              "organ_name": "常州市澄湖医院",
+              "proj_name": "DR右髋关节正侧位",
+              "dev_code": "CZ01DR01"
+            },
+            {
+              "link_id": "9aa1b70241d9ae3dd0cabbb853469928",
+              "organ_name": "常州市澄湖医院",
+              "proj_name": "甲状腺及颈部淋巴结彩超",
+              "dev_code": "CZ01US01"
+            },
+            {
+              "link_id": "a20f486725ee17a20dc1c94a5710d268",
+              "organ_name": "常州明澜医院",
+              "proj_name": "上腹部彩色多普勒超声",
+              "dev_code": "CZ02US01"
+            },
+            {
+              "link_id": "ae86d36e80763f5f04a95400e46270ce",
+              "organ_name": "常州市江南瑞和医院",
+              "proj_name": "右膝关节磁共振平扫",
+              "dev_code": "CZ03MR01"
+            },
+            {
+              "link_id": "c07cbb8092608cdd6915caeb1fe1c8a7",
+              "organ_name": "常州明澜医院",
+              "proj_name": "DR右髋关节正侧位",
+              "dev_code": "CZ02DR01"
+            },
+            {
+              "link_id": "c4629566095dd022b6db344e2aa602cb",
+              "organ_name": "常州明澜医院",
+              "proj_name": "腰椎磁共振平扫",
+              "dev_code": "CZ02MR01"
+            },
+            {
+              "link_id": "c60e07bcff9cb3da098b838ec336b503",
+              "organ_name": "常州市江南瑞和医院",
+              "proj_name": "腰椎磁共振平扫",
+              "dev_code": "CZ03MR01"
+            },
+            {
+              "link_id": "d5a31870e7dde45b7c4cae7254b85f2e",
+              "organ_name": "常州市江南瑞和医院",
+              "proj_name": "DR全胸片正位",
+              "dev_code": "CZ03DR01"
+            },
+            {
+              "link_id": "d87a6b611672add42fddf690e5c47bc6",
+              "organ_name": "常州市江南瑞和医院",
+              "proj_name": "胸部CT平扫+肺结节重建",
+              "dev_code": "CZ03CT01"
+            },
+            {
+              "link_id": "dd3b886973daf48bf938b59624c87eaa",
+              "organ_name": "常州市澄湖医院",
+              "proj_name": "DR全胸片正位",
+              "dev_code": "CZ01DR01"
+            },
+            {
+              "link_id": "e2374d09f43aa69fd9cf34265ab8780b",
+              "organ_name": "常州市澄湖医院",
+              "proj_name": "DR全胸片正位",
+              "dev_code": "CZ01DR01"
+            },
+            {
+              "link_id": "eca90721bbaf3476633c71f3f5cc37c4",
+              "organ_name": "常州明澜医院",
+              "proj_name": "DR右髋关节正侧位",
+              "dev_code": "CZ02DR01"
+            },
+            {
+              "link_id": "f0c15e4acbaa094782ca18c364a65aaa",
+              "organ_name": "常州市江南瑞和医院",
+              "proj_name": "右膝关节磁共振平扫",
+              "dev_code": "CZ03MR01"
+            },
+            {
+              "link_id": "f0e375699b8e06dda0ff81f8fe6521d4",
+              "organ_name": "常州市江南瑞和医院",
+              "proj_name": "颅脑CT平扫",
+              "dev_code": "CZ03CT01"
+            },
+            {
+              "link_id": "f5e9ecaff1c6f1238d9c4e3c2d5ec6b0",
+              "organ_name": "常州明澜医院",
+              "proj_name": "颅脑CT平扫",
+              "dev_code": "CZ02CT01"
+            },
+            {
+              "link_id": "f7b4dc74171aa56ae0b2ba58e28dadfd",
+              "organ_name": "常州市澄湖医院",
+              "proj_name": "DR右髋关节正侧位",
+              "dev_code": "CZ01DR01"
+            }
+          ],
+          "columns": [
+            {
+              "name": "link_id",
+              "type": "object",
+              "is_nullable": null
+            },
+            {
+              "name": "organ_name",
+              "type": "object",
+              "is_nullable": null
+            },
+            {
+              "name": "proj_name",
+              "type": "object",
+              "is_nullable": null
+            },
+            {
+              "name": "dev_code",
+              "type": "object",
+              "is_nullable": null
+            }
+          ]
+        }
+      }
+    ],
+    "multi_statement_warning": null,
+    "template_warning": null
+  },
+  "hospitals": {
+    "常州市江南瑞和医院": {
+      "检查": 15,
+      "Report": 15,
+      "优先资料": 6,
+      "StoredImage": 969
+    },
+    "常州明澜医院": {
+      "检查": 15,
+      "Report": 15,
+      "优先资料": 6,
+      "StoredImage": 500
+    },
+    "常州市澄湖医院": {
+      "检查": 15,
+      "Report": 15,
+      "优先资料": 6,
+      "StoredImage": 710
+    }
+  }
+}

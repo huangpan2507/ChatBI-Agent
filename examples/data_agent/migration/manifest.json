@@ -1,0 +1,4817 @@
+{
+  "objects": {
+    "dwd_dp_apply_info": {
+      "kind": "table",
+      "columns": [
+        {
+          "name": "link_id",
+          "type": "VARCHAR(512)",
+          "nullable": false
+        },
+        {
+          "name": "mt",
+          "type": "DATE",
+          "nullable": true
+        },
+        {
+          "name": "organ_code",
+          "type": "VARCHAR(512)",
+          "nullable": false
+        },
+        {
+          "name": "ris_study_id",
+          "type": "VARCHAR(512)",
+          "nullable": false
+        },
+        {
+          "name": "system_id",
+          "type": "VARCHAR(512)",
+          "nullable": false
+        },
+        {
+          "name": "exam_id",
+          "type": "VARCHAR(512)",
+          "nullable": false
+        },
+        {
+          "name": "load_time",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "primary_key",
+          "type": "VARCHAR(512)",
+          "nullable": false
+        },
+        {
+          "name": "organ_name",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "ris_study_ids",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "rpt_no",
+          "type": "VARCHAR(512)",
+          "nullable": false
+        },
+        {
+          "name": "global_id",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "link_ids",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "hos_pack_no",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "hos_pack_name",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "proj_no",
+          "type": "VARCHAR(5120)",
+          "nullable": true
+        },
+        {
+          "name": "hos_proj_no",
+          "type": "VARCHAR(5120)",
+          "nullable": true
+        },
+        {
+          "name": "proj_name",
+          "type": "VARCHAR(5120)",
+          "nullable": true
+        },
+        {
+          "name": "ckpt_name",
+          "type": "VARCHAR(5120)",
+          "nullable": true
+        },
+        {
+          "name": "chk_methodname",
+          "type": "VARCHAR(5120)",
+          "nullable": true
+        },
+        {
+          "name": "chk_modality",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "app_dpt_code",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "app_dpt_name",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "app_doc_idcard",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "app_doc_name",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "apply_dt",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "app_remark",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "clinic_diagnose",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "symptom",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "subj_complaint",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "allergy_history",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "organ_empi",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "organ_global_empi",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "cardtype",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "cardno",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "idcard_hos_type",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "idcard_hos",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "patient_idcard",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "sex",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "birthday",
+          "type": "DATE",
+          "nullable": true
+        },
+        {
+          "name": "mobile",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "op_em_hp_ex_mark",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "op_em_hp_ex_no",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "ward",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "sickbed_number",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "type",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "nullable": false
+        },
+        {
+          "name": "disable_flag",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "hash_id",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "data_process_time",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "data_receive_time",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "data_store_time",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "data_center",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "app_organ_code",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "app_organ_name",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "pric_code",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "del_flag",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "md5_key",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "upload_status",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "order_code",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "age",
+          "type": "DECIMAL(4,1)",
+          "nullable": true
+        },
+        {
+          "name": "address",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "marital_status",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "nation",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "nationality",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "sample_type",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "symptom_start_dt",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "symptom_stop_dt",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "symptom_desc",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "special_check_flag",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "sample_count",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "med_card_type",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "visit_number",
+          "type": "VARCHAR(512)",
+          "nullable": false
+        },
+        {
+          "name": "charge",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "int_mark",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "elec_hl_card_no",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "prfs",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "post_code",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "dis_class_code",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "diag_time",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "patn_id",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "ward_code",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "version",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "organ_admdvs",
+          "type": "VARCHAR(512)",
+          "nullable": false
+        },
+        {
+          "name": "counter",
+          "type": "TINYINT(4)",
+          "nullable": true
+        },
+        {
+          "name": "business_date",
+          "type": "VARCHAR(10)",
+          "nullable": true
+        },
+        {
+          "name": "business_month",
+          "type": "VARCHAR(7)",
+          "nullable": true
+        },
+        {
+          "name": "cal_time",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "organ_lv",
+          "type": "VARCHAR(6)",
+          "nullable": false
+        },
+        {
+          "name": "fixmedins_code",
+          "type": "VARCHAR(12)",
+          "nullable": false
+        },
+        {
+          "name": "fixmedins_name",
+          "type": "VARCHAR(80)",
+          "nullable": false
+        },
+        {
+          "name": "marriage",
+          "type": "VARCHAR(2)",
+          "nullable": true
+        },
+        {
+          "name": "postcode",
+          "type": "VARCHAR(6)",
+          "nullable": true
+        },
+        {
+          "name": "app_doc_med_no",
+          "type": "VARCHAR(64)",
+          "nullable": false
+        },
+        {
+          "name": "dis_code",
+          "type": "VARCHAR(32)",
+          "nullable": true
+        },
+        {
+          "name": "see_doc_dt",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "symp_begin_dt",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "symp_end_dt",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "main_symp",
+          "type": "VARCHAR(256)",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "organ_code",
+        "system_id",
+        "ris_study_id",
+        "exam_id"
+      ],
+      "unique": [
+        [
+          "primary_key"
+        ],
+        [
+          "organ_code",
+          "exam_id"
+        ],
+        [
+          "organ_code",
+          "rpt_no"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "organ_code",
+            "visit_number"
+          ],
+          "table": "ods_dp_registration_info",
+          "references": [
+            "organ_code",
+            "mdtrt_sn"
+          ]
+        },
+        {
+          "columns": [
+            "link_id",
+            "rpt_no"
+          ],
+          "table": "dwd_dp_study_info",
+          "references": [
+            "link_id",
+            "rpt_no"
+          ]
+        },
+        {
+          "columns": [
+            "link_id",
+            "organ_code",
+            "system_id",
+            "ris_study_id"
+          ],
+          "table": "dwd_dp_study_info",
+          "references": [
+            "link_id",
+            "organ_code",
+            "system_id",
+            "ris_study_id"
+          ]
+        }
+      ],
+      "sqlite_ddl": "CREATE TABLE dwd_dp_apply_info (\n    link_id VARCHAR(512) NOT NULL,             -- MD5(organ_code_system_id_ris_study_id)\n    mt DATE,                                   -- 数据月分区值\n    organ_code VARCHAR(512) NOT NULL,          -- 申请采集医疗机构编码\n    ris_study_id VARCHAR(512) NOT NULL,        -- RIS检查号，检查唯一主键\n    system_id VARCHAR(512) NOT NULL,           -- 信息系统院内唯一ID\n    exam_id VARCHAR(512) NOT NULL,             -- 检查申请唯一ID号\n    load_time DATETIME,                        -- 数据加载时间\n    primary_key VARCHAR(512) NOT NULL,         -- MD5(organ_code_system_id_ris_study_id_exam_id)\n    organ_name VARCHAR(512),                   -- 申请采集医疗机构名称\n    ris_study_ids VARCHAR(512),                -- RIS检查号，可能有多个 +=\n    rpt_no VARCHAR(512) NOT NULL,              -- 检查申请单编号\n    global_id VARCHAR(512),                    -- global_id\n    link_ids VARCHAR(512),                     -- link_ids\n    hos_pack_no VARCHAR(512),                  -- 医院检查套餐编码\n    hos_pack_name VARCHAR(512),                -- 医院检查套餐名称\n    proj_no VARCHAR(5120),                     -- 检查项目标准编码\n    hos_proj_no VARCHAR(5120),                 -- 检查项目医院编码\n    proj_name VARCHAR(5120),                   -- 检查项目医院名称\n    ckpt_name VARCHAR(5120),                   -- 检查部位\n    chk_methodname VARCHAR(5120),              -- 检查方法名称\n    chk_modality VARCHAR(512),                 -- 检查设备类型（模态）\n    app_dpt_code VARCHAR(512),                 -- 申请科室编码\n    app_dpt_name VARCHAR(512),                 -- 申请科室名称\n    app_doc_idcard VARCHAR(512),               -- 申请医生身份证号\n    app_doc_name VARCHAR(512),                 -- 申请医生姓名\n    apply_dt DATETIME,                         -- 申请时间\n    app_remark TEXT,                           -- 申请备注\n    clinic_diagnose TEXT,                      -- 临床诊断\n    symptom TEXT,                              -- 病史摘要\n    subj_complaint TEXT,                       -- 主诉\n    allergy_history TEXT,                      -- 过敏史\n    organ_empi VARCHAR(512),                   -- 院内患者主索引\n    organ_global_empi VARCHAR(512),            -- 区域（省内）患者主索引\n    cardtype VARCHAR(512),                     -- 患者证件类型\n    cardno VARCHAR(512),                       -- 患者证件号码\n    idcard_hos_type VARCHAR(512),              -- 医保卡类型\n    idcard_hos VARCHAR(512),                   -- 医保卡号\n    patient_idcard VARCHAR(512),               -- 身份证号\n    name VARCHAR(512),                         -- 患者姓名\n    sex VARCHAR(512),                          -- 患者性别\n    birthday DATE,                             -- 患者生日\n    mobile VARCHAR(512),                       -- 患者电话\n    op_em_hp_ex_mark VARCHAR(512),             -- 门诊/急诊/住院/体检标志\n    op_em_hp_ex_no VARCHAR(512),               -- 门诊/急诊/住院/体检编号\n    ward VARCHAR(512),                         -- 病区名称\n    sickbed_number VARCHAR(512),               -- 病床号\n    type INT,                                  -- 申请单类型\n    update_time DATETIME NOT NULL,             -- 数据最后修改时间\n    disable_flag INT,                          -- 删除标记\n    hash_id VARCHAR(512),                      -- 记录hash值，判定是否变更\n    data_process_time DATETIME,                -- 前置机处理时间\n    data_receive_time DATETIME,                -- 网关时间（序列列）\n    data_store_time DATETIME,                  -- 数据入库的时间\n    data_center VARCHAR(512),                  -- 多中心AZ标识\n    app_organ_code VARCHAR(512),               -- 申请机构代码\n    app_organ_name VARCHAR(512),               -- 申请机构名称\n    pric_code VARCHAR(512),                    -- 物价检查项目编码\n    del_flag VARCHAR(512),                     -- 是否删除 1=已删 0=正常\n    md5_key VARCHAR(512),                      -- 全量数据抽取MD5\n    upload_status VARCHAR(512),                -- 上传状态 0=初始 1=稽核重传 2=指令重传\n    order_code VARCHAR(512),                   -- 指令编码\n    age DECIMAL(4,1),                          -- 患者年龄\n    address VARCHAR(512),                      -- 患者地址\n    marital_status INT,                        -- 婚姻状况 1=已婚 2=未婚\n    nation VARCHAR(512),                       -- 患者所属民族\n    nationality VARCHAR(512),                  -- 患者国籍\n    sample_type VARCHAR(512),                  -- 标本类型\n    symptom_start_dt DATETIME,                 -- 症状开始日期时间\n    symptom_stop_dt DATETIME,                  -- 症状停止日期时间\n    symptom_desc VARCHAR(512),                 -- 症状描述\n    special_check_flag INT,                    -- 特殊检查标志 1=是 2=否\n    sample_count VARCHAR(512),                 -- 送检标本数量含单位\n    med_card_type VARCHAR(512),                -- 就诊卡类型\n    visit_number VARCHAR(512) NOT NULL,        -- 就诊流水号\n    charge VARCHAR(512),                       -- 检查费用\n    int_mark INT,                              -- 互联网申请标志\n    elec_hl_card_no VARCHAR(512),              -- 电子健康卡号\n    prfs VARCHAR(512),                         -- 职业\n    post_code VARCHAR(512),                    -- 邮政编码\n    dis_class_code VARCHAR(512),               -- 疾病分类编码\n    diag_time DATETIME,                        -- 诊断时间\n    patn_id VARCHAR(512),                      -- 患者id\n    ward_code VARCHAR(512),                    -- 病区编码\n    version VARCHAR(512),                      -- 版本号\n    organ_admdvs VARCHAR(512) NOT NULL,        -- 医保区划代码\n    counter TINYINT(4),                        -- 常量计数器，默认1\n    business_date VARCHAR(10),                 -- 存储时间-日\n    business_month VARCHAR(7),                 -- 存储时间-月\n    cal_time DATETIME,                         -- 记录入库时间\n    organ_lv VARCHAR(6) NOT NULL,              -- 医疗机构等级\n    fixmedins_code VARCHAR(12) NOT NULL,       -- 定点医药机构编号\n    fixmedins_name VARCHAR(80) NOT NULL,       -- 定点医药机构名称\n    marriage VARCHAR(2),                       -- 婚姻代码\n    postcode VARCHAR(6),                       -- 邮政编码\n    app_doc_med_no VARCHAR(64) NOT NULL,       -- 申请医生医保编号\n    dis_code VARCHAR(32),                      -- 疾病编码\n    see_doc_dt DATETIME,                       -- 诊断时间\n    symp_begin_dt DATETIME,                    -- 症状开始时间\n    symp_end_dt DATETIME,                      -- 症状结束时间\n    main_symp VARCHAR(256),                    -- 症状描述\n    PRIMARY KEY (organ_code, system_id, ris_study_id, exam_id),\n    FOREIGN KEY (link_id, organ_code, system_id, ris_study_id) REFERENCES dwd_dp_study_info (link_id, organ_code, system_id, ris_study_id),\n    FOREIGN KEY (link_id, rpt_no) REFERENCES dwd_dp_study_info (link_id, rpt_no),\n    UNIQUE (organ_code, rpt_no),\n    UNIQUE (organ_code, exam_id),\n    FOREIGN KEY (organ_code, visit_number) REFERENCES ods_dp_registration_info (organ_code, mdtrt_sn),\n    UNIQUE (primary_key)\n)"
+    },
+    "dwd_dp_oss_image_info": {
+      "kind": "table",
+      "columns": [
+        {
+          "name": "dt",
+          "type": "DATE",
+          "nullable": true
+        },
+        {
+          "name": "object_key",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "series_key",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "object",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "log_type",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "bucket_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "request_end_time",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "object_size",
+          "type": "BIGINT",
+          "nullable": true
+        },
+        {
+          "name": "instance_num",
+          "type": "INT",
+          "nullable": false
+        },
+        {
+          "name": "response_time",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "counter",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "data_store_time",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "request_id",
+          "type": "TEXT",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "object_key"
+      ],
+      "unique": [
+        [
+          "series_key",
+          "instance_num"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "series_key"
+          ],
+          "table": "dwd_dp_series_info",
+          "references": [
+            "primary_key"
+          ]
+        }
+      ],
+      "sqlite_ddl": "CREATE TABLE dwd_dp_oss_image_info (\n    dt DATE,                                   -- 上传日期\n    object_key TEXT NOT NULL,                  -- 对象路径的 MD5\n    series_key TEXT NOT NULL,                  -- 序列主键摘要\n    object TEXT,                               -- 对象路径\n    log_type INT,                              -- 日志类型\n    bucket_name TEXT,                          -- 存储桶\n    request_end_time DATETIME,                 -- 上传完成时间\n    object_size BIGINT,                        -- 对象大小（字节）\n    instance_num INT NOT NULL,                 -- 序列内影像次序\n    response_time INT,                         -- 响应时间\n    counter INT,                               -- 计数列\n    data_store_time DATETIME,                  -- 入库时间\n    request_id TEXT,                           -- 请求号\n    PRIMARY KEY (object_key),\n    FOREIGN KEY (series_key) REFERENCES dwd_dp_series_info (primary_key),\n    UNIQUE (series_key, instance_num)\n)"
+    },
+    "dwd_dp_report_info": {
+      "kind": "table",
+      "columns": [
+        {
+          "name": "link_id",
+          "type": "VARCHAR(512)",
+          "nullable": false
+        },
+        {
+          "name": "mt",
+          "type": "DATE",
+          "nullable": true
+        },
+        {
+          "name": "organ_code",
+          "type": "VARCHAR(512)",
+          "nullable": false
+        },
+        {
+          "name": "ris_study_id",
+          "type": "VARCHAR(512)",
+          "nullable": false
+        },
+        {
+          "name": "system_id",
+          "type": "VARCHAR(512)",
+          "nullable": false
+        },
+        {
+          "name": "result_id",
+          "type": "VARCHAR(512)",
+          "nullable": false
+        },
+        {
+          "name": "rpt_code",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "load_time",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "primary_key",
+          "type": "VARCHAR(512)",
+          "nullable": false
+        },
+        {
+          "name": "global_id",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "organ_name",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "rpt_status",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "rpt_organ_code",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "rpt_idcard",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "rpt_name",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "rv_organ_code",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "rv_idcard",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "rv_name",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "rv2_organ_code",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "rv2_idcard",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "rv2_name",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "rpt_dt",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "rv_dt",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "rv2_dt",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "rpt_type",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "rpt_descrip",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rpt_seeing",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rpt_remark",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rpt_pub_dt",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "rpt_critical_value",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "snapshot_count",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "rpt_image_count",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "rpt_share",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "nullable": false
+        },
+        {
+          "name": "disable_flag",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "hash_id",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "data_process_time",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "data_receive_time",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "data_store_time",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "data_center",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "cardtype",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "cardno",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "sex",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "birthday",
+          "type": "DATE",
+          "nullable": true
+        },
+        {
+          "name": "op_em_hp_ex_mark",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "op_em_hp_ex_no",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "proj_no",
+          "type": "VARCHAR(5120)",
+          "nullable": true
+        },
+        {
+          "name": "hos_proj_no",
+          "type": "VARCHAR(5120)",
+          "nullable": true
+        },
+        {
+          "name": "proj_name",
+          "type": "VARCHAR(5120)",
+          "nullable": true
+        },
+        {
+          "name": "ckpt_name",
+          "type": "VARCHAR(5120)",
+          "nullable": true
+        },
+        {
+          "name": "rpt_no",
+          "type": "VARCHAR(512)",
+          "nullable": false
+        },
+        {
+          "name": "rpt_organ_name",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "rpt_dpt_code",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "rpt_dpt_name",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "if_critical",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "del_flag",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "md5_key",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "upload_status",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "order_code",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "version",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "chk_start_time",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "chk_total_time",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "sample_type",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "sample_desc",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "sample_sat",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "chk_moadlity",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "counter",
+          "type": "TINYINT(4)",
+          "nullable": true
+        },
+        {
+          "name": "business_date",
+          "type": "VARCHAR(10)",
+          "nullable": true
+        },
+        {
+          "name": "business_month",
+          "type": "VARCHAR(7)",
+          "nullable": true
+        },
+        {
+          "name": "cal_time",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "organ_admdvs",
+          "type": "VARCHAR(6)",
+          "nullable": false
+        },
+        {
+          "name": "organ_lv",
+          "type": "VARCHAR(6)",
+          "nullable": false
+        },
+        {
+          "name": "fixmedins_code",
+          "type": "VARCHAR(12)",
+          "nullable": false
+        },
+        {
+          "name": "fixmedins_name",
+          "type": "VARCHAR(80)",
+          "nullable": false
+        },
+        {
+          "name": "rpt_doc_med_no",
+          "type": "VARCHAR(40)",
+          "nullable": false
+        },
+        {
+          "name": "rv_doc_med_no",
+          "type": "VARCHAR(40)",
+          "nullable": false
+        },
+        {
+          "name": "rv2_doc_med_no",
+          "type": "VARCHAR(40)",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "organ_code",
+        "system_id",
+        "ris_study_id",
+        "result_id"
+      ],
+      "unique": [
+        [
+          "primary_key"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "organ_code",
+            "rpt_no"
+          ],
+          "table": "dwd_dp_apply_info",
+          "references": [
+            "organ_code",
+            "rpt_no"
+          ]
+        },
+        {
+          "columns": [
+            "link_id",
+            "rpt_no"
+          ],
+          "table": "dwd_dp_study_info",
+          "references": [
+            "link_id",
+            "rpt_no"
+          ]
+        },
+        {
+          "columns": [
+            "link_id",
+            "organ_code",
+            "system_id",
+            "ris_study_id"
+          ],
+          "table": "dwd_dp_study_info",
+          "references": [
+            "link_id",
+            "organ_code",
+            "system_id",
+            "ris_study_id"
+          ]
+        }
+      ],
+      "sqlite_ddl": "CREATE TABLE dwd_dp_report_info (\n    link_id VARCHAR(512) NOT NULL,             -- link_id\n    mt DATE,                                   -- 数据月分区值\n    organ_code VARCHAR(512) NOT NULL,          -- 报告采集医疗机构编码\n    ris_study_id VARCHAR(512) NOT NULL,        -- RIS检查号\n    system_id VARCHAR(512) NOT NULL,           -- 信息系统院内唯一ID\n    result_id VARCHAR(512) NOT NULL,           -- 检查结果唯一编号\n    rpt_code VARCHAR(512),                     -- 医院检查报告编号\n    load_time DATETIME,                        -- 数据加载时间\n    primary_key VARCHAR(512) NOT NULL,         -- 表主键\n    global_id VARCHAR(512),                    -- global_id\n    organ_name VARCHAR(512),                   -- 报告采集医疗机构名称\n    rpt_status VARCHAR(512),                   -- 报告状态\n    rpt_organ_code VARCHAR(512),               -- 报告医疗机构\n    rpt_idcard VARCHAR(512),                   -- 报告医师身份证号\n    rpt_name VARCHAR(512),                     -- 报告医师姓名\n    rv_organ_code VARCHAR(512),                -- 审核医疗机构\n    rv_idcard VARCHAR(512),                    -- 审核医师身份证号\n    rv_name VARCHAR(512),                      -- 审核医师姓名\n    rv2_organ_code VARCHAR(512),               -- 二审医疗机构\n    rv2_idcard VARCHAR(512),                   -- 二审医师身份证号\n    rv2_name VARCHAR(512),                     -- 二审医师姓名\n    rpt_dt DATETIME,                           -- 报告日期时间\n    rv_dt DATETIME,                            -- 审核日期时间\n    rv2_dt DATETIME,                           -- 二审日期时间\n    rpt_type VARCHAR(512),                     -- 检查结果代码\n    rpt_descrip TEXT,                          -- 检查结果所见\n    rpt_seeing TEXT,                           -- 报告结论\n    rpt_remark TEXT,                           -- 报告建议\n    rpt_pub_dt DATETIME,                       -- 出具报告日期时间\n    rpt_critical_value TEXT,                   -- 危急值描述\n    snapshot_count INT,                        -- 快照报告数量\n    rpt_image_count INT,                       -- 图文报告图像数量\n    rpt_share VARCHAR(512),                    -- 互认标记\n    update_time DATETIME NOT NULL,             -- 数据最后修改时间\n    disable_flag INT,                          -- 删除标记\n    hash_id VARCHAR(512),                      -- hash_id\n    data_process_time DATETIME,                -- 前置机处理时间\n    data_receive_time DATETIME,                -- 网关时间（序列列）\n    data_store_time DATETIME,                  -- 数据进入保存仓库的时间\n    data_center VARCHAR(512),                  -- 中心AZ标识\n    cardtype VARCHAR(512),                     -- 患者证件类型\n    cardno VARCHAR(512),                       -- 患者证件号码\n    name VARCHAR(512),                         -- 患者姓名\n    sex VARCHAR(512),                          -- 患者性别\n    birthday DATE,                             -- 患者生日\n    op_em_hp_ex_mark VARCHAR(512),             -- 门诊/急诊/住院/体检标志\n    op_em_hp_ex_no VARCHAR(512),               -- 门诊/急诊/住院/体检编号\n    proj_no VARCHAR(5120),                     -- 检查项目标准编码\n    hos_proj_no VARCHAR(5120),                 -- 检查项目医院编码\n    proj_name VARCHAR(5120),                   -- 检查项目医院名称\n    ckpt_name VARCHAR(5120),                   -- 检查部位\n    rpt_no VARCHAR(512) NOT NULL,              -- 检查申请单编号\n    rpt_organ_name VARCHAR(512),               -- 报告机构名称\n    rpt_dpt_code VARCHAR(512),                 -- 报告科室编码\n    rpt_dpt_name VARCHAR(512),                 -- 报告科室名称\n    if_critical INT,                           -- 是否有危急值\n    del_flag VARCHAR(512),                     -- 是否删除 1=已删 0=正常\n    md5_key VARCHAR(512),                      -- 全量数据抽取MD5\n    upload_status VARCHAR(512),                -- 上传状态 0=初始 1=稽核重传 2=指令重传\n    order_code VARCHAR(512),                   -- 指令编码\n    version VARCHAR(512),                      -- 版本号\n    chk_start_time VARCHAR(512),               -- 心电监测开始时间\n    chk_total_time VARCHAR(512),               -- 心电监测总时间\n    sample_type VARCHAR(512),                  -- 标本类型描述\n    sample_desc TEXT,                          -- 病理标本状态评估\n    sample_sat VARCHAR(512),                   -- 标本满意度 0=不满意 1=满意\n    chk_moadlity VARCHAR(512),                 -- 检查模态\n    counter TINYINT(4),                        -- 常量计数器，默认1\n    business_date VARCHAR(10),                 -- 存储时间-日\n    business_month VARCHAR(7),                 -- 存储时间-月\n    cal_time DATETIME,                         -- 记录入库时间\n    organ_admdvs VARCHAR(6) NOT NULL,          -- 医疗机构医保区划\n    organ_lv VARCHAR(6) NOT NULL,              -- 医疗机构等级\n    fixmedins_code VARCHAR(12) NOT NULL,       -- 定点医药机构编号\n    fixmedins_name VARCHAR(80) NOT NULL,       -- 定点医药机构名称\n    rpt_doc_med_no VARCHAR(40) NOT NULL,       -- 报告医生医保编号\n    rv_doc_med_no VARCHAR(40) NOT NULL,        -- 审核医生医保编号\n    rv2_doc_med_no VARCHAR(40),                -- 二次审核医生医保编号\n    PRIMARY KEY (organ_code, system_id, ris_study_id, result_id),\n    FOREIGN KEY (link_id, organ_code, system_id, ris_study_id) REFERENCES dwd_dp_study_info (link_id, organ_code, system_id, ris_study_id),\n    FOREIGN KEY (link_id, rpt_no) REFERENCES dwd_dp_study_info (link_id, rpt_no),\n    FOREIGN KEY (organ_code, rpt_no) REFERENCES dwd_dp_apply_info (organ_code, rpt_no),\n    UNIQUE (primary_key)\n)"
+    },
+    "dwd_dp_series_info": {
+      "kind": "table",
+      "columns": [
+        {
+          "name": "link_id",
+          "type": "VARCHAR(512)",
+          "nullable": false
+        },
+        {
+          "name": "mt",
+          "type": "DATE",
+          "nullable": true
+        },
+        {
+          "name": "organ_code",
+          "type": "VARCHAR(512)",
+          "nullable": false
+        },
+        {
+          "name": "ris_study_id",
+          "type": "VARCHAR(512)",
+          "nullable": false
+        },
+        {
+          "name": "system_id",
+          "type": "VARCHAR(512)",
+          "nullable": false
+        },
+        {
+          "name": "pacs_series_id",
+          "type": "VARCHAR(512)",
+          "nullable": false
+        },
+        {
+          "name": "load_time",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "primary_key",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "pacs_study_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "global_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "study_instance_uid",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "image_count",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "series_sort",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "image_type",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "disable_flag",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "patient_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "patient_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "other_patient_ids",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "other_patient_names",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "patient_birth_date",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "patient_birth_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "patient_sex",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "patient_weight",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "patient_size",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "pregnancy_status",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "study_priority_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "study_comments",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "study_date",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "study_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "study_completion_date",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "study_completion_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "performing_physician_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "modalities_in_study",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "body_part_examined",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "study_description",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "patient_age",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "institution_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "manufacturer",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "manufacturers_model_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "station_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "software_version",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "chk_modality",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "imagenumber_of_study",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "patient_phone",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "patient_address",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "occupation",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "allergic_history",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "kvp",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "exposure",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "series_description",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "series_date",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "series_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "image_position",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "image_orientation",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "slice_thickness",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "spacing_between_slices",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "slice_location",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "mr_acquisition_type",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "storage_path",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "thumb_path",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "accession_number",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "entrance_dose_in_milli_gy",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "distance_source_to_detector",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "window_center",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "window_width",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "data_process_time",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "data_receive_time",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "data_store_time",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "dcm_analysis_time",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "dcm_upload_time",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "study_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "acquisition_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "requested_procedure_description",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "series_number",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "dicom_image_type",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "content_date",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "content_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "samples_per_pixel",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "photometric_interpretation",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rows_es",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "columns",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "pixel_spacing",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "bits_allocated",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "bits_stored",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "high_bit",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "pixel_representation",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rescale_intercept",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rescale_slope",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rescale_type",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "instance_creation_date",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "instance_creation_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "image_horizontal_flip",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "image_rotation",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "instance_number",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "data_collection_diameter",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "device_serial_number",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "protocol_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "reconstruction_diameter",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "distance_source_to_patient",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "detector_tilt",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "table_height",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rotation_direction",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "exposure_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "x_ray_tube_current",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "filter_type",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "generator_power",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "focal_spot",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "date_of_last_calibration",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "time_of_last_calibration",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "convolution_kernel",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "scan_length",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "patient_position",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "revolution_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "single_collimation_width",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "total_collimation_width",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "table_speed",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "table_feed_per_rotation",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "spiral_pitch_factor",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "data_collection_center_patient",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "reconstruction_target_center_patient",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "exposure_modulation_type",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "estimated_dose_saving",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "ctdivol",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "scanning_sequence",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "sequence_variant",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "scan_options",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "sequence_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "angio_flag",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "repetition_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "echo_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "number_of_averages",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "imaging_frequency",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "imaged_nucleus",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "echo_numbers",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "magnetic_field_strength",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "number_of_phase_encoding_steps",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "echo_train_length",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "pixel_bandwidth",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "transmit_coil_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "acquisition_matrix",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "in_plane_phase_encoding_direction",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "flip_angle",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "variable_flip_angle_flag",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "sar",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "db_dt",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "contrast_agent",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "transfer_syntax_uid",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "implementation_class_uid",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "implementation_version_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "series_in_study",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "acquisitions_in_series",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "images_in_acquisition",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "images_in_series",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "images_in_study",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "data_center",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "del_flag",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "md5_key",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "upload_status",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "order_code",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "laterality",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "image_laterality",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "sop_class_uid",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "version",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "manufacturer_model_version",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "manufacturer_device_class_uid",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "manufacturer_device_identifier",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "modifying_device_manufacturer",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "institution_department_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "conversion_type",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "secondary_capture_device_manufacturer",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "secondary_capture_device_manufacturer_model_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "series_description_code_sequence",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "counter",
+          "type": "TINYINT(4)",
+          "nullable": true
+        },
+        {
+          "name": "business_date",
+          "type": "VARCHAR(10)",
+          "nullable": true
+        },
+        {
+          "name": "business_month",
+          "type": "VARCHAR(7)",
+          "nullable": true
+        },
+        {
+          "name": "cal_time",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "img_data_source",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "img_data_store",
+          "type": "INT",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "organ_code",
+        "system_id",
+        "ris_study_id",
+        "pacs_series_id"
+      ],
+      "unique": [
+        [
+          "primary_key"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "link_id",
+            "organ_code",
+            "system_id",
+            "ris_study_id"
+          ],
+          "table": "dwd_dp_study_info",
+          "references": [
+            "link_id",
+            "organ_code",
+            "system_id",
+            "ris_study_id"
+          ]
+        }
+      ],
+      "sqlite_ddl": "CREATE TABLE dwd_dp_series_info (\n    link_id VARCHAR(512) NOT NULL,             -- link_id\n    mt DATE,                                   -- 数据月分区值\n    organ_code VARCHAR(512) NOT NULL,          -- 申请采集医疗机构编码\n    ris_study_id VARCHAR(512) NOT NULL,        -- RIS检查号，检查唯一主键\n    system_id VARCHAR(512) NOT NULL,           -- 信息系统院内唯一ID\n    pacs_series_id VARCHAR(512) NOT NULL,      -- 序列uid\n    load_time DATETIME,                        -- 数据加载时间取系统当前时间\n    primary_key TEXT NOT NULL,                 -- 表主键\n    pacs_study_id TEXT,                        -- PACS检查唯一标识\n    global_id TEXT,                            -- global_id\n    study_instance_uid TEXT,\n    image_count TEXT,                          -- 影像数量,序列中的影像数\n    series_sort TEXT,                          -- 序列顺序号\n    image_type TEXT,                           -- 影像类型(1-dicom,2-普通位图,3-视频)\n    disable_flag TEXT,                         -- 删除标记(1-是,0-否)\n    patient_name TEXT,                         -- 本人姓名Tag(0010,0010)\n    patient_id TEXT,                           -- 患者IDTag(0010,0020)\n    other_patient_ids TEXT,                    -- 其他IDTag(0010,1000)\n    other_patient_names TEXT,                  -- 其他名字Tag(0010,1001)\n    patient_birth_date TEXT,                   -- 出生日期Tag(0010,0030)\n    patient_birth_time TEXT,                   -- 出生时间Tag(0010,0032)\n    patient_sex TEXT,                          -- 性别Tag(0010,0040)\n    patient_weight TEXT,                       -- 体重kgTag(0010,1030)\n    patient_size TEXT,                         -- 身高cmTag(0010,1020)\n    pregnancy_status TEXT,                     -- 怀孕状态Tag(0010,21C0)\n    study_priority_id TEXT,                    -- 检查优先级Tag(0032,000C)\n    study_comments TEXT,                       -- 检查备注Tag(0032,4000)\n    study_date TEXT,                           -- 检查开始日期Tag(0008,0020)\n    study_time TEXT,                           -- 检查开始时间Tag(0008,0030)\n    study_completion_date TEXT,                -- 检查完成日期Tag(0032,1050)\n    study_completion_time TEXT,                -- 检查完成时间Tag(0032,1051)\n    performing_physician_name TEXT,            -- 检查技师Tag(0008,1050)\n    modalities_in_study TEXT,                  -- 一个检查中含有的不同检查类型Tag(0008,0061)\n    body_part_examined TEXT,                   -- 检查部位Tag(0018,0015)\n    study_description TEXT,                    -- 检查描述Tag(0008,1030)\n    patient_age TEXT,                          -- 患者检查时年龄Tag(0010,1010)\n    institution_name TEXT,                     -- 医院名字Tag(0008,0080)\n    manufacturer TEXT,                         -- 设备厂商Tag(0008,0070)\n    manufacturers_model_name TEXT,             -- 设备型号Tag(0008,1090)\n    station_name TEXT,                         -- 设备名字Tag(0008,1010)\n    software_version TEXT,                     -- 设备软件版本Tag(0018,1020)\n    chk_modality TEXT,                         -- 检查类型(模态)Tag(0008,0060)\n    imagenumber_of_study TEXT,                 -- 本次检查影像数量Tag(0020,1004)\n    patient_phone TEXT,                        -- 电话号码Tag(0010,2154)\n    patient_address TEXT,                      -- 患者地址Tag(0010,1040)\n    occupation TEXT,                           -- 职业类别代码Tag(0010,2180)\n    allergic_history TEXT,                     -- 过敏史Tag(0010,2110)\n    kvp TEXT,                                  -- 放射能量Tag(0018,0060)\n    exposure TEXT,                             -- 放射剂量Tag(0018,1152)\n    series_description TEXT,                   -- 检查描述与说明Tag(0008,103E)\n    series_date TEXT,                          -- 检查日期Tag(0008,0021)\n    series_time TEXT,                          -- 检查时间Tag(0008,0031)\n    image_position TEXT,                       -- 图像位置Tag(0020,0032)\n    image_orientation TEXT,                    -- 图像方位Tag(0020,0037)\n    slice_thickness TEXT,                      -- 厚层Tag(0018,0050)\n    spacing_between_slices TEXT,               -- 层间距,单位为mmTag(0018,0088)\n    slice_location TEXT,                       -- 实际的相对位置,单位为mmTag(0020,1041)\n    mr_acquisition_type TEXT,                  -- 数据编码方式代码Tag(0018,0023)\n    storage_path TEXT,                         -- 影像文件序列对象存储key\n    thumb_path TEXT,                           -- 缩略图对象存储key\n    accession_number TEXT,                     -- 影像号Tag(0008,0050)\n    entrance_dose_in_milli_gy TEXT,            -- 辐射剂量(0040,8302)\n    distance_source_to_detector TEXT,          -- 距离(0018,1110)\n    window_center TEXT,                        -- 窗位(0028,1050)\n    window_width TEXT,                         -- 窗宽(0028,1051)\n    data_process_time DATETIME,                -- 精确到毫秒,前置机处理结构化数据时间\n    data_receive_time DATETIME,                -- 网关时间\n    data_store_time DATETIME,                  -- hive存储时间\n    dcm_analysis_time DATETIME,                -- 精确到毫秒,影像文件解析时间\n    dcm_upload_time DATETIME,                  -- 精确到毫秒,首张影像上传完成时间\n    study_id TEXT,                             -- 检查IDTAG(0020,0010)\n    acquisition_time TEXT,                     -- 图像采集时间TAG(0008,0032)\n    requested_procedure_description TEXT,      -- 扫描部位描述TAG(0032,1060)\n    series_number TEXT,                        -- 序列号TAG(0020,0011)\n    dicom_image_type TEXT,                     -- 影像图像类型TAG(0008,0008)\n    content_date TEXT,                         -- 拍摄日期TAG(0008,0023)\n    content_time TEXT,                         -- 拍摄时间TAG(0008,0033)\n    samples_per_pixel TEXT,                    -- 像素采样率TAG(0028,0002)\n    photometric_interpretation TEXT,           -- 光度解释TAG(0028,0004)\n    rows_es TEXT,                              -- 图像的总行数TAG(0028,0010)\n    columns TEXT,                              -- 图像的总列数TAG(0028,0011)\n    pixel_spacing TEXT,                        -- 像素间距TAG(0028,0030)\n    bits_allocated TEXT,                       -- 分配的位数TAG(0028,0100)\n    bits_stored TEXT,                          -- 存储的位数TAG(0028,0101)\n    high_bit TEXT,                             -- 高位TAG(0028,0102)\n    pixel_representation TEXT,                 -- 像素数据的表现类型TAG(0028,0103)\n    rescale_intercept TEXT,                    -- 重新调整截距TAG(0028,1052)\n    rescale_slope TEXT,                        -- 重新调整斜率TAG(0028,1053)\n    rescale_type TEXT,                         -- 重新调整类型TAG(0028,1054)\n    instance_creation_date TEXT,               -- 图像创建日期TAG(0008,0012)\n    instance_creation_time TEXT,               -- 图像创建时间TAG(0008,0013)\n    image_horizontal_flip TEXT,                -- 图像是否水平翻转TAG(0070,0041)\n    image_rotation TEXT,                       -- 图像是否旋转TAG(0070,0042)\n    instance_number TEXT,                      -- 序列中第几张图像TAG(0020,0013)\n    data_collection_diameter TEXT,             -- 数据采集直径TAG(0018,0090)\n    device_serial_number TEXT,                 -- 设备序列号TAG(0018,1000)\n    protocol_name TEXT,                        -- 协议名称TAG(0018,1030)\n    reconstruction_diameter TEXT,              -- 重建直径TAG(0018,1100)\n    distance_source_to_patient TEXT,           -- 病人与探测器间距TAG(0018,1111)\n    detector_tilt TEXT,                        -- 机架倾斜角TAG(0018,1120)\n    table_height TEXT,                         -- 床高TAG(0018,1130)\n    rotation_direction TEXT,                   -- 旋转方向TAG(0018,1140)\n    exposure_time TEXT,                        -- 曝光时间TAG(0018,1150)\n    x_ray_tube_current TEXT,                   -- X射线管电流TAG(0018,1151)\n    filter_type TEXT,                          -- 滤波类型TAG(0018,1160)\n    generator_power TEXT,                      -- 功率TAG(0018,1170)\n    focal_spot TEXT,                           -- 焦点TAG(0018,1190)\n    date_of_last_calibration TEXT,             -- 上次测量日期TAG(0018,1200)\n    time_of_last_calibration TEXT,             -- 上次测量时间TAG(0018,1201)\n    convolution_kernel TEXT,                   -- 卷积核TAG(0018,1210)\n    scan_length TEXT,                          -- 扫描长度TAG(0018,1302)\n    patient_position TEXT,                     -- 患者体位信息TAG(0018,5100)\n    revolution_time TEXT,                      -- 革新时间TAG(0018,9305)\n    single_collimation_width TEXT,             -- 单准直宽度TAG(0018,9306)\n    total_collimation_width TEXT,              -- 准直宽度TAG(0018,9307)\n    table_speed TEXT,                          -- 检查床速度TAG(0018,9309)\n    table_feed_per_rotation TEXT,              -- 每次旋转进床量TAG(0018,9310)\n    spiral_pitch_factor TEXT,                  -- 步进TAG(0018,9311)\n    data_collection_center_patient TEXT,       -- 数据采集中心TAG(0018,9313)\n    reconstruction_target_center_patient TEXT, -- 重建目标中心TAG(0018,9318)\n    exposure_modulation_type TEXT,             -- 曝光模式类型TAG(0018,9323)\n    estimated_dose_saving TEXT,                -- 辐射剂量TAG(0018,9324)\n    ctdivol TEXT,                              -- CTDIvolTAG(0018,9345)\n    scanning_sequence TEXT,                    -- 扫描顺序TAG(0018,0020)\n    sequence_variant TEXT,                     -- 序列变量TAG(0018,0021)\n    scan_options TEXT,                         -- 扫描选项TAG(0018,0022)\n    sequence_name TEXT,                        -- 序列名TAG(0018,0024)\n    angio_flag TEXT,                           -- 血管标记TAG(0018,0025)\n    repetition_time TEXT,                      -- 重复时间TAG(0018,0080)\n    echo_time TEXT,                            -- 回波时间TAG(0018,0081)\n    number_of_averages TEXT,                   -- 平均数TAG(0018,0083)\n    imaging_frequency TEXT,                    -- 成像频率TAG(0018,0084)\n    imaged_nucleus TEXT,                       -- 成像核TAG(0018,0085)\n    echo_numbers TEXT,                         -- 回波数TAG(0018,0086)\n    magnetic_field_strength TEXT,              -- 磁场强度TAG(0018,0087)\n    number_of_phase_encoding_steps TEXT,       -- 相位编码步数TAG(0018,0089)\n    echo_train_length TEXT,                    -- 回波链长度TAG(0018,0091)\n    pixel_bandwidth TEXT,                      -- 像素带宽TAG(0018,0095)\n    transmit_coil_name TEXT,                   -- 发射线圈名称TAG(0018,1251)\n    acquisition_matrix TEXT,                   -- 采集矩阵TAG(0018,1310)\n    in_plane_phase_encoding_direction TEXT,    -- 相位编码方向TAG(0018,1312)\n    flip_angle TEXT,                           -- 翻转角TAG(0018,1314)\n    variable_flip_angle_flag TEXT,             -- 可变翻转角度标志TAG(0018,1315)\n    sar TEXT,                                  -- SARTAG(0018,1316)\n    db_dt TEXT,                                -- dB/dtTAG(0018,1318)\n    contrast_agent TEXT,                       -- 造影剂TAG(0018,0010)\n    transfer_syntax_uid TEXT,                  -- 传输语法UIDTAG(0002,0010)\n    implementation_class_uid TEXT,             -- 实现类UIDTAG(0002,0012)\n    implementation_version_name TEXT,          -- 实现版本名称TAG(0002,0013)\n    series_in_study TEXT,                      -- 检查中的序列数TAG(0020,1000)\n    acquisitions_in_series TEXT,               -- 序列中图像采集次数TAG(0020,1001)\n    images_in_acquisition TEXT,                -- 图像采集的图象数TAG(0020,1002)\n    images_in_series TEXT,                     -- 序列中的图像数TAG(0020,1003)\n    images_in_study TEXT,                      -- 检查中的图象数TAG(0020,1005)\n    data_center TEXT,                          -- 多中心AZ标识\n    del_flag TEXT,                             -- 是否删除1表示已经删除,0表示正常\n    md5_key TEXT,                              -- 用于全量数据抽取,判断表是否有删数\n    upload_status TEXT,                        -- 上传状态,0为初始，1稽核重传，2指令重传\n    order_code TEXT,                           -- 指令编码,稽核task_id、指令id\n    laterality TEXT,                           -- 偏侧性TAG（0020,0060）\n    image_laterality TEXT,                     -- 图像偏侧位 TAG（0020,0062)\n    sop_class_uid TEXT,                        -- SOP类UID TAG（0008,0016)\n    version TEXT,                              -- 版本号\n    manufacturer_model_version TEXT,           -- 设备型号版本Tag(3010,001A)\n    manufacturer_device_class_uid TEXT,        -- 设备类别UID Tag(0018,100B)\n    manufacturer_device_identifier TEXT,       -- 制造商设备标识符Tag(3010,0043)\n    modifying_device_manufacturer TEXT,        -- 修改设备制造商Tag(0020,3404)\n    institution_department_name TEXT,          -- 医疗机构科室名称Tag(0008,1040)\n    conversion_type TEXT,                      -- 转换类型Tag(0008,0064)\n    secondary_capture_device_manufacturer TEXT, -- 次要捕获设备制造商Tag(0018,1016)\n    secondary_capture_device_manufacturer_model_name TEXT, -- 次要捕获设备名称Tag(0018,1018)\n    series_description_code_sequence TEXT,     -- 序列描述代码Tag(0008,103F)\n    counter TINYINT(4),                        -- 常量计数器，默认1\n    business_date VARCHAR(10),                 -- 存储时间-日\n    business_month VARCHAR(7),                 -- 存储时间-月\n    cal_time DATETIME,                         -- 记录入库时间\n    img_data_source INT,                       -- 探查包扩展列，影像来源\n    img_data_store INT,                        -- 探查包扩展列，影像存储标志\n    PRIMARY KEY (organ_code, system_id, ris_study_id, pacs_series_id),\n    FOREIGN KEY (link_id, organ_code, system_id, ris_study_id) REFERENCES dwd_dp_study_info (link_id, organ_code, system_id, ris_study_id),\n    UNIQUE (primary_key)\n)"
+    },
+    "dwd_dp_study_info": {
+      "kind": "table",
+      "columns": [
+        {
+          "name": "link_id",
+          "type": "VARCHAR(512)",
+          "nullable": false
+        },
+        {
+          "name": "mt",
+          "type": "DATE",
+          "nullable": true
+        },
+        {
+          "name": "organ_code",
+          "type": "VARCHAR(512)",
+          "nullable": false
+        },
+        {
+          "name": "ris_study_id",
+          "type": "VARCHAR(512)",
+          "nullable": false
+        },
+        {
+          "name": "system_id",
+          "type": "VARCHAR(512)",
+          "nullable": false
+        },
+        {
+          "name": "load_time",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "primary_key",
+          "type": "VARCHAR(512)",
+          "nullable": false
+        },
+        {
+          "name": "organ_name",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "global_id",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "rpt_no",
+          "type": "VARCHAR(512)",
+          "nullable": false
+        },
+        {
+          "name": "proj_no",
+          "type": "VARCHAR(5120)",
+          "nullable": true
+        },
+        {
+          "name": "hos_proj_no",
+          "type": "VARCHAR(5120)",
+          "nullable": true
+        },
+        {
+          "name": "proj_name",
+          "type": "VARCHAR(5120)",
+          "nullable": true
+        },
+        {
+          "name": "ckpt_name",
+          "type": "VARCHAR(5120)",
+          "nullable": true
+        },
+        {
+          "name": "chk_methodname",
+          "type": "VARCHAR(5120)",
+          "nullable": true
+        },
+        {
+          "name": "chk_dpt_code",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "chk_dpt_name",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "dev_room",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "dev_name",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "chk_modality",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "chk_desc",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "chk_status",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "reg_dt",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "reg_doc_idcard",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "reg_doc_name",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "arrive_dt",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "chk_dt",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "chk_doc_idcard",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "chk_doc_name",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "system_patient_id",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "cardtype",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "cardno",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "idcard_hos_type",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "idcard_hos",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "patient_idcard",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "ename",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "sex",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "birthday",
+          "type": "DATE",
+          "nullable": true
+        },
+        {
+          "name": "mobile",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "op_em_hp_ex_mark",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "op_em_hp_ex_no",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "img_count",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "nullable": false
+        },
+        {
+          "name": "disable_flag",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "hash_id",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "data_process_time",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "data_receive_time",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "data_store_time",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "data_center",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "chk_organ_code",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "chk_organ_name",
+          "type": "VARCHAR(5120)",
+          "nullable": true
+        },
+        {
+          "name": "pric_code",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "del_flag",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "md5_key",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "upload_status",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "order_code",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "age",
+          "type": "DECIMAL(4,1)",
+          "nullable": true
+        },
+        {
+          "name": "address",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "marital_status",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "nation",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "nationality",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "sample_sampling_dt",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "opt_code",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "opt_name",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "int_object_name",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "opt_method_desc",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "opt_count",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "opt_dt",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "ane_method_code",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "ane_obs_result",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "ane_caw_code",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "ane_name",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "diag_pro_desc",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "chk_sample_code",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "sample_status",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "sample_sta_name",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "film_type",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "charge",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "instr_code",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "check_organ_lv",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "version",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "counter",
+          "type": "TINYINT(4)",
+          "nullable": true
+        },
+        {
+          "name": "business_date",
+          "type": "VARCHAR(10)",
+          "nullable": true
+        },
+        {
+          "name": "business_month",
+          "type": "VARCHAR(7)",
+          "nullable": true
+        },
+        {
+          "name": "cal_time",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "img_data_source",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "img_data_store",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "organ_admdvs",
+          "type": "VARCHAR(6)",
+          "nullable": false
+        },
+        {
+          "name": "organ_lv",
+          "type": "VARCHAR(6)",
+          "nullable": false
+        },
+        {
+          "name": "fixmedins_code",
+          "type": "VARCHAR(12)",
+          "nullable": false
+        },
+        {
+          "name": "fixmedins_name",
+          "type": "VARCHAR(80)",
+          "nullable": false
+        },
+        {
+          "name": "exam_part",
+          "type": "VARCHAR(128)",
+          "nullable": false
+        },
+        {
+          "name": "chk_method",
+          "type": "VARCHAR(16)",
+          "nullable": false
+        },
+        {
+          "name": "chk_name",
+          "type": "VARCHAR(128)",
+          "nullable": false
+        },
+        {
+          "name": "dev_code",
+          "type": "VARCHAR(128)",
+          "nullable": false
+        },
+        {
+          "name": "reg_doc_med_no",
+          "type": "VARCHAR(40)",
+          "nullable": false
+        },
+        {
+          "name": "chk_doc_med_no",
+          "type": "VARCHAR(40)",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "link_id"
+      ],
+      "unique": [
+        [
+          "link_id",
+          "rpt_no"
+        ],
+        [
+          "link_id",
+          "organ_code",
+          "system_id",
+          "ris_study_id"
+        ],
+        [
+          "organ_code",
+          "system_id",
+          "ris_study_id"
+        ]
+      ],
+      "foreign_keys": [],
+      "sqlite_ddl": "CREATE TABLE dwd_dp_study_info (\n    link_id VARCHAR(512) NOT NULL,             -- MD5(organ_code_system_id_ris_study_id)\n    mt DATE,                                   -- 数据月分区值\n    organ_code VARCHAR(512) NOT NULL,          -- 申请采集医疗机构编码\n    ris_study_id VARCHAR(512) NOT NULL,        -- RIS检查号\n    system_id VARCHAR(512) NOT NULL,           -- 信息系统院内唯一ID\n    load_time DATETIME,                        -- 数据加载时间\n    primary_key VARCHAR(512) NOT NULL,         -- MD5(organ_code_system_id_ris_study_id)\n    organ_name VARCHAR(512),                   -- 申请采集医疗机构名称\n    global_id VARCHAR(512),                    -- global_id\n    rpt_no VARCHAR(512) NOT NULL,              -- 检查申请单编号\n    proj_no VARCHAR(5120),                     -- 检查项目标准编码\n    hos_proj_no VARCHAR(5120),                 -- 检查项目医院编码\n    proj_name VARCHAR(5120),                   -- 检查项目医院名称\n    ckpt_name VARCHAR(5120),                   -- 检查部位\n    chk_methodname VARCHAR(5120),              -- 检查方法名称\n    chk_dpt_code VARCHAR(512),                 -- 检查科室编码\n    chk_dpt_name VARCHAR(512),                 -- 检查科室名称\n    dev_room VARCHAR(512),                     -- 设备房间\n    dev_name VARCHAR(512),                     -- 设备名称\n    chk_modality VARCHAR(512),                 -- 检查设备类型(模态)\n    chk_desc TEXT,                             -- 检查项目描述\n    chk_status VARCHAR(512),                   -- 检查状态\n    reg_dt DATETIME,                           -- 登记日期时间\n    reg_doc_idcard VARCHAR(512),               -- 登记医生身份证号\n    reg_doc_name VARCHAR(512),                 -- 登记医生姓名\n    arrive_dt DATETIME,                        -- 患者到检日期时间\n    chk_dt DATETIME,                           -- 检查日期时间\n    chk_doc_idcard VARCHAR(512),               -- 检查技师身份证号\n    chk_doc_name VARCHAR(512),                 -- 检查技师姓名\n    system_patient_id VARCHAR(512),            -- 系统内患者唯一编号\n    cardtype VARCHAR(512),                     -- 患者证件类型\n    cardno VARCHAR(512),                       -- 患者证件号码\n    idcard_hos_type VARCHAR(512),              -- 医保卡类型\n    idcard_hos VARCHAR(512),                   -- 医保卡号\n    patient_idcard VARCHAR(512),               -- 身份证号\n    name VARCHAR(512),                         -- 患者姓名\n    ename VARCHAR(512),                        -- 患者拼音姓名\n    sex VARCHAR(512),                          -- 患者性别\n    birthday DATE,                             -- 患者生日\n    mobile VARCHAR(512),                       -- 患者电话\n    op_em_hp_ex_mark VARCHAR(512),             -- 门诊/急诊/住院/体检标志\n    op_em_hp_ex_no VARCHAR(512),               -- 门诊/急诊/住院/体检编号\n    img_count VARCHAR(512),                    -- 检查图像数\n    update_time DATETIME NOT NULL,             -- 数据最后修改时间\n    disable_flag VARCHAR(512),                 -- 删除标记\n    hash_id VARCHAR(512),                      -- hash_id\n    data_process_time DATETIME,                -- 前置机处理时间\n    data_receive_time DATETIME,                -- 网关时间（序列列）\n    data_store_time DATETIME,                  -- 存储时间\n    data_center VARCHAR(512),                  -- 多中心AZ标识\n    chk_organ_code VARCHAR(512),               -- 检查机构代码\n    chk_organ_name VARCHAR(5120),              -- 检查机构名称\n    pric_code VARCHAR(512),                    -- 物价检查项目编码\n    del_flag VARCHAR(512),                     -- 是否删除 1=已删 0=正常\n    md5_key VARCHAR(512),                      -- 全量数据抽取MD5\n    upload_status VARCHAR(512),                -- 上传状态 0=初始 1=稽核重传 2=指令重传\n    order_code VARCHAR(512),                   -- 指令编码\n    age DECIMAL(4,1),                          -- 患者年龄\n    address VARCHAR(512),                      -- 患者家庭地址\n    marital_status INT,                        -- 婚姻状况\n    nation VARCHAR(512),                       -- 患者所属民族\n    nationality VARCHAR(512),                  -- 患者国籍\n    sample_sampling_dt DATETIME,               -- 标本采样日期时间\n    opt_code VARCHAR(512),                     -- 操作编码\n    opt_name VARCHAR(512),                     -- 操作名称\n    int_object_name VARCHAR(512),              -- 介入物名称\n    opt_method_desc VARCHAR(512),              -- 操作方法描述\n    opt_count INT,                             -- 操作次数\n    opt_dt DATETIME,                           -- 操作日期时间\n    ane_method_code VARCHAR(512),              -- 麻醉方法代码\n    ane_obs_result VARCHAR(512),               -- 麻醉观察结果\n    ane_caw_code INT,                          -- 麻醉中西医标识 1=西医 2=中医\n    ane_name VARCHAR(512),                     -- 麻醉医生签名\n    diag_pro_desc VARCHAR(512),                -- 诊疗过程描述\n    chk_sample_code VARCHAR(512),              -- 检查标本号\n    sample_status VARCHAR(512),                -- 标本状态\n    sample_sta_name VARCHAR(512),              -- 标本固定液名称\n    film_type INT,                             -- 胶片类型\n    charge VARCHAR(512),                       -- 检查费用\n    instr_code VARCHAR(512),                   -- 检查设备编码\n    check_organ_lv VARCHAR(512),               -- 检查医疗机构等级\n    version VARCHAR(512),                      -- 版本号\n    counter TINYINT(4),                        -- 常量计数器，默认1\n    business_date VARCHAR(10),                 -- 存储时间-日\n    business_month VARCHAR(7),                 -- 存储时间-月\n    cal_time DATETIME,                         -- 记录入库时间\n    img_data_source INT,                       -- 探查包扩展列，影像来源\n    img_data_store INT,                        -- 探查包扩展列，影像存储标志\n    organ_admdvs VARCHAR(6) NOT NULL,          -- 医疗机构医保区划\n    organ_lv VARCHAR(6) NOT NULL,              -- 医疗机构等级\n    fixmedins_code VARCHAR(12) NOT NULL,       -- 定点医药机构编号\n    fixmedins_name VARCHAR(80) NOT NULL,       -- 定点医药机构名称\n    exam_part VARCHAR(128) NOT NULL,           -- 检查部位代码\n    chk_method VARCHAR(16) NOT NULL,           -- 检查方式代码\n    chk_name VARCHAR(128) NOT NULL,            -- 检查方式名称\n    dev_code VARCHAR(128) NOT NULL,            -- 设备编码\n    reg_doc_med_no VARCHAR(40) NOT NULL,       -- 登记医生医保编号\n    chk_doc_med_no VARCHAR(40) NOT NULL,       -- 检查技师医保编号\n    PRIMARY KEY (link_id),\n    UNIQUE (organ_code, system_id, ris_study_id),\n    UNIQUE (link_id, organ_code, system_id, ris_study_id),\n    UNIQUE (link_id, rpt_no),\n    CHECK (link_id = primary_key)\n)"
+    },
+    "dwd_film_whole_process_di": {
+      "kind": "table",
+      "columns": [
+        {
+          "name": "combine_link_id",
+          "type": "VARCHAR(100)",
+          "nullable": false
+        },
+        {
+          "name": "mt",
+          "type": "DATE",
+          "nullable": true
+        },
+        {
+          "name": "load_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "organ_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "organ_code",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "organ_level",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "organ_level_ji",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "organ_level_deng",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "organ_city_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "organ_city_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "organ_area_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "organ_area_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "organ_is_union",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "organ_union_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "organ_union_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "ris_study_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "system_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "exam_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "study_link_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "global_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "op_em_hp_ex_mark",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "op_em_hp_ex_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "op_em_hp_ex_no",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "data_process_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "data_receive_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "data_store_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "dev_room",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "dev_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "data_center",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "ckpt_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "chk_methodname",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "exam_item_code",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "exam_item_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "proj_no",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "hos_proj_no",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "proj_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "chk_modality",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "chk_modality_std",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "modality_std_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "app_global_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "app_link_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rpt_no",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "app_update_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "app_data_receive_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "app_data_store_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "app_data_process_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "app_dpt_code",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "app_dpt_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "apply_dt",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "app_bill_type",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "app_bill_type_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "app_cnt",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "chk_dpt_code",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "chk_dpt_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "chk_desc",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "chk_status",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "reg_dt",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "arrive_dt",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "chk_dt",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "img_count",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "pric_code",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "result_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rpt_global_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rpt_link_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rpt_code",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rpt_status",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rpt_dt",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rv_dt",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rpt_type",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rpt_type_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rpt_descrip",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rpt_seeing",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rpt_pub_dt",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "if_critical",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rpt_critical_value",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "snapshot_count",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "rpt_image_count",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "rpt_share",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rpt_update_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rpt_data_receive_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rpt_data_store_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rpt_data_process_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rpt_cnt",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "organ_empi",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "system_patient_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "organ_global_empi",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "cardtype",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "cardno",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "idcard_hos_type",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "idcard_hos",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "patient_idcard",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "ename",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "sex",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "sex_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "birthday",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "mobile",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "app_doc_idcard",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "app_doc_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "reg_doc_idcard",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "reg_doc_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "chk_doc_idcard",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "chk_doc_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rpt_idcard",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rpt_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rv_idcard",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rv_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "apply_to_regist_elapse",
+          "type": "DECIMAL(38,2)",
+          "nullable": true
+        },
+        {
+          "name": "regist_to_check_elapse",
+          "type": "DECIMAL(38,2)",
+          "nullable": true
+        },
+        {
+          "name": "check_to_report_elapse",
+          "type": "DECIMAL(38,2)",
+          "nullable": true
+        },
+        {
+          "name": "report_to_verify_elapse",
+          "type": "DECIMAL(38,2)",
+          "nullable": true
+        },
+        {
+          "name": "is_belong_huren_item",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "huren_code",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "huren_item",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "cecd_item",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "exam_item_cnt",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "belong_huren_item_cnt",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "upload_status",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "ks3_image_cnt",
+          "type": "BIGINT",
+          "nullable": true
+        },
+        {
+          "name": "ks3_total_size",
+          "type": "BIGINT",
+          "nullable": true
+        },
+        {
+          "name": "ks3_upload_time_min",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "ks3_upload_time_max",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "update_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "series_image_cnt",
+          "type": "BIGINT",
+          "nullable": true
+        },
+        {
+          "name": "series_cnt",
+          "type": "BIGINT",
+          "nullable": true
+        },
+        {
+          "name": "series_min_data_process_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "series_min_data_receive_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "series_min_data_store_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "series_min_dcm_analysis_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "series_min_dcm_upload_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "series_max_data_process_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "series_max_data_receive_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "series_max_data_store_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "series_max_dcm_analysis_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "series_max_dcm_upload_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "series_institution_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "series_manufacturer",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "series_manufacturer_std",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "series_manufacturers_model_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "series_station_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "series_software_version",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "series_study_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "yb_exam_item_code",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "yb_exam_item_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "yb_count",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "app_business_date",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rpt_business_date",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "series_business_date",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "ks3_business_date",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "biggest_business_date",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "public_flag",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "check_business_date",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "check_cnt",
+          "type": "BIGINT",
+          "nullable": true
+        },
+        {
+          "name": "biggest_business_month",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "biggest_data_store_time",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "counter",
+          "type": "TINYINT",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "combine_link_id"
+      ],
+      "unique": [
+        [
+          "study_link_id"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "organ_code",
+            "rpt_no"
+          ],
+          "table": "dwd_dp_apply_info",
+          "references": [
+            "organ_code",
+            "rpt_no"
+          ]
+        },
+        {
+          "columns": [
+            "rpt_link_id"
+          ],
+          "table": "dwd_dp_study_info",
+          "references": [
+            "link_id"
+          ]
+        },
+        {
+          "columns": [
+            "app_link_id"
+          ],
+          "table": "dwd_dp_study_info",
+          "references": [
+            "link_id"
+          ]
+        },
+        {
+          "columns": [
+            "study_link_id"
+          ],
+          "table": "dwd_dp_study_info",
+          "references": [
+            "link_id"
+          ]
+        }
+      ],
+      "sqlite_ddl": "CREATE TABLE dwd_film_whole_process_di (\n    combine_link_id VARCHAR(100) NOT NULL,     -- 联立的link_id\n    mt DATE,                                   -- 数据业务日期\n    load_time TEXT,                            -- 数据加载时间\n    organ_name TEXT,                           -- 申请采集医疗机构名称\n    organ_code TEXT,                           -- 申请采集医疗机构编码\n    organ_level TEXT,                          -- 机构等级\n    organ_level_ji TEXT,                       -- 机构级\n    organ_level_deng TEXT,                     -- 机构等\n    organ_city_id TEXT,                        -- 医疗机构所在城市ID\n    organ_city_name TEXT,                      -- 医疗机构所在城市名称\n    organ_area_id TEXT,                        -- 机构所在区县ID\n    organ_area_name TEXT,                      -- 机构所在区县名称\n    organ_is_union TEXT,                       -- 是否是医联体，1：是，0：不是\n    organ_union_id TEXT,                       -- 医联体代码（检查）\n    organ_union_name TEXT,                     -- 医联体名称（检查）\n    ris_study_id TEXT,                         -- RIS检查号，检查唯一主键\n    system_id TEXT,                            -- 信息系统院内唯一ID\n    exam_id TEXT,                              -- 检查申请唯一ID号\n    study_link_id TEXT,                        -- 检查link_id\n    global_id TEXT,                            -- global_id\n    op_em_hp_ex_mark TEXT,                     -- 1、门诊，2、急诊，3、住院，4、体检\n    op_em_hp_ex_name TEXT,                     -- 门诊/急诊/住院/体检 名称\n    op_em_hp_ex_no TEXT,                       -- 门急症体检编号\n    data_process_time TEXT,                    -- 前置机处理时间\n    data_receive_time TEXT,                    -- 网关时间\n    data_store_time TEXT,                      -- 数据进入hive的时间\n    dev_room TEXT,                             -- 设备房间（检查）\n    dev_name TEXT,                             -- 设备名称（检查）\n    data_center TEXT,                          -- 多中心AZ标识（检查）\n    ckpt_name TEXT,                            -- 检查部位（检查）\n    chk_methodname TEXT,                       -- 检查方法名称\n    exam_item_code TEXT,                       -- 部位标准化编码（检查）\n    exam_item_name TEXT,                       -- 部位标准化名称（检查）\n    proj_no TEXT,                              -- 检查项目标准编码\n    hos_proj_no TEXT,                          -- 检查项目医院编码\n    proj_name TEXT,                            -- 检查项目医院名称\n    chk_modality TEXT,                         -- 检查设备类型（模态）\n    chk_modality_std TEXT,                     -- 标准检查模态\n    modality_std_name TEXT,                    -- 标准检查模态名称\n    app_global_id TEXT,                        -- 申请全局唯一标识号\n    app_link_id TEXT,                          -- 申请关联号\n    rpt_no TEXT,                               -- 检查申请单编号\n    app_update_time TEXT,                      -- 申请更新时间\n    app_data_receive_time TEXT,                -- 申请接收时间\n    app_data_store_time TEXT,                  -- 申请存储时间\n    app_data_process_time TEXT,                -- 申请处理时间\n    app_dpt_code TEXT,                         -- 申请科室编码\n    app_dpt_name TEXT,                         -- 申请科室名称\n    apply_dt TEXT,                             -- 申请时间\n    app_bill_type TEXT,                        -- 申请单类型(1扫描申请单，2电子申请单)\n    app_bill_type_name TEXT,                   -- 申请单类型名称\n    app_cnt INT,                               -- 申请单对应数据量\n    chk_dpt_code TEXT,                         -- 检查科室编码\n    chk_dpt_name TEXT,                         -- 检查科室名称\n    chk_desc TEXT,                             -- 检查项目描述\n    chk_status TEXT,                           -- 检查状态\n    reg_dt TEXT,                               -- 登记日期时间\n    arrive_dt TEXT,                            -- 患者到检日期时间\n    chk_dt TEXT,                               -- 检查日期时间\n    img_count INT,                             -- 检查图像数\n    pric_code TEXT,                            -- 物价检查项目编码\n    result_id TEXT,                            -- 检查结果唯一编号\n    rpt_global_id TEXT,                        -- 报告唯一值\n    rpt_link_id TEXT,                          -- 报告link_id\n    rpt_code TEXT,                             -- 医院检查报告编号\n    rpt_status TEXT,                           -- 报告状态\n    rpt_dt TEXT,                               -- 报告日期时间\n    rv_dt TEXT,                                -- 审核日期时间\n    rpt_type TEXT,                             -- 检查结果代码\n    rpt_type_name TEXT,                        -- 检查结果名称\n    rpt_descrip TEXT,                          -- 检查结果所见\n    rpt_seeing TEXT,                           -- 报告结论\n    rpt_pub_dt TEXT,                           -- 出具报告日期时间\n    if_critical TEXT,                          -- 是否有危急值 1=是 0=否\n    rpt_critical_value TEXT,                   -- 危急值描述\n    snapshot_count INT,                        -- 快照报告数量\n    rpt_image_count INT,                       -- 图文报告图像数量\n    rpt_share TEXT,                            -- 互认标记\n    rpt_update_time TEXT,                      -- 报告更新时间\n    rpt_data_receive_time TEXT,                -- 报告接受时间\n    rpt_data_store_time TEXT,                  -- 报告存储时间\n    rpt_data_process_time TEXT,                -- 报告处理时间\n    rpt_cnt INT,                               -- 对应检查报告数\n    organ_empi TEXT,                           -- 院内患者主索引\n    system_patient_id TEXT,                    -- 区域(省内)患者主索引\n    organ_global_empi TEXT,                    -- 区域（省内）患者主索引\n    cardtype TEXT,                             -- 患者证件类型\n    cardno TEXT,                               -- 患者证件号码\n    idcard_hos_type TEXT,                      -- 医保卡类型\n    idcard_hos TEXT,                           -- 医保卡号\n    patient_idcard TEXT,                       -- 身份证号\n    name TEXT,                                 -- 患者姓名\n    ename TEXT,                                -- 患者拼音姓名（检查）\n    sex TEXT,                                  -- 患者性别 1男 2女 9未知\n    sex_name TEXT,                             -- 患者性别名称\n    birthday TEXT,                             -- 患者生日\n    mobile TEXT,                               -- 患者电话\n    app_doc_idcard TEXT,                       -- 申请医生身份证号\n    app_doc_name TEXT,                         -- 申请医生姓名\n    reg_doc_idcard TEXT,                       -- 登记医生身份证号(检查)\n    reg_doc_name TEXT,                         -- 登记医生姓名(检查)\n    chk_doc_idcard TEXT,                       -- 检查技师身份证号(检查)\n    chk_doc_name TEXT,                         -- 检查技师姓名(检查)\n    rpt_idcard TEXT,                           -- 报告医师身份证号（报告）\n    rpt_name TEXT,                             -- 报告医师姓名（报告）\n    rv_idcard TEXT,                            -- 审核医生身份证号码\n    rv_name TEXT,                              -- 审核医生姓名\n    apply_to_regist_elapse DECIMAL(38,2),      -- 开单申请至预约登记时间，秒\n    regist_to_check_elapse DECIMAL(38,2),      -- 预约登记至检查时间，秒\n    check_to_report_elapse DECIMAL(38,2),      -- 检查至报告完成时间，秒\n    report_to_verify_elapse DECIMAL(38,2),     -- 报告完成至审核时间，秒\n    is_belong_huren_item TEXT,                 -- 是否属于质控项目\n    huren_code TEXT,                           -- 互认编码\n    huren_item TEXT,                           -- 互认项目\n    cecd_item TEXT,                            -- 中电标准项目名\n    exam_item_cnt INT,                         -- 一条数据中包含的检查项目数\n    belong_huren_item_cnt INT,                 -- 属于互认项目条数\n    upload_status TEXT,                        -- 上传状态 0=初始 1=稽核重传 2=指令重传\n    ks3_image_cnt BIGINT,                      -- ks3的影像数量\n    ks3_total_size BIGINT,                     -- ks3影像的文件大小，KB\n    ks3_upload_time_min TEXT,                  -- 首张影像上传时间\n    ks3_upload_time_max TEXT,                  -- 最后张影像上传时间\n    update_time TEXT,                          -- 更新时间（检查）\n    series_image_cnt BIGINT,                   -- 序列影像条数\n    series_cnt BIGINT,                         -- 序列表数据条数\n    series_min_data_process_time TEXT,         -- 前置机处理结构化数据时间(min)\n    series_min_data_receive_time TEXT,         -- 网关时间(min)\n    series_min_data_store_time TEXT,           -- hive存储时间(min)\n    series_min_dcm_analysis_time TEXT,         -- 影像文件解析时间(min)\n    series_min_dcm_upload_time TEXT,           -- 首张影像上传完成时间(min)\n    series_max_data_process_time TEXT,         -- 前置机处理结构化数据时间(max)\n    series_max_data_receive_time TEXT,         -- 网关时间(max)\n    series_max_data_store_time TEXT,           -- hive存储时间(max)\n    series_max_dcm_analysis_time TEXT,         -- 影像文件解析时间(max)\n    series_max_dcm_upload_time TEXT,           -- 首张影像上传完成时间(max)\n    series_institution_name TEXT,              -- 医院名字Tag(00080080)\n    series_manufacturer TEXT,                  -- 设备厂商Tag(00080070)\n    series_manufacturer_std TEXT,              -- 设备厂商转码以后\n    series_manufacturers_model_name TEXT,      -- 设备型号Tag(00081090)\n    series_station_name TEXT,                  -- 设备名字Tag(00081010)\n    series_software_version TEXT,              -- 设备软件版本Tag(00181020)\n    series_study_time TEXT,                    -- 检查开始时间Tag(00080030)\n    yb_exam_item_code TEXT,                    -- 医保检查项目\n    yb_exam_item_name TEXT,                    -- 医保检查名称\n    yb_count INT,                              -- 医保数\n    app_business_date TEXT,                    -- 申请抽数日期\n    rpt_business_date TEXT,                    -- 报告抽数日期\n    series_business_date TEXT,                 -- 序列抽数日期\n    ks3_business_date TEXT,                    -- ks3抽数日期\n    biggest_business_date TEXT,                -- 最大抽数日期\n    public_flag TEXT,                          -- 用于公共过滤的标志\n    check_business_date TEXT,                  -- 检查抽数日期\n    check_cnt BIGINT,                          -- 检查条数\n    biggest_business_month TEXT,               -- 分区字段月\n    biggest_data_store_time TEXT,              -- 数据最新入库时间\n    counter TINYINT,                           -- 计数列\n    PRIMARY KEY (combine_link_id),\n    FOREIGN KEY (study_link_id) REFERENCES dwd_dp_study_info (link_id),\n    FOREIGN KEY (app_link_id) REFERENCES dwd_dp_study_info (link_id),\n    FOREIGN KEY (rpt_link_id) REFERENCES dwd_dp_study_info (link_id),\n    FOREIGN KEY (organ_code, rpt_no) REFERENCES dwd_dp_apply_info (organ_code, rpt_no),\n    UNIQUE (study_link_id)\n)"
+    },
+    "ods_dp_registration_info": {
+      "kind": "table",
+      "columns": [
+        {
+          "name": "organ_code",
+          "type": "VARCHAR(18)",
+          "nullable": false
+        },
+        {
+          "name": "organ_name",
+          "type": "VARCHAR(80)",
+          "nullable": false
+        },
+        {
+          "name": "organ_admdvs",
+          "type": "VARCHAR(6)",
+          "nullable": false
+        },
+        {
+          "name": "organ_lv",
+          "type": "VARCHAR(6)",
+          "nullable": false
+        },
+        {
+          "name": "fix_organ_code",
+          "type": "VARCHAR(12)",
+          "nullable": false
+        },
+        {
+          "name": "fix_organ_name",
+          "type": "VARCHAR(80)",
+          "nullable": false
+        },
+        {
+          "name": "data_source",
+          "type": "VARCHAR(16)",
+          "nullable": false
+        },
+        {
+          "name": "reg_id",
+          "type": "VARCHAR(32)",
+          "nullable": false
+        },
+        {
+          "name": "reg_type",
+          "type": "VARCHAR(32)",
+          "nullable": false
+        },
+        {
+          "name": "mdtrt_sn",
+          "type": "VARCHAR(100)",
+          "nullable": false
+        },
+        {
+          "name": "mdtrt_id",
+          "type": "VARCHAR(30)",
+          "nullable": true
+        },
+        {
+          "name": "op_em_mark",
+          "type": "INT",
+          "nullable": false
+        },
+        {
+          "name": "visit_date",
+          "type": "DATETIME",
+          "nullable": false
+        },
+        {
+          "name": "back_mark",
+          "type": "INT",
+          "nullable": false
+        },
+        {
+          "name": "empi",
+          "type": "VARCHAR(32)",
+          "nullable": false
+        },
+        {
+          "name": "psn_no",
+          "type": "VARCHAR(64)",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(1000)",
+          "nullable": false
+        },
+        {
+          "name": "cardtype",
+          "type": "VARCHAR(2)",
+          "nullable": false
+        },
+        {
+          "name": "cardno",
+          "type": "VARCHAR(24)",
+          "nullable": false
+        },
+        {
+          "name": "reg_date",
+          "type": "DATETIME",
+          "nullable": false
+        },
+        {
+          "name": "reg_doc_med_no",
+          "type": "VARCHAR(64)",
+          "nullable": true
+        },
+        {
+          "name": "reg_dept_code",
+          "type": "VARCHAR(64)",
+          "nullable": false
+        },
+        {
+          "name": "reg_dept_name",
+          "type": "VARCHAR(128)",
+          "nullable": false
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "nullable": false
+        },
+        {
+          "name": "disable_flag",
+          "type": "INT",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "organ_code",
+        "data_source",
+        "reg_id"
+      ],
+      "unique": [
+        [
+          "organ_code",
+          "mdtrt_sn"
+        ]
+      ],
+      "foreign_keys": [],
+      "sqlite_ddl": "CREATE TABLE ods_dp_registration_info (\n    organ_code VARCHAR(18) NOT NULL,           -- 医疗机构代码\n    organ_name VARCHAR(80) NOT NULL,           -- 医疗机构名称\n    organ_admdvs VARCHAR(6) NOT NULL,          -- 医疗机构医保区划\n    organ_lv VARCHAR(6) NOT NULL,              -- 医疗机构等级\n    fix_organ_code VARCHAR(12) NOT NULL,       -- 定点医药机构编号\n    fix_organ_name VARCHAR(80) NOT NULL,       -- 定点医药机构名称\n    data_source VARCHAR(16) NOT NULL,          -- 信息系统院内唯一ID\n    reg_id VARCHAR(32) NOT NULL,               -- 挂号id\n    reg_type VARCHAR(32) NOT NULL,             -- 挂号类型\n    mdtrt_sn VARCHAR(100) NOT NULL,            -- 就医流水号\n    mdtrt_id VARCHAR(30),                      -- 就诊id\n    op_em_mark INT NOT NULL,                   -- 门诊/急诊标记\n    visit_date DATETIME NOT NULL,              -- 预约就诊日期\n    back_mark INT NOT NULL,                    -- 退号标记\n    empi VARCHAR(32) NOT NULL,                 -- 患者院内主索引\n    psn_no VARCHAR(64),                        -- 患者人员编号\n    name VARCHAR(1000) NOT NULL,               -- 患者姓名\n    cardtype VARCHAR(2) NOT NULL,              -- 患者就诊卡证类型\n    cardno VARCHAR(24) NOT NULL,               -- 患者就诊卡证号码\n    reg_date DATETIME NOT NULL,                -- 挂号时间\n    reg_doc_med_no VARCHAR(64),                -- 挂号就诊医生医保编码\n    reg_dept_code VARCHAR(64) NOT NULL,        -- 挂号科室代码\n    reg_dept_name VARCHAR(128) NOT NULL,       -- 挂号科室名称\n    update_time DATETIME NOT NULL,             -- 数据最后修改时间\n    disable_flag INT NOT NULL,                 -- 删除标记\n    PRIMARY KEY (organ_code, data_source, reg_id),\n    UNIQUE (organ_code, mdtrt_sn),\n    CHECK (op_em_mark IN (1, 2, 3)),\n    CHECK (back_mark IN (0, 1))\n)"
+    },
+    "ods_dp_settlement_detail_duplicate": {
+      "kind": "table",
+      "columns": [
+        {
+          "name": "data_store_time",
+          "type": "DATETIME(3)",
+          "nullable": true
+        },
+        {
+          "name": "organ_code",
+          "type": "VARCHAR(256)",
+          "nullable": false
+        },
+        {
+          "name": "data_source",
+          "type": "VARCHAR(256)",
+          "nullable": false
+        },
+        {
+          "name": "setl_hos_id",
+          "type": "VARCHAR(256)",
+          "nullable": false
+        },
+        {
+          "name": "setl_fee_list_id",
+          "type": "VARCHAR(256)",
+          "nullable": false
+        },
+        {
+          "name": "organ_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "setl_med_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "med_pay_flag",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "rpt_no",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "feedetl_sn",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "init_feedetl_sn",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "chrgitm_lv",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "bilg_dept_code",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "bilg_dept_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "hos_proj_no",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "hos_proj_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "hilist_code",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "hilist_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "list_type",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "med_list_code",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "medins_list_code",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "medins_list_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "med_chrgitm_type",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "prodname",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "spec",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "dosform_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "cnt",
+          "type": "DECIMAL(18,4)",
+          "nullable": false
+        },
+        {
+          "name": "pric",
+          "type": "DECIMAL(18,4)",
+          "nullable": false
+        },
+        {
+          "name": "selfpay_prop",
+          "type": "DECIMAL(18,4)",
+          "nullable": true
+        },
+        {
+          "name": "overlmt_selfpay",
+          "type": "DECIMAL(18,4)",
+          "nullable": true
+        },
+        {
+          "name": "det_item_fee_sumamt",
+          "type": "DECIMAL(18,4)",
+          "nullable": false
+        },
+        {
+          "name": "inscp_amt",
+          "type": "DECIMAL(18,4)",
+          "nullable": true
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME(3)",
+          "nullable": true
+        },
+        {
+          "name": "disable_flag",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "hash_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "data_process_time",
+          "type": "DATETIME(3)",
+          "nullable": true
+        },
+        {
+          "name": "data_receive_time",
+          "type": "DATETIME(3)",
+          "nullable": true
+        },
+        {
+          "name": "cz_apply_fk",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "js_apply_fk",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "data_store",
+          "type": "INT",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "organ_code",
+        "data_source",
+        "setl_hos_id",
+        "setl_fee_list_id"
+      ],
+      "unique": [
+        [
+          "organ_code",
+          "data_source",
+          "feedetl_sn"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "cz_apply_fk"
+          ],
+          "table": "dwd_dp_apply_info",
+          "references": [
+            "primary_key"
+          ]
+        },
+        {
+          "columns": [
+            "js_apply_fk"
+          ],
+          "table": "dwd_dp_apply_info",
+          "references": [
+            "primary_key"
+          ]
+        },
+        {
+          "columns": [
+            "organ_code",
+            "data_source",
+            "init_feedetl_sn"
+          ],
+          "table": "ods_dp_settlement_detail_duplicate",
+          "references": [
+            "organ_code",
+            "data_source",
+            "feedetl_sn"
+          ]
+        },
+        {
+          "columns": [
+            "organ_code",
+            "rpt_no"
+          ],
+          "table": "dwd_dp_apply_info",
+          "references": [
+            "organ_code",
+            "rpt_no"
+          ]
+        },
+        {
+          "columns": [
+            "organ_code",
+            "data_source",
+            "setl_hos_id"
+          ],
+          "table": "ods_dp_settlement_info_duplicate",
+          "references": [
+            "organ_code",
+            "data_source",
+            "setl_hos_id"
+          ]
+        }
+      ],
+      "sqlite_ddl": "CREATE TABLE ods_dp_settlement_detail_duplicate (\n    data_store_time DATETIME(3),               -- 数据入库时间\n    organ_code VARCHAR(256) NOT NULL,          -- 申请采集医疗机构编码（优先统一社会信用代码）\n    data_source VARCHAR(256) NOT NULL,         -- 信息系统院内唯一ID\n    setl_hos_id VARCHAR(256) NOT NULL,         -- 院内结算id\n    setl_fee_list_id VARCHAR(256) NOT NULL,    -- 结算明细id（主键，院内结算明细id）\n    organ_name TEXT,                           -- 申请采集医疗机构名称\n    setl_med_id TEXT,                          -- 医保结算id（医保结算时必填）\n    med_pay_flag INT,                          -- 医保结算标识（0否，1是）\n    rpt_no TEXT NOT NULL,                      -- 检验/检查申请单编号\n    feedetl_sn TEXT NOT NULL,                  -- 费用明细流水号\n    init_feedetl_sn TEXT,                      -- 原医保费用明细流水号（医保退费时必填）\n    chrgitm_lv TEXT,                           -- 收费项目等级（01甲类，02乙类，03丙类）\n    bilg_dept_code TEXT,                       -- 开单科室编码\n    bilg_dept_name TEXT,                       -- 开单科室名称\n    hos_proj_no TEXT,                          -- 院内项目编码\n    hos_proj_name TEXT,                        -- 院内项目名称\n    hilist_code TEXT,                          -- 检查项目医保编码\n    hilist_name TEXT,                          -- 检查项目医保名称\n    list_type TEXT,                            -- 目录类别\n    med_list_code TEXT,                        -- 医疗目录编码（医保结算时必填）\n    medins_list_code TEXT,                     -- 医药机构目录编码\n    medins_list_name TEXT,                     -- 医药机构目录名称\n    med_chrgitm_type TEXT,                     -- 医疗收费项目类别\n    prodname TEXT,                             -- 商品名\n    spec TEXT,                                 -- 规格\n    dosform_name TEXT,                         -- 剂型名称\n    cnt DECIMAL(18,4) NOT NULL,                -- 项目数量\n    pric DECIMAL(18,4) NOT NULL,               -- 项目单价（元）\n    selfpay_prop DECIMAL(18,4),                -- 自付比例\n    overlmt_selfpay DECIMAL(18,4),             -- 超限价自费费用\n    det_item_fee_sumamt DECIMAL(18,4) NOT NULL, -- 明细项目费用总额\n    inscp_amt DECIMAL(18,4),                   -- 符合范围金额\n    update_time DATETIME(3),                   -- 最后修改时间\n    disable_flag INT,                          -- 删除标记（1删除，0未删除）\n    hash_id TEXT,                              -- 当前数据hash值\n    data_process_time DATETIME(3),             -- 采集器采集数据时间\n    data_receive_time DATETIME(3),             -- 网关接收数据时间\n    cz_apply_fk TEXT,                          -- 常州申请单的外键\n    js_apply_fk TEXT,                          -- 江苏申请单的外键\n    data_store INT,                            -- 数据来源标记（1=医保补采，空或2=常州数据）\n    PRIMARY KEY (organ_code, data_source, setl_hos_id, setl_fee_list_id),\n    FOREIGN KEY (organ_code, data_source, setl_hos_id) REFERENCES ods_dp_settlement_info_duplicate (organ_code, data_source, setl_hos_id),\n    FOREIGN KEY (organ_code, rpt_no) REFERENCES dwd_dp_apply_info (organ_code, rpt_no),\n    UNIQUE (organ_code, data_source, feedetl_sn),\n    FOREIGN KEY (organ_code, data_source, init_feedetl_sn) REFERENCES ods_dp_settlement_detail_duplicate (organ_code, data_source, feedetl_sn),\n    FOREIGN KEY (js_apply_fk) REFERENCES dwd_dp_apply_info (primary_key),\n    FOREIGN KEY (cz_apply_fk) REFERENCES dwd_dp_apply_info (primary_key),\n    CHECK (med_pay_flag = 0 OR med_list_code IS NOT NULL),\n    CHECK (ROUND(cnt * pric - det_item_fee_sumamt, 4) = 0)\n)"
+    },
+    "ods_dp_settlement_info_duplicate": {
+      "kind": "table",
+      "columns": [
+        {
+          "name": "data_store_time",
+          "type": "DATETIME(3)",
+          "nullable": true
+        },
+        {
+          "name": "organ_code",
+          "type": "VARCHAR(256)",
+          "nullable": false
+        },
+        {
+          "name": "data_source",
+          "type": "VARCHAR(256)",
+          "nullable": false
+        },
+        {
+          "name": "setl_hos_id",
+          "type": "VARCHAR(256)",
+          "nullable": false
+        },
+        {
+          "name": "init_setl_hos_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "organ_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "organ_admdvs",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "organ_lv",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "fix_organ_code",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "fix_organ_name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "setl_med_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "init_setl_med_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "visit_number",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "visit_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "med_pay_flag",
+          "type": "INT",
+          "nullable": false
+        },
+        {
+          "name": "psn_no",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "cardtype",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "cardno",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "med_ins_token_cd",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "soc_sec_card_no",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "sex",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "birthday",
+          "type": "DATETIME(3)",
+          "nullable": true
+        },
+        {
+          "name": "insu_admdvs",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "insutype",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "pay_loc",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "op_em_hp_ex_mark",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "op_em_hp_ex_no",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rcd_dt",
+          "type": "DATETIME(3)",
+          "nullable": true
+        },
+        {
+          "name": "invoice_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "invoice_no",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "invoice_dt",
+          "type": "DATETIME(3)",
+          "nullable": true
+        },
+        {
+          "name": "refd_setl_flag",
+          "type": "INT",
+          "nullable": false
+        },
+        {
+          "name": "med_type",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "medfee_sumamt",
+          "type": "DECIMAL(18,4)",
+          "nullable": false
+        },
+        {
+          "name": "fulamt_ownpay_amt",
+          "type": "DECIMAL(18,4)",
+          "nullable": true
+        },
+        {
+          "name": "overlmt_selfpay",
+          "type": "DECIMAL(18,4)",
+          "nullable": true
+        },
+        {
+          "name": "preselfpay_amt",
+          "type": "DECIMAL(18,4)",
+          "nullable": true
+        },
+        {
+          "name": "inscp_scp_amt",
+          "type": "DECIMAL(18,4)",
+          "nullable": true
+        },
+        {
+          "name": "act_pay_dedc",
+          "type": "DECIMAL(18,4)",
+          "nullable": true
+        },
+        {
+          "name": "hifp_pay",
+          "type": "DECIMAL(18,4)",
+          "nullable": true
+        },
+        {
+          "name": "pool_prop_selfpay",
+          "type": "DECIMAL(18,4)",
+          "nullable": true
+        },
+        {
+          "name": "cvlserv_pay",
+          "type": "DECIMAL(18,4)",
+          "nullable": true
+        },
+        {
+          "name": "hifes_pay",
+          "type": "DECIMAL(18,4)",
+          "nullable": true
+        },
+        {
+          "name": "hifmi_pay",
+          "type": "DECIMAL(18,4)",
+          "nullable": true
+        },
+        {
+          "name": "hifob_pay",
+          "type": "DECIMAL(18,4)",
+          "nullable": true
+        },
+        {
+          "name": "maf_pay",
+          "type": "DECIMAL(18,4)",
+          "nullable": true
+        },
+        {
+          "name": "oth_pay",
+          "type": "DECIMAL(18,4)",
+          "nullable": true
+        },
+        {
+          "name": "fund_pay_sumamt",
+          "type": "DECIMAL(18,4)",
+          "nullable": true
+        },
+        {
+          "name": "psn_part_amt",
+          "type": "DECIMAL(18,4)",
+          "nullable": true
+        },
+        {
+          "name": "acct_pay",
+          "type": "DECIMAL(18,4)",
+          "nullable": true
+        },
+        {
+          "name": "psn_cash_pay",
+          "type": "DECIMAL(18,4)",
+          "nullable": true
+        },
+        {
+          "name": "hosp_part_amt",
+          "type": "DECIMAL(18,4)",
+          "nullable": true
+        },
+        {
+          "name": "acct_mulaid_pay",
+          "type": "DECIMAL(18,4)",
+          "nullable": true
+        },
+        {
+          "name": "hifdm_pay",
+          "type": "DECIMAL(18,4)",
+          "nullable": true
+        },
+        {
+          "name": "matn_finsubs_pay",
+          "type": "DECIMAL(18,4)",
+          "nullable": true
+        },
+        {
+          "name": "hi_wallet_pay",
+          "type": "DECIMAL(18,4)",
+          "nullable": true
+        },
+        {
+          "name": "clr_way",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "clr_type",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "opter",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "detail_num",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME(3)",
+          "nullable": true
+        },
+        {
+          "name": "disable_flag",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "hash_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "data_process_time",
+          "type": "DATETIME(3)",
+          "nullable": true
+        },
+        {
+          "name": "data_receive_time",
+          "type": "DATETIME(3)",
+          "nullable": true
+        },
+        {
+          "name": "data_store",
+          "type": "INT",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "organ_code",
+        "data_source",
+        "setl_hos_id"
+      ],
+      "unique": [
+        [
+          "organ_code",
+          "setl_hos_id"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "organ_code",
+            "data_source",
+            "init_setl_hos_id"
+          ],
+          "table": "ods_dp_settlement_info_duplicate",
+          "references": [
+            "organ_code",
+            "data_source",
+            "setl_hos_id"
+          ]
+        },
+        {
+          "columns": [
+            "organ_code",
+            "visit_number"
+          ],
+          "table": "ods_dp_registration_info",
+          "references": [
+            "organ_code",
+            "mdtrt_sn"
+          ]
+        }
+      ],
+      "sqlite_ddl": "CREATE TABLE ods_dp_settlement_info_duplicate (\n    data_store_time DATETIME(3),               -- 数据入库时间\n    organ_code VARCHAR(256) NOT NULL,          -- 申请采集医疗机构编码（优先统一社会信用代码）\n    data_source VARCHAR(256) NOT NULL,         -- 信息系统院内唯一ID\n    setl_hos_id VARCHAR(256) NOT NULL,         -- 院内结算id（主键，院内结算唯一号）\n    init_setl_hos_id TEXT,                     -- 原院内结算id（医保退费必填）\n    organ_name TEXT,                           -- 申请采集医疗机构名称\n    organ_admdvs TEXT,                         -- 医疗机构医保区划\n    organ_lv TEXT,                             -- 医疗机构等级\n    fix_organ_code TEXT,                       -- 定点医药机构编号（12位H码）\n    fix_organ_name TEXT,                       -- 定点医药机构名称\n    setl_med_id TEXT,                          -- 医保结算ID（医保结算必填）\n    init_setl_med_id TEXT,                     -- 原医保结算id（医保退费时必填）\n    visit_number TEXT NOT NULL,                -- 就诊流水号\n    visit_id TEXT,                             -- 就诊ID\n    med_pay_flag INT NOT NULL,                 -- 医保结算标识（0否，1是）\n    psn_no TEXT,                               -- 患者人员编号（医保患者必填）\n    name TEXT,                                 -- 患者真实姓名\n    cardtype TEXT,                             -- 证件类型代码\n    cardno TEXT,                               -- 患者证件号码\n    med_ins_token_cd TEXT,                     -- 医保电子凭证令牌编号\n    soc_sec_card_no TEXT,                      -- 社会保障卡卡号\n    sex INT,                                   -- 性别代码（0未知，1男，2女，9未说明）\n    birthday DATETIME(3),                      -- 患者生日\n    insu_admdvs TEXT,                          -- 参保所属医保区划\n    insutype TEXT,                             -- 险种类型\n    pay_loc TEXT,                              -- 支付地点类别\n    op_em_hp_ex_mark INT,                      -- 门诊/急诊/住院/体检标志（1门诊，2急诊，3住院，4体检）\n    op_em_hp_ex_no TEXT,                       -- 门诊/急诊/住院/体检编号\n    rcd_dt DATETIME(3),                        -- 收费/退费日期时间\n    invoice_id TEXT,                           -- 票据代码\n    invoice_no TEXT,                           -- 票据号码\n    invoice_dt DATETIME(3),                    -- 开具票据的时间\n    refd_setl_flag INT NOT NULL,               -- 退费标志（0正常，1退费）\n    med_type TEXT,                             -- 医疗类别\n    medfee_sumamt DECIMAL(18,4) NOT NULL,      -- 医疗费总价（元）\n    fulamt_ownpay_amt DECIMAL(18,4),           -- 全自费金额\n    overlmt_selfpay DECIMAL(18,4),             -- 超限价自费费用\n    preselfpay_amt DECIMAL(18,4),              -- 先行自付金额\n    inscp_scp_amt DECIMAL(18,4),               -- 符合范围金额\n    act_pay_dedc DECIMAL(18,4),                -- 实际支付起付线\n    hifp_pay DECIMAL(18,4),                    -- 基本医疗保险统筹基金支出\n    pool_prop_selfpay DECIMAL(18,4),           -- 基本医疗保险统筹基金支付比例\n    cvlserv_pay DECIMAL(18,4),                 -- 公务员医疗补助资金支出\n    hifes_pay DECIMAL(18,4),                   -- 补充医疗保险基金支出\n    hifmi_pay DECIMAL(18,4),                   -- 大病补充医疗保险基金支出\n    hifob_pay DECIMAL(18,4),                   -- 大额医疗补助基金支出\n    maf_pay DECIMAL(18,4),                     -- 医疗救助基金支出\n    oth_pay DECIMAL(18,4),                     -- 其他支出\n    fund_pay_sumamt DECIMAL(18,4),             -- 基金支付总额\n    psn_part_amt DECIMAL(18,4),                -- 个人负担总金额\n    acct_pay DECIMAL(18,4),                    -- 个人账户支出\n    psn_cash_pay DECIMAL(18,4),                -- 个人现金支出\n    hosp_part_amt DECIMAL(18,4),               -- 医院负担金额\n    acct_mulaid_pay DECIMAL(18,4),             -- 个人账户共济支付金额\n    hifdm_pay DECIMAL(18,4),                   -- 伤残人员医疗保障基金支出\n    matn_finsubs_pay DECIMAL(18,4),            -- 生育财政补助支付\n    hi_wallet_pay DECIMAL(18,4),               -- 医保钱包支付\n    clr_way TEXT,                              -- 清算方式\n    clr_type TEXT,                             -- 清算类别\n    opter TEXT,                                -- 经办人\n    detail_num INT,                            -- 明细条数\n    update_time DATETIME(3),                   -- 最后修改时间\n    disable_flag INT,                          -- 删除标记（1删除，0未删除）\n    hash_id TEXT,                              -- 当前数据hash值\n    data_process_time DATETIME(3),             -- 采集器采集数据时间\n    data_receive_time DATETIME(3),             -- 网关接收数据时间\n    data_store INT,                            -- 数据来源标记（1=医保补采，空或2=常州数据）\n    PRIMARY KEY (organ_code, data_source, setl_hos_id),\n    FOREIGN KEY (organ_code, visit_number) REFERENCES ods_dp_registration_info (organ_code, mdtrt_sn),\n    UNIQUE (organ_code, setl_hos_id),\n    FOREIGN KEY (organ_code, data_source, init_setl_hos_id) REFERENCES ods_dp_settlement_info_duplicate (organ_code, data_source, setl_hos_id),\n    CHECK (med_pay_flag IN (0, 1)),\n    CHECK ((refd_setl_flag = 0 AND init_setl_hos_id IS NULL AND medfee_sumamt > 0)\n        OR (refd_setl_flag = 1 AND init_setl_hos_id IS NOT NULL AND medfee_sumamt < 0)),\n    CHECK (med_pay_flag = 0 OR (setl_med_id IS NOT NULL AND visit_id IS NOT NULL AND psn_no IS NOT NULL))\n)"
+    },
+    "ods_dp_settlement_refund_duplicate": {
+      "kind": "table",
+      "columns": [
+        {
+          "name": "data_store_time",
+          "type": "DATETIME(3)",
+          "nullable": true
+        },
+        {
+          "name": "organ_code",
+          "type": "VARCHAR(256)",
+          "nullable": false
+        },
+        {
+          "name": "data_source",
+          "type": "VARCHAR(256)",
+          "nullable": false
+        },
+        {
+          "name": "setl_hos_id",
+          "type": "VARCHAR(256)",
+          "nullable": false
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME(3)",
+          "nullable": true
+        },
+        {
+          "name": "init_setl_hos_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "fix_organ_code",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "setl_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "init_setl_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "hash_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "data_store",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "data_process_time",
+          "type": "DATETIME(3)",
+          "nullable": true
+        },
+        {
+          "name": "data_receive_time",
+          "type": "DATETIME(3)",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "organ_code",
+        "data_source",
+        "setl_hos_id"
+      ],
+      "unique": [],
+      "foreign_keys": [
+        {
+          "columns": [
+            "organ_code",
+            "data_source",
+            "init_setl_hos_id"
+          ],
+          "table": "ods_dp_settlement_info_duplicate",
+          "references": [
+            "organ_code",
+            "data_source",
+            "setl_hos_id"
+          ]
+        },
+        {
+          "columns": [
+            "organ_code",
+            "data_source",
+            "setl_hos_id"
+          ],
+          "table": "ods_dp_settlement_info_duplicate",
+          "references": [
+            "organ_code",
+            "data_source",
+            "setl_hos_id"
+          ]
+        }
+      ],
+      "sqlite_ddl": "CREATE TABLE ods_dp_settlement_refund_duplicate (\n    data_store_time DATETIME(3),               -- 数据入库时间\n    organ_code VARCHAR(256) NOT NULL,          -- 对接的医疗机构代码（18位统一社会信用代码）\n    data_source VARCHAR(256) NOT NULL,         -- 信息系统在医院的唯一ID\n    setl_hos_id VARCHAR(256) NOT NULL,         -- 院内结算主键，保证院内唯一\n    update_time DATETIME(3),                   -- 最终修改时间\n    init_setl_hos_id TEXT NOT NULL,            -- 原院内结算id（退费时必填）\n    fix_organ_code TEXT,                       -- 定点医药机构编号\n    setl_id TEXT,                              -- 医保结算ID（医保结算时必填）\n    init_setl_id TEXT,                         -- 原医保结算id（医保退费时必填）\n    hash_id TEXT,                              -- 当条记录的hash值\n    data_store INT,                            -- 数据来源标记（1=医保补采，空或2=常州数据）\n    data_process_time DATETIME(3),             -- 前置机处理时间\n    data_receive_time DATETIME(3),             -- 网关接收数据时间\n    PRIMARY KEY (organ_code, data_source, setl_hos_id),\n    FOREIGN KEY (organ_code, data_source, setl_hos_id) REFERENCES ods_dp_settlement_info_duplicate (organ_code, data_source, setl_hos_id),\n    FOREIGN KEY (organ_code, data_source, init_setl_hos_id) REFERENCES ods_dp_settlement_info_duplicate (organ_code, data_source, setl_hos_id),\n    CHECK (setl_hos_id <> init_setl_hos_id)\n)"
+    },
+    "APPLY_INFO": {
+      "kind": "view",
+      "columns": [
+        {
+          "name": "organ_code",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "system_id",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "exam_id",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "rpt_no",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "organ_admdvs",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "organ_lv",
+          "type": "VARCHAR(6)",
+          "nullable": true
+        },
+        {
+          "name": "fixmedins_code",
+          "type": "VARCHAR(12)",
+          "nullable": true
+        },
+        {
+          "name": "fixmedins_name",
+          "type": "VARCHAR(80)",
+          "nullable": true
+        },
+        {
+          "name": "address",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "marriage",
+          "type": "VARCHAR(2)",
+          "nullable": true
+        },
+        {
+          "name": "prfs",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "postcode",
+          "type": "VARCHAR(6)",
+          "nullable": true
+        },
+        {
+          "name": "ward_code",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "app_doc_med_no",
+          "type": "VARCHAR(64)",
+          "nullable": true
+        },
+        {
+          "name": "dis_code",
+          "type": "VARCHAR(32)",
+          "nullable": true
+        },
+        {
+          "name": "see_doc_dt",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "symp_begin_dt",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "symp_end_dt",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "main_symp",
+          "type": "VARCHAR(256)",
+          "nullable": true
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "nullable": true
+        }
+      ],
+      "primary_key": [],
+      "unique": [],
+      "foreign_keys": [],
+      "sqlite_ddl": "CREATE VIEW APPLY_INFO AS\nSELECT organ_code, system_id, exam_id, rpt_no, organ_admdvs, organ_lv,\n       fixmedins_code, fixmedins_name, address, marriage, prfs, postcode,\n       ward_code, app_doc_med_no, dis_code, see_doc_dt, symp_begin_dt,\n       symp_end_dt, main_symp, update_time\nFROM dwd_dp_apply_info"
+    },
+    "CHK_INFO": {
+      "kind": "view",
+      "columns": [
+        {
+          "name": "organ_code",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "system_id",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "ris_study_id",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "organ_admdvs",
+          "type": "VARCHAR(6)",
+          "nullable": true
+        },
+        {
+          "name": "organ_lv",
+          "type": "VARCHAR(6)",
+          "nullable": true
+        },
+        {
+          "name": "fixmedins_code",
+          "type": "VARCHAR(12)",
+          "nullable": true
+        },
+        {
+          "name": "fixmedins_name",
+          "type": "VARCHAR(80)",
+          "nullable": true
+        },
+        {
+          "name": "exam_part",
+          "type": "VARCHAR(128)",
+          "nullable": true
+        },
+        {
+          "name": "chk_method",
+          "type": "VARCHAR(16)",
+          "nullable": true
+        },
+        {
+          "name": "chk_name",
+          "type": "VARCHAR(128)",
+          "nullable": true
+        },
+        {
+          "name": "dev_code",
+          "type": "VARCHAR(128)",
+          "nullable": true
+        },
+        {
+          "name": "reg_doc_med_no",
+          "type": "VARCHAR(40)",
+          "nullable": true
+        },
+        {
+          "name": "chk_doc_med_no",
+          "type": "VARCHAR(40)",
+          "nullable": true
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "nullable": true
+        }
+      ],
+      "primary_key": [],
+      "unique": [],
+      "foreign_keys": [],
+      "sqlite_ddl": "CREATE VIEW CHK_INFO AS\nSELECT organ_code, system_id, ris_study_id, organ_admdvs, organ_lv,\n       fixmedins_code, fixmedins_name, exam_part, chk_method, chk_name,\n       dev_code, reg_doc_med_no, chk_doc_med_no, update_time\nFROM dwd_dp_study_info"
+    },
+    "REGISTRATION_INFO": {
+      "kind": "view",
+      "columns": [
+        {
+          "name": "organ_code",
+          "type": "VARCHAR(18)",
+          "nullable": true
+        },
+        {
+          "name": "organ_name",
+          "type": "VARCHAR(80)",
+          "nullable": true
+        },
+        {
+          "name": "organ_admdvs",
+          "type": "VARCHAR(6)",
+          "nullable": true
+        },
+        {
+          "name": "organ_lv",
+          "type": "VARCHAR(6)",
+          "nullable": true
+        },
+        {
+          "name": "fix_organ_code",
+          "type": "VARCHAR(12)",
+          "nullable": true
+        },
+        {
+          "name": "fix_organ_name",
+          "type": "VARCHAR(80)",
+          "nullable": true
+        },
+        {
+          "name": "data_source",
+          "type": "VARCHAR(16)",
+          "nullable": true
+        },
+        {
+          "name": "reg_id",
+          "type": "VARCHAR(32)",
+          "nullable": true
+        },
+        {
+          "name": "reg_type",
+          "type": "VARCHAR(32)",
+          "nullable": true
+        },
+        {
+          "name": "mdtrt_sn",
+          "type": "VARCHAR(100)",
+          "nullable": true
+        },
+        {
+          "name": "mdtrt_id",
+          "type": "VARCHAR(30)",
+          "nullable": true
+        },
+        {
+          "name": "op_em_mark",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "visit_date",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "back_mark",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "empi",
+          "type": "VARCHAR(32)",
+          "nullable": true
+        },
+        {
+          "name": "psn_no",
+          "type": "VARCHAR(64)",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(1000)",
+          "nullable": true
+        },
+        {
+          "name": "cardtype",
+          "type": "VARCHAR(2)",
+          "nullable": true
+        },
+        {
+          "name": "cardno",
+          "type": "VARCHAR(24)",
+          "nullable": true
+        },
+        {
+          "name": "reg_date",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "reg_doc_med_no",
+          "type": "VARCHAR(64)",
+          "nullable": true
+        },
+        {
+          "name": "reg_dept_code",
+          "type": "VARCHAR(64)",
+          "nullable": true
+        },
+        {
+          "name": "reg_dept_name",
+          "type": "VARCHAR(128)",
+          "nullable": true
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "disable_flag",
+          "type": "INT",
+          "nullable": true
+        }
+      ],
+      "primary_key": [],
+      "unique": [],
+      "foreign_keys": [],
+      "sqlite_ddl": "CREATE VIEW REGISTRATION_INFO AS\nSELECT organ_code, organ_name, organ_admdvs, organ_lv, fix_organ_code, fix_organ_name,\n       data_source, reg_id, reg_type, mdtrt_sn, mdtrt_id, op_em_mark, visit_date, back_mark,\n       empi, psn_no, name, cardtype, cardno, reg_date, reg_doc_med_no, reg_dept_code,\n       reg_dept_name, update_time, disable_flag\nFROM ods_dp_registration_info"
+    },
+    "RPT_INFO": {
+      "kind": "view",
+      "columns": [
+        {
+          "name": "organ_code",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "system_id",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "ris_study_id",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "result_id",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "organ_admdvs",
+          "type": "VARCHAR(6)",
+          "nullable": true
+        },
+        {
+          "name": "organ_lv",
+          "type": "VARCHAR(6)",
+          "nullable": true
+        },
+        {
+          "name": "fixmedins_code",
+          "type": "VARCHAR(12)",
+          "nullable": true
+        },
+        {
+          "name": "fixmedins_name",
+          "type": "VARCHAR(80)",
+          "nullable": true
+        },
+        {
+          "name": "rpt_doc_med_no",
+          "type": "VARCHAR(40)",
+          "nullable": true
+        },
+        {
+          "name": "rv_doc_med_no",
+          "type": "VARCHAR(40)",
+          "nullable": true
+        },
+        {
+          "name": "rv2_dt",
+          "type": "DATETIME",
+          "nullable": true
+        },
+        {
+          "name": "rv2_idcard",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "rv2_name",
+          "type": "VARCHAR(512)",
+          "nullable": true
+        },
+        {
+          "name": "rv2_doc_med_no",
+          "type": "VARCHAR(40)",
+          "nullable": true
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME",
+          "nullable": true
+        }
+      ],
+      "primary_key": [],
+      "unique": [],
+      "foreign_keys": [],
+      "sqlite_ddl": "CREATE VIEW RPT_INFO AS\nSELECT organ_code, system_id, ris_study_id, result_id, organ_admdvs, organ_lv,\n       fixmedins_code, fixmedins_name, rpt_doc_med_no, rv_doc_med_no,\n       rv2_dt, rv2_idcard, rv2_name, rv2_doc_med_no, update_time\nFROM dwd_dp_report_info"
+    },
+    "SETL_INFO": {
+      "kind": "view",
+      "columns": [
+        {
+          "name": "organ_code",
+          "type": "VARCHAR(256)",
+          "nullable": true
+        },
+        {
+          "name": "fixmedins_code",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "system_id",
+          "type": "VARCHAR(256)",
+          "nullable": true
+        },
+        {
+          "name": "rpt_no",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "med_pay_flag",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "setl_hos_id",
+          "type": "VARCHAR(256)",
+          "nullable": true
+        },
+        {
+          "name": "setl_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "med_list_codg",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "feedetl_sn",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "invoice_no",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "mdtrt_sn",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "mdtrt_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "psn_no",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "update_time",
+          "type": "",
+          "nullable": true
+        }
+      ],
+      "primary_key": [],
+      "unique": [],
+      "foreign_keys": [],
+      "sqlite_ddl": "CREATE VIEW SETL_INFO AS\nSELECT h.organ_code, h.fix_organ_code AS fixmedins_code, h.data_source AS system_id,\n       d.rpt_no, h.med_pay_flag, h.setl_hos_id, h.setl_med_id AS setl_id,\n       d.med_list_code AS med_list_codg, d.feedetl_sn, h.invoice_no,\n       h.visit_number AS mdtrt_sn, h.visit_id AS mdtrt_id, h.psn_no,\n       max(h.update_time, d.update_time) AS update_time\nFROM ods_dp_settlement_info_duplicate h\nJOIN ods_dp_settlement_detail_duplicate d USING (organ_code, data_source, setl_hos_id)"
+    },
+    "SETL_REFD_INFO": {
+      "kind": "view",
+      "columns": [
+        {
+          "name": "organ_code",
+          "type": "VARCHAR(256)",
+          "nullable": true
+        },
+        {
+          "name": "fixmedins_code",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "system_id",
+          "type": "VARCHAR(256)",
+          "nullable": true
+        },
+        {
+          "name": "setl_hos_id",
+          "type": "VARCHAR(256)",
+          "nullable": true
+        },
+        {
+          "name": "init_setl_hos_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "setl_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "init_setl_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "update_time",
+          "type": "DATETIME(3)",
+          "nullable": true
+        }
+      ],
+      "primary_key": [],
+      "unique": [],
+      "foreign_keys": [],
+      "sqlite_ddl": "CREATE VIEW SETL_REFD_INFO AS\nSELECT organ_code, fix_organ_code AS fixmedins_code, data_source AS system_id,\n       setl_hos_id, init_setl_hos_id, setl_id, init_setl_id, update_time\nFROM ods_dp_settlement_refund_duplicate"
+    }
+  },
+  "source_sha256": "5bd4354545962bc2adff3343c0d80803aabb6afda9b0303bc2f99907cb00d613"
+}

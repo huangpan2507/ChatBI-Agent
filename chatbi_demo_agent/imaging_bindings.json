@@ -1,0 +1,22 @@
+{
+  "Application": {
+    "table": "dwd_dp_apply_info", "key": "primary_key",
+    "fields": {"primary_key":"申请主键", "link_id":"检查键", "organ_code":"机构代码", "rpt_no":"requestNumber", "apply_dt":"申请时间", "app_dpt_name":"申请科室"}
+  },
+  "Study": {
+    "table": "dwd_dp_study_info", "key": "link_id",
+    "fields": {"link_id":"检查键", "organ_code":"机构代码", "organ_name":"检查机构名称", "chk_modality":"modality", "proj_name":"examName", "img_count":"imageTotal", "chk_dt":"检查时间"}
+  },
+  "Report": {
+    "table": "dwd_dp_report_info", "key": "primary_key",
+    "fields": {"primary_key":"报告主键", "link_id":"检查键", "organ_code":"机构代码", "rpt_dt":"报告时间", "rv_dt":"审核时间", "rv2_dt":"secondReviewTime"}
+  },
+  "Series": {
+    "table": "dwd_dp_series_info", "key": "primary_key",
+    "fields": {"primary_key":"序列主键", "link_id":"检查键", "organ_code":"机构代码", "image_count":"imageCount"}
+  },
+  "StoredImage": {
+    "table": "dwd_dp_oss_image_info", "key": "object_key",
+    "fields": {"object_key":"对象主键", "series_key":"序列键", "object_size":"objectBytes", "instance_num":"instanceIndex"}
+  }
+}

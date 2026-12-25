@@ -1,0 +1,13 @@
+@prefix i: <https://example.org/imaging/ontology/> .
+@prefix a: <https://example.org/imaging/audit/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# 本次冲退包含的检查。原单上的其他项目不沿这条关系推导。
+a:hasLine owl:inverseOf i:billedOn .
+a:affectsStudy owl:propertyChainAxiom
+    ( i:reversal a:hasLine i:forApplication i:requestsStudy ) .
+a:affectedBy owl:inverseOf a:affectsStudy .
+a:RefundedStudy owl:equivalentClass [
+    a owl:Restriction ; owl:onProperty a:affectedBy ; owl:someValuesFrom i:Refund
+] .

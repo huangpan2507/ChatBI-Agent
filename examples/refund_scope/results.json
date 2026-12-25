@@ -1,0 +1,436 @@
+{
+  "ambiguity": "候选路径 4 条，需确认结算角色和途经对象",
+  "paths": {
+    "Study": [
+      {
+        "nodes": [
+          "Refund",
+          "Settlement",
+          "FeeLine",
+          "Application",
+          "Study"
+        ],
+        "relations": [
+          "original",
+          "billedOn",
+          "forApplication",
+          "requestsStudy"
+        ]
+      },
+      {
+        "nodes": [
+          "Refund",
+          "Settlement",
+          "Visit",
+          "Application",
+          "Study"
+        ],
+        "relations": [
+          "original",
+          "settlesVisit",
+          "inVisit",
+          "requestsStudy"
+        ]
+      },
+      {
+        "nodes": [
+          "Refund",
+          "Settlement",
+          "FeeLine",
+          "Application",
+          "Study"
+        ],
+        "relations": [
+          "reversal",
+          "billedOn",
+          "forApplication",
+          "requestsStudy"
+        ]
+      },
+      {
+        "nodes": [
+          "Refund",
+          "Settlement",
+          "Visit",
+          "Application",
+          "Study"
+        ],
+        "relations": [
+          "reversal",
+          "settlesVisit",
+          "inVisit",
+          "requestsStudy"
+        ]
+      }
+    ],
+    "Report": [
+      {
+        "nodes": [
+          "Refund",
+          "Settlement",
+          "FeeLine",
+          "Application",
+          "Study",
+          "Report"
+        ],
+        "relations": [
+          "original",
+          "billedOn",
+          "forApplication",
+          "requestsStudy",
+          "reportsStudy"
+        ]
+      },
+      {
+        "nodes": [
+          "Refund",
+          "Settlement",
+          "Visit",
+          "Application",
+          "Study",
+          "Report"
+        ],
+        "relations": [
+          "original",
+          "settlesVisit",
+          "inVisit",
+          "requestsStudy",
+          "reportsStudy"
+        ]
+      },
+      {
+        "nodes": [
+          "Refund",
+          "Settlement",
+          "FeeLine",
+          "Application",
+          "Study",
+          "Report"
+        ],
+        "relations": [
+          "reversal",
+          "billedOn",
+          "forApplication",
+          "requestsStudy",
+          "reportsStudy"
+        ]
+      },
+      {
+        "nodes": [
+          "Refund",
+          "Settlement",
+          "Visit",
+          "Application",
+          "Study",
+          "Report"
+        ],
+        "relations": [
+          "reversal",
+          "settlesVisit",
+          "inVisit",
+          "requestsStudy",
+          "reportsStudy"
+        ]
+      }
+    ],
+    "Series": [
+      {
+        "nodes": [
+          "Refund",
+          "Settlement",
+          "FeeLine",
+          "Application",
+          "Study",
+          "Series"
+        ],
+        "relations": [
+          "original",
+          "billedOn",
+          "forApplication",
+          "requestsStudy",
+          "seriesOf"
+        ]
+      },
+      {
+        "nodes": [
+          "Refund",
+          "Settlement",
+          "Visit",
+          "Application",
+          "Study",
+          "Series"
+        ],
+        "relations": [
+          "original",
+          "settlesVisit",
+          "inVisit",
+          "requestsStudy",
+          "seriesOf"
+        ]
+      },
+      {
+        "nodes": [
+          "Refund",
+          "Settlement",
+          "FeeLine",
+          "Application",
+          "Study",
+          "Series"
+        ],
+        "relations": [
+          "reversal",
+          "billedOn",
+          "forApplication",
+          "requestsStudy",
+          "seriesOf"
+        ]
+      },
+      {
+        "nodes": [
+          "Refund",
+          "Settlement",
+          "Visit",
+          "Application",
+          "Study",
+          "Series"
+        ],
+        "relations": [
+          "reversal",
+          "settlesVisit",
+          "inVisit",
+          "requestsStudy",
+          "seriesOf"
+        ]
+      }
+    ],
+    "StoredImage": [
+      {
+        "nodes": [
+          "Refund",
+          "Settlement",
+          "FeeLine",
+          "Application",
+          "Study",
+          "Series",
+          "StoredImage"
+        ],
+        "relations": [
+          "original",
+          "billedOn",
+          "forApplication",
+          "requestsStudy",
+          "seriesOf",
+          "storedIn"
+        ]
+      },
+      {
+        "nodes": [
+          "Refund",
+          "Settlement",
+          "Visit",
+          "Application",
+          "Study",
+          "Series",
+          "StoredImage"
+        ],
+        "relations": [
+          "original",
+          "settlesVisit",
+          "inVisit",
+          "requestsStudy",
+          "seriesOf",
+          "storedIn"
+        ]
+      },
+      {
+        "nodes": [
+          "Refund",
+          "Settlement",
+          "FeeLine",
+          "Application",
+          "Study",
+          "Series",
+          "StoredImage"
+        ],
+        "relations": [
+          "reversal",
+          "billedOn",
+          "forApplication",
+          "requestsStudy",
+          "seriesOf",
+          "storedIn"
+        ]
+      },
+      {
+        "nodes": [
+          "Refund",
+          "Settlement",
+          "Visit",
+          "Application",
+          "Study",
+          "Series",
+          "StoredImage"
+        ],
+        "relations": [
+          "reversal",
+          "settlesVisit",
+          "inVisit",
+          "requestsStudy",
+          "seriesOf",
+          "storedIn"
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "current": {
+      "Study": {
+        "raw": 23,
+        "refunds": 21,
+        "studies": 21,
+        "targets": 21,
+        "pairs": 21
+      },
+      "Report": {
+        "raw": 23,
+        "refunds": 21,
+        "studies": 21,
+        "targets": 21,
+        "pairs": 21
+      },
+      "Series": {
+        "raw": 48,
+        "refunds": 21,
+        "studies": 21,
+        "targets": 42,
+        "pairs": 42
+      },
+      "StoredImage": {
+        "raw": 706,
+        "refunds": 21,
+        "studies": 21,
+        "targets": 435,
+        "pairs": 435
+      }
+    },
+    "original": {
+      "Study": {
+        "raw": 47,
+        "refunds": 21,
+        "studies": 33,
+        "targets": 33,
+        "pairs": 33
+      },
+      "Report": {
+        "raw": 47,
+        "refunds": 21,
+        "studies": 33,
+        "targets": 33,
+        "pairs": 33
+      },
+      "Series": {
+        "raw": 120,
+        "refunds": 21,
+        "studies": 33,
+        "targets": 78,
+        "pairs": 78
+      },
+      "StoredImage": {
+        "raw": 2830,
+        "refunds": 21,
+        "studies": 33,
+        "targets": 1497,
+        "pairs": 1497
+      }
+    },
+    "visit": {
+      "Study": {
+        "raw": 33,
+        "refunds": 21,
+        "studies": 33,
+        "targets": 33,
+        "pairs": 33
+      },
+      "Report": {
+        "raw": 33,
+        "refunds": 21,
+        "studies": 33,
+        "targets": 33,
+        "pairs": 33
+      },
+      "Series": {
+        "raw": 78,
+        "refunds": 21,
+        "studies": 33,
+        "targets": 78,
+        "pairs": 78
+      },
+      "StoredImage": {
+        "raw": 1497,
+        "refunds": 21,
+        "studies": 33,
+        "targets": 1497,
+        "pairs": 1497
+      }
+    }
+  },
+  "case": {
+    "current": {
+      "DR右髋关节正侧位": 2
+    },
+    "original": {
+      "DR右髋关节正侧位": 2,
+      "颅脑CT平扫": 83
+    },
+    "visit": {
+      "DR右髋关节正侧位": 2,
+      "颅脑CT平扫": 83
+    }
+  },
+  "review": {
+    "current": {
+      "count": 21,
+      "example": [
+        "review(R12320411467389527W_2026061061000101, S0b05c8a072117035255c45abf41d592c)"
+      ]
+    },
+    "original": {
+      "count": 33,
+      "example": [
+        "review(R12320411467389527W_2026061061000101, S0b05c8a072117035255c45abf41d592c)",
+        "review(R12320411467389527W_2026061061000101, S711a791372addb0afbe6a650f364bbe5)"
+      ]
+    },
+    "visit": {
+      "count": 33,
+      "example": [
+        "review(R12320411467389527W_2026061061000101, S0b05c8a072117035255c45abf41d592c)",
+        "review(R12320411467389527W_2026061061000101, S711a791372addb0afbe6a650f364bbe5)"
+      ]
+    }
+  },
+  "manual_catalog": {
+    "same_sql": 12,
+    "relations": [
+      "billedOn",
+      "forApplication",
+      "inVisit",
+      "original",
+      "reportsStudy",
+      "requestsStudy",
+      "reversal",
+      "seriesOf",
+      "settlesVisit",
+      "storedIn"
+    ]
+  },
+  "rename": {
+    "study_rows": 21,
+    "object_query_error": "no such column: StoredImage.storedIn_key",
+    "mapping_error": "StoredImage 缺少 storedIn_key，多出 series_key"
+  },
+  "comparisons": 12,
+  "status": {
+    "ok": 24
+  }
+}

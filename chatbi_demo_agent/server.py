@@ -23,6 +23,7 @@ from pydantic import BaseModel
 
 from .config import DemoAgentConfig
 from .workflow import DemoAgentWorkflow
+from data_agent.evidence import View
 
 _HERE = Path(__file__).resolve().parent
 _STATIC_DIR = _HERE / "static"
@@ -37,6 +38,7 @@ _INTERNAL_ORIGINS = [
     "https://0.0.0.0:8080",
     "http://127.0.0.1:8080",
     "http://localhost:8080",
+    "http://localhost:9001",
 ]
 
 
@@ -87,6 +89,8 @@ def _rewrite_urls_deep(obj: Any, public_base: str) -> Any:
 class ChatRequest(BaseModel):
     request: str
     read_only: bool = False
+    explore: bool = False
+    evidence_view: View | None = None
 
 
 app = FastAPI(title="ChatBI Demo Agent", description="Web shell for the Superset MCP demo agent")
@@ -104,6 +108,7 @@ def _root_exception(exc: BaseException) -> BaseException:
 async def health() -> dict[str, Any]:
     return {
         "status": "ok",
+        "live_imaging": bool(os.getenv("DATA_AGENT_DATABASE")),
         "superset_public_base_url": _public_base_url() or None,
     }
 
@@ -121,12 +126,19 @@ async def chat(payload: ChatRequest) -> JSONResponse:
         # a user error. Surface it clearly instead of a 500 stack trace.
         return JSONResponse(status_code=500, content={"error": f"配置错误: {exc}"})
 
-    if payload.read_only:
+    if payload.explore and payload.evidence_view:
+        return JSONResponse(status_code=400, content={"error": "探索和证据回放不能同时使用"})
+    if payload.read_only or payload.explore or payload.evidence_view:
         config = replace(config, read_only=True)
 
     workflow = DemoAgentWorkflow(config)
     try:
-        result = await workflow.run(request_text)
+        if payload.evidence_view:
+            result = await workflow.run(request_text, evidence_view=payload.evidence_view)
+        elif payload.explore:
+            result = await workflow.run(request_text, explore=True)
+        else:
+            result = await workflow.run(request_text)
     except Exception as exc:  # noqa: BLE001 - demo: never leak a raw 500 to the UI
         root = _root_exception(exc)
         logger.exception("chat request failed: %s", root)

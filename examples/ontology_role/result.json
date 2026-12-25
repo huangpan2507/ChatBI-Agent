@@ -1,0 +1,101 @@
+{
+  "ontology_reads": [],
+  "matches_previous": true,
+  "combinations": {
+    "matched": 512,
+    "queued": 9,
+    "not_queued": 503
+  },
+  "graph": {
+    "nodes": 10308,
+    "edges": 10623,
+    "report_ids": [
+      "BG202606101002782"
+    ],
+    "source_ids": [
+      "emr",
+      "yb"
+    ],
+    "graph_facts": {
+      "pair": "matched(F1012, F1002)",
+      "direct": "lineStudy(F1012, DR)",
+      "via_old": "lineStudy(F1002, DR)"
+    },
+    "same_steps_and_proof": true,
+    "queued": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true
+    ]
+  },
+  "mapping": {
+    "correct": {
+      "foreign_key": {
+        "table": "FeeLine",
+        "column": "reversesLine_key",
+        "predicate": "reversesLine",
+        "references": [
+          "FeeLine",
+          "key"
+        ]
+      },
+      "edge": {
+        "source": "FeeLine:12320411467389527W_HIS1_3204220260610150001012",
+        "target": "FeeLine:12320411467389527W_HIS1_3204220260610150001002",
+        "type": "reversesLine",
+        "metadata": {
+          "source": "imaging",
+          "table": "FeeLine"
+        }
+      },
+      "graph_valid": true,
+      "dangling": false,
+      "allows_fee_to_fee": true,
+      "shape_target": "FeeLine"
+    },
+    "changed": {
+      "foreign_key": {
+        "table": "FeeLine",
+        "column": "reversesLine_key",
+        "predicate": "reversesLine",
+        "references": [
+          "Settlement",
+          "key"
+        ]
+      },
+      "edge": {
+        "source": "FeeLine:12320411467389527W_HIS1_3204220260610150001012",
+        "target": "Settlement:12320411467389527W_HIS1_3204220260610150001002",
+        "type": "reversesLine",
+        "metadata": {
+          "source": "imaging",
+          "table": "FeeLine"
+        }
+      },
+      "graph_valid": false,
+      "dangling": true,
+      "allows_fee_to_fee": false,
+      "shape_target": "Settlement"
+    }
+  },
+  "wrong_original": {
+    "wrong_serial": "3204220260610150001022",
+    "structural_check": true,
+    "business_errors": [
+      "R02"
+    ],
+    "sql_rows_before": 1,
+    "sql_rows_after": 0,
+    "injected": "matched(F1012, F1022)",
+    "remaining_paths": [
+      "R1"
+    ],
+    "queued": true
+  }
+}

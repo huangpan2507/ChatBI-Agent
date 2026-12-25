@@ -1,0 +1,82 @@
+{
+  "tables": 5,
+  "fields": 27,
+  "relations": 4,
+  "same_physical_metadata": true,
+  "original_sql": "WITH study_counts AS (SELECT s.organ_code AS organ_code, s.link_id AS link_id, s.chk_modality AS modality FROM dwd_dp_study_info AS s), series_counts AS (SELECT se.organ_code AS organ_code, se.link_id AS link_id, COUNT(se.primary_key) AS series_count FROM dwd_dp_series_info AS se GROUP BY se.organ_code, se.link_id) SELECT sc.modality AS modality, COUNT(sc.link_id) AS check_count, COALESCE(SUM(COALESCE(sec.series_count, 0)), 0) AS series_count, ROUND(CAST(COALESCE(SUM(COALESCE(sec.series_count, 0)), 0) AS REAL) / NULLIF(COUNT(sc.link_id), 0), 2) AS avg_series_per_check FROM study_counts AS sc LEFT JOIN series_counts AS sec ON sc.organ_code = sec.organ_code AND sc.link_id = sec.link_id GROUP BY sc.modality",
+  "original_rows": [
+    {
+      "modality": "CT",
+      "check_count": 57,
+      "series_count": 171,
+      "avg_series_per_check": 3.0
+    },
+    {
+      "modality": "DR",
+      "check_count": 56,
+      "series_count": 98,
+      "avg_series_per_check": 1.75
+    },
+    {
+      "modality": "MR",
+      "check_count": 30,
+      "series_count": 90,
+      "avg_series_per_check": 3.0
+    },
+    {
+      "modality": "US",
+      "check_count": 28,
+      "series_count": 28,
+      "avg_series_per_check": 1.0
+    }
+  ],
+  "checks": {
+    "plain": {
+      "original_without_declaration": {
+        "rejected": "多实体查询必须在本体中连通，并声明路径上的全部关系"
+      },
+      "same_sql_with_declaration": "WITH \"study_counts\" AS (SELECT \"s\".\"organ_code\" AS \"organ_code\", \"s\".\"link_id\" AS \"link_id\", \"s\".\"chk_modality\" AS \"modality\" FROM \"dwd_dp_study_info\" AS \"s\"), \"series_counts\" AS (SELECT \"se\".\"organ_code\" AS \"organ_code\", \"se\".\"link_id\" AS \"link_id\", COUNT(\"se\".\"primary_key\") AS \"series_count\" FROM \"dwd_dp_series_info\" AS \"se\" GROUP BY \"se\".\"organ_code\", \"se\".\"link_id\") SELECT \"sc\".\"modality\" AS \"modality\", COUNT(\"sc\".\"link_id\") AS \"check_count\", COALESCE(SUM(COALESCE(\"sec\".\"series_count\", 0)), 0) AS \"series_count\", ROUND(CAST(COALESCE(SUM(COALESCE(\"sec\".\"series_count\", 0)), 0) AS REAL) / NULLIF(COUNT(\"sc\".\"link_id\"), 0), 2) AS \"avg_series_per_check\" FROM \"study_counts\" AS \"sc\" LEFT JOIN \"series_counts\" AS \"sec\" ON \"sc\".\"organ_code\" = \"sec\".\"organ_code\" AND \"sc\".\"link_id\" = \"sec\".\"link_id\" GROUP BY \"sc\".\"modality\"",
+      "missing_key": {
+        "rejected": "dwd_dp_series_info 与 dwd_dp_study_info 的等值连接不符合声明的关系或缺键"
+      },
+      "wrong_grain": "SELECT \"s\".\"chk_modality\" AS \"modality\", COUNT(\"s\".\"link_id\") AS \"checks\", COUNT(\"r\".\"primary_key\") AS \"series_count\", ROUND(1.0 * COUNT(\"r\".\"primary_key\") / COUNT(\"s\".\"link_id\"), 2) AS \"avg_series\" FROM \"dwd_dp_study_info\" AS \"s\" LEFT JOIN \"dwd_dp_series_info\" AS \"r\" ON \"r\".\"link_id\" = \"s\".\"link_id\" AND \"r\".\"organ_code\" = \"s\".\"organ_code\" GROUP BY \"s\".\"chk_modality\" ORDER BY \"modality\""
+    },
+    "owl": {
+      "original_without_declaration": {
+        "rejected": "多实体查询必须在本体中连通，并声明路径上的全部关系"
+      },
+      "same_sql_with_declaration": "WITH \"study_counts\" AS (SELECT \"s\".\"organ_code\" AS \"organ_code\", \"s\".\"link_id\" AS \"link_id\", \"s\".\"chk_modality\" AS \"modality\" FROM \"dwd_dp_study_info\" AS \"s\"), \"series_counts\" AS (SELECT \"se\".\"organ_code\" AS \"organ_code\", \"se\".\"link_id\" AS \"link_id\", COUNT(\"se\".\"primary_key\") AS \"series_count\" FROM \"dwd_dp_series_info\" AS \"se\" GROUP BY \"se\".\"organ_code\", \"se\".\"link_id\") SELECT \"sc\".\"modality\" AS \"modality\", COUNT(\"sc\".\"link_id\") AS \"check_count\", COALESCE(SUM(COALESCE(\"sec\".\"series_count\", 0)), 0) AS \"series_count\", ROUND(CAST(COALESCE(SUM(COALESCE(\"sec\".\"series_count\", 0)), 0) AS REAL) / NULLIF(COUNT(\"sc\".\"link_id\"), 0), 2) AS \"avg_series_per_check\" FROM \"study_counts\" AS \"sc\" LEFT JOIN \"series_counts\" AS \"sec\" ON \"sc\".\"organ_code\" = \"sec\".\"organ_code\" AND \"sc\".\"link_id\" = \"sec\".\"link_id\" GROUP BY \"sc\".\"modality\"",
+      "missing_key": {
+        "rejected": "dwd_dp_series_info 与 dwd_dp_study_info 的等值连接不符合声明的关系或缺键"
+      },
+      "wrong_grain": "SELECT \"s\".\"chk_modality\" AS \"modality\", COUNT(\"s\".\"link_id\") AS \"checks\", COUNT(\"r\".\"primary_key\") AS \"series_count\", ROUND(1.0 * COUNT(\"r\".\"primary_key\") / COUNT(\"s\".\"link_id\"), 2) AS \"avg_series\" FROM \"dwd_dp_study_info\" AS \"s\" LEFT JOIN \"dwd_dp_series_info\" AS \"r\" ON \"r\".\"link_id\" = \"s\".\"link_id\" AND \"r\".\"organ_code\" = \"s\".\"organ_code\" GROUP BY \"s\".\"chk_modality\" ORDER BY \"modality\""
+    }
+  },
+  "wrong_sql": "SELECT s.chk_modality AS modality, COUNT(s.link_id) AS checks,\n       COUNT(r.primary_key) AS series_count,\n       ROUND(1.0 * COUNT(r.primary_key) / COUNT(s.link_id), 2) AS avg_series\nFROM dwd_dp_study_info s LEFT JOIN dwd_dp_series_info r\nON r.link_id = s.link_id AND r.organ_code = s.organ_code\nGROUP BY s.chk_modality ORDER BY s.chk_modality",
+  "wrong_rows": [
+    {
+      "modality": "CT",
+      "checks": 171,
+      "series_count": 171,
+      "avg_series": 1.0
+    },
+    {
+      "modality": "DR",
+      "checks": 98,
+      "series_count": 98,
+      "avg_series": 1.0
+    },
+    {
+      "modality": "MR",
+      "checks": 90,
+      "series_count": 90,
+      "avg_series": 1.0
+    },
+    {
+      "modality": "US",
+      "checks": 28,
+      "series_count": 28,
+      "avg_series": 1.0
+    }
+  ]
+}

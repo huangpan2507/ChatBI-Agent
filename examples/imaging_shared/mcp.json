@@ -1,0 +1,2249 @@
+{
+  "discovery": {
+    "mode": "gateway",
+    "tools/list": [
+      "call_tool",
+      "get_instance_info",
+      "health_check",
+      "search_tools"
+    ],
+    "search_tools": [
+      {},
+      {
+        "query": "dataset sql chart dashboard"
+      }
+    ],
+    "available": [
+      "add_chart_to_existing_dashboard",
+      "call_tool",
+      "create_dataset",
+      "create_virtual_dataset",
+      "duplicate_dashboard",
+      "execute_sql",
+      "find_users",
+      "generate_bug_report",
+      "generate_chart",
+      "generate_dashboard",
+      "generate_explore_link",
+      "get_annotation_layer_info",
+      "get_chart_data",
+      "get_chart_info",
+      "get_chart_preview",
+      "get_chart_sql",
+      "get_chart_type_schema",
+      "get_dashboard_datasets",
+      "get_dashboard_info",
+      "get_dashboard_layout",
+      "get_database_info",
+      "get_dataset_info",
+      "get_instance_info",
+      "get_layer_annotation_info",
+      "get_query_info",
+      "get_report_info",
+      "get_rls_filter_info",
+      "get_saved_query_info",
+      "get_schema",
+      "get_tag_info",
+      "health_check",
+      "list_annotation_layers",
+      "list_charts",
+      "list_dashboards",
+      "list_databases",
+      "list_datasets",
+      "list_layer_annotations",
+      "list_queries",
+      "list_reports",
+      "list_rls_filters",
+      "list_saved_queries",
+      "list_tags",
+      "manage_native_filters",
+      "open_sql_lab_with_context",
+      "query_dataset",
+      "remove_chart_from_dashboard",
+      "save_sql_query",
+      "search_tools",
+      "update_chart",
+      "update_chart_preview",
+      "update_dashboard"
+    ]
+  },
+  "Visit": {
+    "input": {
+      "database_id": 2,
+      "sql": "SELECT key, visitNumber FROM (\nSELECT organ_code || '_' || mdtrt_sn AS key, organ_code || '_' || empi AS forPatient_key,\n       mdtrt_sn AS visitNumber, reg_id AS registrationNumber, reg_dept_name AS department,\n       back_mark AS cancelled\nFROM REGISTRATION_INFO\n) AS mapped WHERE key='12320411467389527W_20260610100278' ORDER BY key",
+      "limit": 101,
+      "schema": "main"
+    },
+    "output": {
+      "success": true,
+      "rows": [
+        {
+          "key": "12320411467389527W_20260610100278",
+          "visitNumber": "20260610100278"
+        }
+      ],
+      "columns": [
+        {
+          "name": "key",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "visitNumber",
+          "type": "object",
+          "is_nullable": null
+        }
+      ],
+      "row_count": 1,
+      "affected_rows": null,
+      "execution_time": 0.06005096435546875,
+      "error": null,
+      "error_type": null,
+      "statements": [
+        {
+          "original_sql": "SELECT\n  key,\n  visitNumber\nFROM (\n  SELECT\n    organ_code || '_' || mdtrt_sn AS key,\n    organ_code || '_' || empi AS forPatient_key,\n    mdtrt_sn AS visitNumber,\n    reg_id AS registrationNumber,\n    reg_dept_name AS department,\n    back_mark AS cancelled\n  FROM REGISTRATION_INFO\n) AS mapped\nWHERE\n  key = '12320411467389527W_20260610100278'\nORDER BY\n  key",
+          "executed_sql": "SELECT\n  key,\n  visitNumber\nFROM (\n  SELECT\n    organ_code || '_' || mdtrt_sn AS key,\n    organ_code || '_' || empi AS forPatient_key,\n    mdtrt_sn AS visitNumber,\n    reg_id AS registrationNumber,\n    reg_dept_name AS department,\n    back_mark AS cancelled\n  FROM REGISTRATION_INFO\n) AS mapped\nWHERE\n  key = '12320411467389527W_20260610100278'\nORDER BY\n  key\nLIMIT 101",
+          "row_count": 1,
+          "execution_time_ms": 5.399465560913086,
+          "data": {
+            "rows": [
+              {
+                "key": "12320411467389527W_20260610100278",
+                "visitNumber": "20260610100278"
+              }
+            ],
+            "columns": [
+              {
+                "name": "key",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "visitNumber",
+                "type": "object",
+                "is_nullable": null
+              }
+            ]
+          }
+        }
+      ],
+      "multi_statement_warning": null,
+      "template_warning": null
+    },
+    "tool": "execute_sql"
+  },
+  "Settlement": {
+    "input": {
+      "database_id": 2,
+      "sql": "SELECT * FROM (\nSELECT organ_code || '_' || data_source || '_' || setl_hos_id AS key,\n       organ_code || '_' || visit_number AS settlesVisit_key,\n       setl_hos_id AS localNumber, data_source AS billingSystem, refd_setl_flag AS reversalFlag,\n       med_pay_flag AS insured, CAST(round(medfee_sumamt * 100) AS INTEGER) AS totalFen,\n       detail_num AS lineCount, rcd_dt AS recordedAt\nFROM ods_dp_settlement_info_duplicate\n) AS mapped WHERE settlesVisit_key='12320411467389527W_20260610100278' ORDER BY key",
+      "limit": 101,
+      "schema": "main"
+    },
+    "output": {
+      "success": true,
+      "rows": [
+        {
+          "key": "12320411467389527W_HIS1_2026061061000100",
+          "settlesVisit_key": "12320411467389527W_20260610100278",
+          "localNumber": "2026061061000100",
+          "billingSystem": "HIS1",
+          "reversalFlag": 0,
+          "insured": 1,
+          "totalFen": 27000,
+          "lineCount": 3,
+          "recordedAt": "2026-06-10 13:24:50.000"
+        },
+        {
+          "key": "12320411467389527W_HIS1_2026061061000101",
+          "settlesVisit_key": "12320411467389527W_20260610100278",
+          "localNumber": "2026061061000101",
+          "billingSystem": "HIS1",
+          "reversalFlag": 1,
+          "insured": 1,
+          "totalFen": -8000,
+          "lineCount": 1,
+          "recordedAt": "2026-06-10 13:29:50.000"
+        },
+        {
+          "key": "12320411467389527W_HIS1_2026061061000102",
+          "settlesVisit_key": "12320411467389527W_20260610100278",
+          "localNumber": "2026061061000102",
+          "billingSystem": "HIS1",
+          "reversalFlag": 0,
+          "insured": 1,
+          "totalFen": 8000,
+          "lineCount": 1,
+          "recordedAt": "2026-06-10 13:34:50.000"
+        }
+      ],
+      "columns": [
+        {
+          "name": "key",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "settlesVisit_key",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "localNumber",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "billingSystem",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "reversalFlag",
+          "type": "int64",
+          "is_nullable": null
+        },
+        {
+          "name": "insured",
+          "type": "int64",
+          "is_nullable": null
+        },
+        {
+          "name": "totalFen",
+          "type": "int64",
+          "is_nullable": null
+        },
+        {
+          "name": "lineCount",
+          "type": "int64",
+          "is_nullable": null
+        },
+        {
+          "name": "recordedAt",
+          "type": "object",
+          "is_nullable": null
+        }
+      ],
+      "row_count": 3,
+      "affected_rows": null,
+      "execution_time": 0.04220771789550781,
+      "error": null,
+      "error_type": null,
+      "statements": [
+        {
+          "original_sql": "SELECT\n  *\nFROM (\n  SELECT\n    organ_code || '_' || data_source || '_' || setl_hos_id AS key,\n    organ_code || '_' || visit_number AS settlesVisit_key,\n    setl_hos_id AS localNumber,\n    data_source AS billingSystem,\n    refd_setl_flag AS reversalFlag,\n    med_pay_flag AS insured,\n    CAST(ROUND(medfee_sumamt * 100) AS INTEGER) AS totalFen,\n    detail_num AS lineCount,\n    rcd_dt AS recordedAt\n  FROM ods_dp_settlement_info_duplicate\n) AS mapped\nWHERE\n  settlesVisit_key = '12320411467389527W_20260610100278'\nORDER BY\n  key",
+          "executed_sql": "SELECT\n  *\nFROM (\n  SELECT\n    organ_code || '_' || data_source || '_' || setl_hos_id AS key,\n    organ_code || '_' || visit_number AS settlesVisit_key,\n    setl_hos_id AS localNumber,\n    data_source AS billingSystem,\n    refd_setl_flag AS reversalFlag,\n    med_pay_flag AS insured,\n    CAST(ROUND(medfee_sumamt * 100) AS INTEGER) AS totalFen,\n    detail_num AS lineCount,\n    rcd_dt AS recordedAt\n  FROM ods_dp_settlement_info_duplicate\n) AS mapped\nWHERE\n  settlesVisit_key = '12320411467389527W_20260610100278'\nORDER BY\n  key\nLIMIT 101",
+          "row_count": 3,
+          "execution_time_ms": 1.6963481903076172,
+          "data": {
+            "rows": [
+              {
+                "key": "12320411467389527W_HIS1_2026061061000100",
+                "settlesVisit_key": "12320411467389527W_20260610100278",
+                "localNumber": "2026061061000100",
+                "billingSystem": "HIS1",
+                "reversalFlag": 0,
+                "insured": 1,
+                "totalFen": 27000,
+                "lineCount": 3,
+                "recordedAt": "2026-06-10 13:24:50.000"
+              },
+              {
+                "key": "12320411467389527W_HIS1_2026061061000101",
+                "settlesVisit_key": "12320411467389527W_20260610100278",
+                "localNumber": "2026061061000101",
+                "billingSystem": "HIS1",
+                "reversalFlag": 1,
+                "insured": 1,
+                "totalFen": -8000,
+                "lineCount": 1,
+                "recordedAt": "2026-06-10 13:29:50.000"
+              },
+              {
+                "key": "12320411467389527W_HIS1_2026061061000102",
+                "settlesVisit_key": "12320411467389527W_20260610100278",
+                "localNumber": "2026061061000102",
+                "billingSystem": "HIS1",
+                "reversalFlag": 0,
+                "insured": 1,
+                "totalFen": 8000,
+                "lineCount": 1,
+                "recordedAt": "2026-06-10 13:34:50.000"
+              }
+            ],
+            "columns": [
+              {
+                "name": "key",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "settlesVisit_key",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "localNumber",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "billingSystem",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "reversalFlag",
+                "type": "int64",
+                "is_nullable": null
+              },
+              {
+                "name": "insured",
+                "type": "int64",
+                "is_nullable": null
+              },
+              {
+                "name": "totalFen",
+                "type": "int64",
+                "is_nullable": null
+              },
+              {
+                "name": "lineCount",
+                "type": "int64",
+                "is_nullable": null
+              },
+              {
+                "name": "recordedAt",
+                "type": "object",
+                "is_nullable": null
+              }
+            ]
+          }
+        }
+      ],
+      "multi_statement_warning": null,
+      "template_warning": null
+    },
+    "tool": "execute_sql"
+  },
+  "Refund": {
+    "input": {
+      "database_id": 2,
+      "sql": "SELECT * FROM (\nSELECT 'R' || organ_code || '_' || setl_hos_id AS key,\n       organ_code || '_' || system_id || '_' || setl_hos_id AS reversal_key,\n       organ_code || '_' || system_id || '_' || init_setl_hos_id AS original_key\nFROM SETL_REFD_INFO\n) AS mapped WHERE reversal_key IN ('12320411467389527W_HIS1_2026061061000100','12320411467389527W_HIS1_2026061061000101','12320411467389527W_HIS1_2026061061000102') ORDER BY key",
+      "limit": 101,
+      "schema": "main"
+    },
+    "output": {
+      "success": true,
+      "rows": [
+        {
+          "key": "R12320411467389527W_2026061061000101",
+          "reversal_key": "12320411467389527W_HIS1_2026061061000101",
+          "original_key": "12320411467389527W_HIS1_2026061061000100"
+        }
+      ],
+      "columns": [
+        {
+          "name": "key",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "reversal_key",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "original_key",
+          "type": "object",
+          "is_nullable": null
+        }
+      ],
+      "row_count": 1,
+      "affected_rows": null,
+      "execution_time": 0.03511667251586914,
+      "error": null,
+      "error_type": null,
+      "statements": [
+        {
+          "original_sql": "SELECT\n  *\nFROM (\n  SELECT\n    'R' || organ_code || '_' || setl_hos_id AS key,\n    organ_code || '_' || system_id || '_' || setl_hos_id AS reversal_key,\n    organ_code || '_' || system_id || '_' || init_setl_hos_id AS original_key\n  FROM SETL_REFD_INFO\n) AS mapped\nWHERE\n  reversal_key IN (\n    '12320411467389527W_HIS1_2026061061000100',\n    '12320411467389527W_HIS1_2026061061000101',\n    '12320411467389527W_HIS1_2026061061000102'\n  )\nORDER BY\n  key",
+          "executed_sql": "SELECT\n  *\nFROM (\n  SELECT\n    'R' || organ_code || '_' || setl_hos_id AS key,\n    organ_code || '_' || system_id || '_' || setl_hos_id AS reversal_key,\n    organ_code || '_' || system_id || '_' || init_setl_hos_id AS original_key\n  FROM SETL_REFD_INFO\n) AS mapped\nWHERE\n  reversal_key IN (\n    '12320411467389527W_HIS1_2026061061000100',\n    '12320411467389527W_HIS1_2026061061000101',\n    '12320411467389527W_HIS1_2026061061000102'\n  )\nORDER BY\n  key\nLIMIT 101",
+          "row_count": 1,
+          "execution_time_ms": 2.4018287658691406,
+          "data": {
+            "rows": [
+              {
+                "key": "R12320411467389527W_2026061061000101",
+                "reversal_key": "12320411467389527W_HIS1_2026061061000101",
+                "original_key": "12320411467389527W_HIS1_2026061061000100"
+              }
+            ],
+            "columns": [
+              {
+                "name": "key",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "reversal_key",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "original_key",
+                "type": "object",
+                "is_nullable": null
+              }
+            ]
+          }
+        }
+      ],
+      "multi_statement_warning": null,
+      "template_warning": null
+    },
+    "tool": "execute_sql"
+  },
+  "FeeLine": {
+    "input": {
+      "database_id": 2,
+      "sql": "SELECT * FROM (\nSELECT d.organ_code || '_' || d.data_source || '_' || d.feedetl_sn AS key,\n       d.organ_code || '_' || d.data_source || '_' || d.setl_hos_id AS billedOn_key,\n       a.primary_key AS forApplication_key,\n       d.organ_code || '_' || d.data_source || '_' || d.init_feedetl_sn AS reversesLine_key,\n       d.feedetl_sn AS feeSerial, d.hilist_name AS feeItem, d.cnt AS quantity,\n       CAST(round(d.pric * 100) AS INTEGER) AS priceFen,\n       CAST(round(d.det_item_fee_sumamt * 100) AS INTEGER) AS lineFen\nFROM ods_dp_settlement_detail_duplicate d\nLEFT JOIN dwd_dp_apply_info a USING (organ_code, rpt_no)\n) AS mapped WHERE billedOn_key IN ('12320411467389527W_HIS1_2026061061000100','12320411467389527W_HIS1_2026061061000101','12320411467389527W_HIS1_2026061061000102') ORDER BY key",
+      "limit": 101,
+      "schema": "main"
+    },
+    "output": {
+      "success": true,
+      "rows": [
+        {
+          "key": "12320411467389527W_HIS1_3204220260610150001000",
+          "billedOn_key": "12320411467389527W_HIS1_2026061061000100",
+          "forApplication_key": "40ac806e76f9161650a528bf0eb0aa5a",
+          "reversesLine_key": null,
+          "feeSerial": "3204220260610150001000",
+          "feeItem": "计算机体层成像(CT)平扫",
+          "quantity": 1,
+          "priceFen": 19000,
+          "lineFen": 19000
+        },
+        {
+          "key": "12320411467389527W_HIS1_3204220260610150001001",
+          "billedOn_key": "12320411467389527W_HIS1_2026061061000100",
+          "forApplication_key": "40ac806e76f9161650a528bf0eb0aa5a",
+          "reversesLine_key": null,
+          "feeSerial": "3204220260610150001001",
+          "feeItem": "螺旋CT超层",
+          "quantity": 20,
+          "priceFen": 0,
+          "lineFen": 0
+        },
+        {
+          "key": "12320411467389527W_HIS1_3204220260610150001002",
+          "billedOn_key": "12320411467389527W_HIS1_2026061061000100",
+          "forApplication_key": "6b67f1c105266c558aeae55c67efac18",
+          "reversesLine_key": null,
+          "feeSerial": "3204220260610150001002",
+          "feeItem": "X线摄影成像",
+          "quantity": 2,
+          "priceFen": 4000,
+          "lineFen": 8000
+        },
+        {
+          "key": "12320411467389527W_HIS1_3204220260610150001012",
+          "billedOn_key": "12320411467389527W_HIS1_2026061061000101",
+          "forApplication_key": "6b67f1c105266c558aeae55c67efac18",
+          "reversesLine_key": "12320411467389527W_HIS1_3204220260610150001002",
+          "feeSerial": "3204220260610150001012",
+          "feeItem": "X线摄影成像",
+          "quantity": -2,
+          "priceFen": 4000,
+          "lineFen": -8000
+        },
+        {
+          "key": "12320411467389527W_HIS1_3204220260610150001022",
+          "billedOn_key": "12320411467389527W_HIS1_2026061061000102",
+          "forApplication_key": "6b67f1c105266c558aeae55c67efac18",
+          "reversesLine_key": null,
+          "feeSerial": "3204220260610150001022",
+          "feeItem": "X线摄影成像",
+          "quantity": 2,
+          "priceFen": 4000,
+          "lineFen": 8000
+        }
+      ],
+      "columns": [
+        {
+          "name": "key",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "billedOn_key",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "forApplication_key",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "reversesLine_key",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "feeSerial",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "feeItem",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "quantity",
+          "type": "int64",
+          "is_nullable": null
+        },
+        {
+          "name": "priceFen",
+          "type": "int64",
+          "is_nullable": null
+        },
+        {
+          "name": "lineFen",
+          "type": "int64",
+          "is_nullable": null
+        }
+      ],
+      "row_count": 5,
+      "affected_rows": null,
+      "execution_time": 0.04479408264160156,
+      "error": null,
+      "error_type": null,
+      "statements": [
+        {
+          "original_sql": "SELECT\n  *\nFROM (\n  SELECT\n    d.organ_code || '_' || d.data_source || '_' || d.feedetl_sn AS key,\n    d.organ_code || '_' || d.data_source || '_' || d.setl_hos_id AS billedOn_key,\n    a.primary_key AS forApplication_key,\n    d.organ_code || '_' || d.data_source || '_' || d.init_feedetl_sn AS reversesLine_key,\n    d.feedetl_sn AS feeSerial,\n    d.hilist_name AS feeItem,\n    d.cnt AS quantity,\n    CAST(ROUND(d.pric * 100) AS INTEGER) AS priceFen,\n    CAST(ROUND(d.det_item_fee_sumamt * 100) AS INTEGER) AS lineFen\n  FROM ods_dp_settlement_detail_duplicate AS d\n  LEFT JOIN dwd_dp_apply_info AS a\n    USING (organ_code, rpt_no)\n) AS mapped\nWHERE\n  billedOn_key IN (\n    '12320411467389527W_HIS1_2026061061000100',\n    '12320411467389527W_HIS1_2026061061000101',\n    '12320411467389527W_HIS1_2026061061000102'\n  )\nORDER BY\n  key",
+          "executed_sql": "SELECT\n  *\nFROM (\n  SELECT\n    d.organ_code || '_' || d.data_source || '_' || d.feedetl_sn AS key,\n    d.organ_code || '_' || d.data_source || '_' || d.setl_hos_id AS billedOn_key,\n    a.primary_key AS forApplication_key,\n    d.organ_code || '_' || d.data_source || '_' || d.init_feedetl_sn AS reversesLine_key,\n    d.feedetl_sn AS feeSerial,\n    d.hilist_name AS feeItem,\n    d.cnt AS quantity,\n    CAST(ROUND(d.pric * 100) AS INTEGER) AS priceFen,\n    CAST(ROUND(d.det_item_fee_sumamt * 100) AS INTEGER) AS lineFen\n  FROM ods_dp_settlement_detail_duplicate AS d\n  LEFT JOIN dwd_dp_apply_info AS a\n    USING (organ_code, rpt_no)\n) AS mapped\nWHERE\n  billedOn_key IN (\n    '12320411467389527W_HIS1_2026061061000100',\n    '12320411467389527W_HIS1_2026061061000101',\n    '12320411467389527W_HIS1_2026061061000102'\n  )\nORDER BY\n  key\nLIMIT 101",
+          "row_count": 5,
+          "execution_time_ms": 1.9612312316894531,
+          "data": {
+            "rows": [
+              {
+                "key": "12320411467389527W_HIS1_3204220260610150001000",
+                "billedOn_key": "12320411467389527W_HIS1_2026061061000100",
+                "forApplication_key": "40ac806e76f9161650a528bf0eb0aa5a",
+                "reversesLine_key": null,
+                "feeSerial": "3204220260610150001000",
+                "feeItem": "计算机体层成像(CT)平扫",
+                "quantity": 1,
+                "priceFen": 19000,
+                "lineFen": 19000
+              },
+              {
+                "key": "12320411467389527W_HIS1_3204220260610150001001",
+                "billedOn_key": "12320411467389527W_HIS1_2026061061000100",
+                "forApplication_key": "40ac806e76f9161650a528bf0eb0aa5a",
+                "reversesLine_key": null,
+                "feeSerial": "3204220260610150001001",
+                "feeItem": "螺旋CT超层",
+                "quantity": 20,
+                "priceFen": 0,
+                "lineFen": 0
+              },
+              {
+                "key": "12320411467389527W_HIS1_3204220260610150001002",
+                "billedOn_key": "12320411467389527W_HIS1_2026061061000100",
+                "forApplication_key": "6b67f1c105266c558aeae55c67efac18",
+                "reversesLine_key": null,
+                "feeSerial": "3204220260610150001002",
+                "feeItem": "X线摄影成像",
+                "quantity": 2,
+                "priceFen": 4000,
+                "lineFen": 8000
+              },
+              {
+                "key": "12320411467389527W_HIS1_3204220260610150001012",
+                "billedOn_key": "12320411467389527W_HIS1_2026061061000101",
+                "forApplication_key": "6b67f1c105266c558aeae55c67efac18",
+                "reversesLine_key": "12320411467389527W_HIS1_3204220260610150001002",
+                "feeSerial": "3204220260610150001012",
+                "feeItem": "X线摄影成像",
+                "quantity": -2,
+                "priceFen": 4000,
+                "lineFen": -8000
+              },
+              {
+                "key": "12320411467389527W_HIS1_3204220260610150001022",
+                "billedOn_key": "12320411467389527W_HIS1_2026061061000102",
+                "forApplication_key": "6b67f1c105266c558aeae55c67efac18",
+                "reversesLine_key": null,
+                "feeSerial": "3204220260610150001022",
+                "feeItem": "X线摄影成像",
+                "quantity": 2,
+                "priceFen": 4000,
+                "lineFen": 8000
+              }
+            ],
+            "columns": [
+              {
+                "name": "key",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "billedOn_key",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "forApplication_key",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "reversesLine_key",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "feeSerial",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "feeItem",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "quantity",
+                "type": "int64",
+                "is_nullable": null
+              },
+              {
+                "name": "priceFen",
+                "type": "int64",
+                "is_nullable": null
+              },
+              {
+                "name": "lineFen",
+                "type": "int64",
+                "is_nullable": null
+              }
+            ]
+          }
+        }
+      ],
+      "multi_statement_warning": null,
+      "template_warning": null
+    },
+    "tool": "execute_sql"
+  },
+  "Application": {
+    "input": {
+      "database_id": 2,
+      "sql": "SELECT key, inVisit_key, requestsStudy_key, requestNumber, applicationId FROM (\nSELECT primary_key AS key, organ_code || '_' || visit_number AS inVisit_key,\n       link_id AS requestsStudy_key, rpt_no AS requestNumber, exam_id AS applicationId,\n       app_doc_med_no AS applyingDoctorCode\nFROM dwd_dp_apply_info\n) AS mapped WHERE inVisit_key='12320411467389527W_20260610100278' ORDER BY key",
+      "limit": 101,
+      "schema": "main"
+    },
+    "output": {
+      "success": true,
+      "rows": [
+        {
+          "key": "40ac806e76f9161650a528bf0eb0aa5a",
+          "inVisit_key": "12320411467389527W_20260610100278",
+          "requestsStudy_key": "711a791372addb0afbe6a650f364bbe5",
+          "requestNumber": "jz26061000101",
+          "applicationId": "SQ202606101002781"
+        },
+        {
+          "key": "6b67f1c105266c558aeae55c67efac18",
+          "inVisit_key": "12320411467389527W_20260610100278",
+          "requestsStudy_key": "0b05c8a072117035255c45abf41d592c",
+          "requestNumber": "jz26061000102",
+          "applicationId": "SQ202606101002782"
+        }
+      ],
+      "columns": [
+        {
+          "name": "key",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "inVisit_key",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "requestsStudy_key",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "requestNumber",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "applicationId",
+          "type": "object",
+          "is_nullable": null
+        }
+      ],
+      "row_count": 2,
+      "affected_rows": null,
+      "execution_time": 0.03525876998901367,
+      "error": null,
+      "error_type": null,
+      "statements": [
+        {
+          "original_sql": "SELECT\n  key,\n  inVisit_key,\n  requestsStudy_key,\n  requestNumber,\n  applicationId\nFROM (\n  SELECT\n    primary_key AS key,\n    organ_code || '_' || visit_number AS inVisit_key,\n    link_id AS requestsStudy_key,\n    rpt_no AS requestNumber,\n    exam_id AS applicationId,\n    app_doc_med_no AS applyingDoctorCode\n  FROM dwd_dp_apply_info\n) AS mapped\nWHERE\n  inVisit_key = '12320411467389527W_20260610100278'\nORDER BY\n  key",
+          "executed_sql": "SELECT\n  key,\n  inVisit_key,\n  requestsStudy_key,\n  requestNumber,\n  applicationId\nFROM (\n  SELECT\n    primary_key AS key,\n    organ_code || '_' || visit_number AS inVisit_key,\n    link_id AS requestsStudy_key,\n    rpt_no AS requestNumber,\n    exam_id AS applicationId,\n    app_doc_med_no AS applyingDoctorCode\n  FROM dwd_dp_apply_info\n) AS mapped\nWHERE\n  inVisit_key = '12320411467389527W_20260610100278'\nORDER BY\n  key\nLIMIT 101",
+          "row_count": 2,
+          "execution_time_ms": 1.5950202941894531,
+          "data": {
+            "rows": [
+              {
+                "key": "40ac806e76f9161650a528bf0eb0aa5a",
+                "inVisit_key": "12320411467389527W_20260610100278",
+                "requestsStudy_key": "711a791372addb0afbe6a650f364bbe5",
+                "requestNumber": "jz26061000101",
+                "applicationId": "SQ202606101002781"
+              },
+              {
+                "key": "6b67f1c105266c558aeae55c67efac18",
+                "inVisit_key": "12320411467389527W_20260610100278",
+                "requestsStudy_key": "0b05c8a072117035255c45abf41d592c",
+                "requestNumber": "jz26061000102",
+                "applicationId": "SQ202606101002782"
+              }
+            ],
+            "columns": [
+              {
+                "name": "key",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "inVisit_key",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "requestsStudy_key",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "requestNumber",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "applicationId",
+                "type": "object",
+                "is_nullable": null
+              }
+            ]
+          }
+        }
+      ],
+      "multi_statement_warning": null,
+      "template_warning": null
+    },
+    "tool": "execute_sql"
+  },
+  "Study": {
+    "input": {
+      "database_id": 2,
+      "sql": "SELECT * FROM (\nSELECT link_id AS key, system_id AS imagingSystem, ris_study_id AS risNumber,\n       chk_modality AS modality, proj_name AS examName, exam_part AS examPartCode,\n       dev_code AS deviceCode, CAST(img_count AS INTEGER) AS imageTotal\nFROM dwd_dp_study_info\n) AS mapped WHERE key IN ('0b05c8a072117035255c45abf41d592c','711a791372addb0afbe6a650f364bbe5') ORDER BY key",
+      "limit": 101,
+      "schema": "main"
+    },
+    "output": {
+      "success": true,
+      "rows": [
+        {
+          "key": "0b05c8a072117035255c45abf41d592c",
+          "imagingSystem": "pacs1",
+          "risNumber": "36170010",
+          "modality": "DR",
+          "examName": "DR右髋关节正侧位",
+          "examPartCode": "BQ00ZZZZA",
+          "deviceCode": "CZ02DR01",
+          "imageTotal": 2
+        },
+        {
+          "key": "711a791372addb0afbe6a650f364bbe5",
+          "imagingSystem": "PACS4",
+          "risNumber": "36170010",
+          "modality": "CT",
+          "examName": "颅脑CT平扫",
+          "examPartCode": "B020ZYZZZ",
+          "deviceCode": "CZ02CT01",
+          "imageTotal": 83
+        }
+      ],
+      "columns": [
+        {
+          "name": "key",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "imagingSystem",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "risNumber",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "modality",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "examName",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "examPartCode",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "deviceCode",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "imageTotal",
+          "type": "int64",
+          "is_nullable": null
+        }
+      ],
+      "row_count": 2,
+      "affected_rows": null,
+      "execution_time": 0.03794693946838379,
+      "error": null,
+      "error_type": null,
+      "statements": [
+        {
+          "original_sql": "SELECT\n  *\nFROM (\n  SELECT\n    link_id AS key,\n    system_id AS imagingSystem,\n    ris_study_id AS risNumber,\n    chk_modality AS modality,\n    proj_name AS examName,\n    exam_part AS examPartCode,\n    dev_code AS deviceCode,\n    CAST(img_count AS INTEGER) AS imageTotal\n  FROM dwd_dp_study_info\n) AS mapped\nWHERE\n  key IN ('0b05c8a072117035255c45abf41d592c', '711a791372addb0afbe6a650f364bbe5')\nORDER BY\n  key",
+          "executed_sql": "SELECT\n  *\nFROM (\n  SELECT\n    link_id AS key,\n    system_id AS imagingSystem,\n    ris_study_id AS risNumber,\n    chk_modality AS modality,\n    proj_name AS examName,\n    exam_part AS examPartCode,\n    dev_code AS deviceCode,\n    CAST(img_count AS INTEGER) AS imageTotal\n  FROM dwd_dp_study_info\n) AS mapped\nWHERE\n  key IN ('0b05c8a072117035255c45abf41d592c', '711a791372addb0afbe6a650f364bbe5')\nORDER BY\n  key\nLIMIT 101",
+          "row_count": 2,
+          "execution_time_ms": 2.025127410888672,
+          "data": {
+            "rows": [
+              {
+                "key": "0b05c8a072117035255c45abf41d592c",
+                "imagingSystem": "pacs1",
+                "risNumber": "36170010",
+                "modality": "DR",
+                "examName": "DR右髋关节正侧位",
+                "examPartCode": "BQ00ZZZZA",
+                "deviceCode": "CZ02DR01",
+                "imageTotal": 2
+              },
+              {
+                "key": "711a791372addb0afbe6a650f364bbe5",
+                "imagingSystem": "PACS4",
+                "risNumber": "36170010",
+                "modality": "CT",
+                "examName": "颅脑CT平扫",
+                "examPartCode": "B020ZYZZZ",
+                "deviceCode": "CZ02CT01",
+                "imageTotal": 83
+              }
+            ],
+            "columns": [
+              {
+                "name": "key",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "imagingSystem",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "risNumber",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "modality",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "examName",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "examPartCode",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "deviceCode",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "imageTotal",
+                "type": "int64",
+                "is_nullable": null
+              }
+            ]
+          }
+        }
+      ],
+      "multi_statement_warning": null,
+      "template_warning": null
+    },
+    "tool": "execute_sql"
+  },
+  "Report": {
+    "input": {
+      "database_id": 2,
+      "sql": "SELECT key, reportsStudy_key, resultId, reportStatus FROM (\nSELECT primary_key AS key, link_id AS reportsStudy_key, result_id AS resultId,\n       rpt_doc_med_no AS reportingDoctorCode, rpt_status AS reportStatus,\n       rv2_dt AS secondReviewTime, if_critical AS criticalFlag\nFROM dwd_dp_report_info\n) AS mapped WHERE reportsStudy_key IN ('0b05c8a072117035255c45abf41d592c','711a791372addb0afbe6a650f364bbe5') ORDER BY key",
+      "limit": 101,
+      "schema": "main"
+    },
+    "output": {
+      "success": true,
+      "rows": [
+        {
+          "key": "db01babd5687d4afdabd267d0719d45e",
+          "reportsStudy_key": "0b05c8a072117035255c45abf41d592c",
+          "resultId": "BG202606101002782",
+          "reportStatus": "4"
+        },
+        {
+          "key": "de2d24b042f4918805ebb9f4adb7efb9",
+          "reportsStudy_key": "711a791372addb0afbe6a650f364bbe5",
+          "resultId": "BG202606101002781",
+          "reportStatus": "4"
+        }
+      ],
+      "columns": [
+        {
+          "name": "key",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "reportsStudy_key",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "resultId",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "reportStatus",
+          "type": "object",
+          "is_nullable": null
+        }
+      ],
+      "row_count": 2,
+      "affected_rows": null,
+      "execution_time": 0.03385663032531738,
+      "error": null,
+      "error_type": null,
+      "statements": [
+        {
+          "original_sql": "SELECT\n  key,\n  reportsStudy_key,\n  resultId,\n  reportStatus\nFROM (\n  SELECT\n    primary_key AS key,\n    link_id AS reportsStudy_key,\n    result_id AS resultId,\n    rpt_doc_med_no AS reportingDoctorCode,\n    rpt_status AS reportStatus,\n    rv2_dt AS secondReviewTime,\n    if_critical AS criticalFlag\n  FROM dwd_dp_report_info\n) AS mapped\nWHERE\n  reportsStudy_key IN ('0b05c8a072117035255c45abf41d592c', '711a791372addb0afbe6a650f364bbe5')\nORDER BY\n  key",
+          "executed_sql": "SELECT\n  key,\n  reportsStudy_key,\n  resultId,\n  reportStatus\nFROM (\n  SELECT\n    primary_key AS key,\n    link_id AS reportsStudy_key,\n    result_id AS resultId,\n    rpt_doc_med_no AS reportingDoctorCode,\n    rpt_status AS reportStatus,\n    rv2_dt AS secondReviewTime,\n    if_critical AS criticalFlag\n  FROM dwd_dp_report_info\n) AS mapped\nWHERE\n  reportsStudy_key IN ('0b05c8a072117035255c45abf41d592c', '711a791372addb0afbe6a650f364bbe5')\nORDER BY\n  key\nLIMIT 101",
+          "row_count": 2,
+          "execution_time_ms": 2.6636123657226562,
+          "data": {
+            "rows": [
+              {
+                "key": "db01babd5687d4afdabd267d0719d45e",
+                "reportsStudy_key": "0b05c8a072117035255c45abf41d592c",
+                "resultId": "BG202606101002782",
+                "reportStatus": "4"
+              },
+              {
+                "key": "de2d24b042f4918805ebb9f4adb7efb9",
+                "reportsStudy_key": "711a791372addb0afbe6a650f364bbe5",
+                "resultId": "BG202606101002781",
+                "reportStatus": "4"
+              }
+            ],
+            "columns": [
+              {
+                "name": "key",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "reportsStudy_key",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "resultId",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "reportStatus",
+                "type": "object",
+                "is_nullable": null
+              }
+            ]
+          }
+        }
+      ],
+      "multi_statement_warning": null,
+      "template_warning": null
+    },
+    "tool": "execute_sql"
+  },
+  "Series": {
+    "input": {
+      "database_id": 2,
+      "sql": "SELECT * FROM (\nSELECT primary_key AS key, link_id AS seriesOf_key, pacs_series_id AS seriesNumber,\n       CAST(image_count AS INTEGER) AS imageCount\nFROM dwd_dp_series_info\n) AS mapped WHERE seriesOf_key IN ('0b05c8a072117035255c45abf41d592c','711a791372addb0afbe6a650f364bbe5') ORDER BY key",
+      "limit": 101,
+      "schema": "main"
+    },
+    "output": {
+      "success": true,
+      "rows": [
+        {
+          "key": "1454c39c19e063dc9a95e5f89c65d6f2",
+          "seriesOf_key": "711a791372addb0afbe6a650f364bbe5",
+          "seriesNumber": "10021011",
+          "imageCount": 2
+        },
+        {
+          "key": "83eb3745ac008a87fc26cece7586f61e",
+          "seriesOf_key": "711a791372addb0afbe6a650f364bbe5",
+          "seriesNumber": "10021012",
+          "imageCount": 27
+        },
+        {
+          "key": "cf6d39234735157589befa23ada806ee",
+          "seriesOf_key": "0b05c8a072117035255c45abf41d592c",
+          "seriesNumber": "10021021",
+          "imageCount": 1
+        },
+        {
+          "key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "seriesOf_key": "711a791372addb0afbe6a650f364bbe5",
+          "seriesNumber": "10021013",
+          "imageCount": 54
+        },
+        {
+          "key": "f6b3da8b146b4115d41bf516708a95c4",
+          "seriesOf_key": "0b05c8a072117035255c45abf41d592c",
+          "seriesNumber": "10021022",
+          "imageCount": 1
+        }
+      ],
+      "columns": [
+        {
+          "name": "key",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "seriesOf_key",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "seriesNumber",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "imageCount",
+          "type": "int64",
+          "is_nullable": null
+        }
+      ],
+      "row_count": 5,
+      "affected_rows": null,
+      "execution_time": 0.03967714309692383,
+      "error": null,
+      "error_type": null,
+      "statements": [
+        {
+          "original_sql": "SELECT\n  *\nFROM (\n  SELECT\n    primary_key AS key,\n    link_id AS seriesOf_key,\n    pacs_series_id AS seriesNumber,\n    CAST(image_count AS INTEGER) AS imageCount\n  FROM dwd_dp_series_info\n) AS mapped\nWHERE\n  seriesOf_key IN ('0b05c8a072117035255c45abf41d592c', '711a791372addb0afbe6a650f364bbe5')\nORDER BY\n  key",
+          "executed_sql": "SELECT\n  *\nFROM (\n  SELECT\n    primary_key AS key,\n    link_id AS seriesOf_key,\n    pacs_series_id AS seriesNumber,\n    CAST(image_count AS INTEGER) AS imageCount\n  FROM dwd_dp_series_info\n) AS mapped\nWHERE\n  seriesOf_key IN ('0b05c8a072117035255c45abf41d592c', '711a791372addb0afbe6a650f364bbe5')\nORDER BY\n  key\nLIMIT 101",
+          "row_count": 5,
+          "execution_time_ms": 2.0263195037841797,
+          "data": {
+            "rows": [
+              {
+                "key": "1454c39c19e063dc9a95e5f89c65d6f2",
+                "seriesOf_key": "711a791372addb0afbe6a650f364bbe5",
+                "seriesNumber": "10021011",
+                "imageCount": 2
+              },
+              {
+                "key": "83eb3745ac008a87fc26cece7586f61e",
+                "seriesOf_key": "711a791372addb0afbe6a650f364bbe5",
+                "seriesNumber": "10021012",
+                "imageCount": 27
+              },
+              {
+                "key": "cf6d39234735157589befa23ada806ee",
+                "seriesOf_key": "0b05c8a072117035255c45abf41d592c",
+                "seriesNumber": "10021021",
+                "imageCount": 1
+              },
+              {
+                "key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "seriesOf_key": "711a791372addb0afbe6a650f364bbe5",
+                "seriesNumber": "10021013",
+                "imageCount": 54
+              },
+              {
+                "key": "f6b3da8b146b4115d41bf516708a95c4",
+                "seriesOf_key": "0b05c8a072117035255c45abf41d592c",
+                "seriesNumber": "10021022",
+                "imageCount": 1
+              }
+            ],
+            "columns": [
+              {
+                "name": "key",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "seriesOf_key",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "seriesNumber",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "imageCount",
+                "type": "int64",
+                "is_nullable": null
+              }
+            ]
+          }
+        }
+      ],
+      "multi_statement_warning": null,
+      "template_warning": null
+    },
+    "tool": "execute_sql"
+  },
+  "StoredImage": {
+    "input": {
+      "database_id": 2,
+      "sql": "SELECT * FROM (\nSELECT object_key AS key, series_key AS storedIn_key, instance_num AS instanceIndex,\n       object_size AS objectBytes\nFROM dwd_dp_oss_image_info\n) AS mapped WHERE storedIn_key IN ('1454c39c19e063dc9a95e5f89c65d6f2','83eb3745ac008a87fc26cece7586f61e','cf6d39234735157589befa23ada806ee','f456ba66a4b4b2dbbfcb0f43b25dfa11','f6b3da8b146b4115d41bf516708a95c4') ORDER BY key",
+      "limit": 101,
+      "schema": "main"
+    },
+    "output": {
+      "success": true,
+      "rows": [
+        {
+          "key": "02f2f67f5d3145fa2c2fd50c1f1e8491",
+          "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+          "instanceIndex": 22,
+          "objectBytes": 527890
+        },
+        {
+          "key": "0c3bce265ad634098f9eefbad98f5bae",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 47,
+          "objectBytes": 528072
+        },
+        {
+          "key": "12eff2759fd1dfdc4650cfc8cd308a68",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 43,
+          "objectBytes": 526808
+        },
+        {
+          "key": "142998829d1e1385ec82663970803257",
+          "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+          "instanceIndex": 15,
+          "objectBytes": 527078
+        },
+        {
+          "key": "18cf58906432084ae6275a5bd75d5baf",
+          "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+          "instanceIndex": 4,
+          "objectBytes": 527252
+        },
+        {
+          "key": "1a892de9e598dc305a0659996b9cf86a",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 2,
+          "objectBytes": 527784
+        },
+        {
+          "key": "1ad434da6d6c48dac24e143407be0c6d",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 51,
+          "objectBytes": 527486
+        },
+        {
+          "key": "1d15862854e3aa042754b47c913e9195",
+          "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+          "instanceIndex": 16,
+          "objectBytes": 528028
+        },
+        {
+          "key": "1f16b21cac2c1937e503ee07daf51f16",
+          "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+          "instanceIndex": 14,
+          "objectBytes": 527348
+        },
+        {
+          "key": "1f34f543bb823c7d0e6cd81785049278",
+          "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+          "instanceIndex": 5,
+          "objectBytes": 527942
+        },
+        {
+          "key": "1f48853707f89b75205db130004d09ae",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 39,
+          "objectBytes": 526952
+        },
+        {
+          "key": "20c43687fe1e46e9faa34c729467d041",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 34,
+          "objectBytes": 526844
+        },
+        {
+          "key": "2176ceda44ff0be69c1427f8f1ee1f79",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 20,
+          "objectBytes": 527632
+        },
+        {
+          "key": "220f2eaa2172cc901b3e20ae1639a54b",
+          "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+          "instanceIndex": 12,
+          "objectBytes": 526434
+        },
+        {
+          "key": "228324edd5987389cf0b94def632ec85",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 24,
+          "objectBytes": 527488
+        },
+        {
+          "key": "2a0b89ecaaab38f87dfc09ab237239fd",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 4,
+          "objectBytes": 527764
+        },
+        {
+          "key": "2a5995f86113cc63a27223a12f9bce2e",
+          "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+          "instanceIndex": 13,
+          "objectBytes": 528058
+        },
+        {
+          "key": "2b062ea65e9e51ed9082f199f33be19e",
+          "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+          "instanceIndex": 26,
+          "objectBytes": 527160
+        },
+        {
+          "key": "30e681d2b480f107226c5f46c2be1ebf",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 21,
+          "objectBytes": 527628
+        },
+        {
+          "key": "3f9ea162fff5734dfad63733decfa53e",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 44,
+          "objectBytes": 527058
+        },
+        {
+          "key": "433e3d1d12e3652fdf17273f131867b5",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 11,
+          "objectBytes": 526484
+        },
+        {
+          "key": "45ce6ecad0cffa931367dd15cfc605da",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 3,
+          "objectBytes": 527942
+        },
+        {
+          "key": "4876db1878b9c48d4a1f35e38b8ea17b",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 10,
+          "objectBytes": 528252
+        },
+        {
+          "key": "499dedace10335cd3d527a8c4a7708b5",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 38,
+          "objectBytes": 526744
+        },
+        {
+          "key": "4c580d5010d00618af87678db08561e8",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 12,
+          "objectBytes": 527146
+        },
+        {
+          "key": "5383c0daf90c73641d54d759a52c7cfa",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 27,
+          "objectBytes": 528268
+        },
+        {
+          "key": "5741b6dbc21903d05675013de0d33449",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 1,
+          "objectBytes": 526920
+        },
+        {
+          "key": "597f700ba2c2e510326fa7d7f61c0e0c",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 16,
+          "objectBytes": 528272
+        },
+        {
+          "key": "5c1de7a9946748356f7dafb37ed17ceb",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 30,
+          "objectBytes": 527308
+        },
+        {
+          "key": "5cd130c2654a65f2f8209272e0b31ce4",
+          "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+          "instanceIndex": 24,
+          "objectBytes": 527580
+        },
+        {
+          "key": "5ee56ccf2e737103ce1fb1282273d505",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 53,
+          "objectBytes": 526742
+        },
+        {
+          "key": "60acc62853438eb73dc6d45ac89f1f15",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 54,
+          "objectBytes": 528234
+        },
+        {
+          "key": "6148ca470b388510fd2c49de248ba625",
+          "storedIn_key": "f6b3da8b146b4115d41bf516708a95c4",
+          "instanceIndex": 1,
+          "objectBytes": 15003274
+        },
+        {
+          "key": "66484f23b9488265191b3cfa1fcc9e74",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 41,
+          "objectBytes": 527990
+        },
+        {
+          "key": "66ffb8df9b7d217ce90cd64cee915ad2",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 18,
+          "objectBytes": 527908
+        },
+        {
+          "key": "6c4d83586b35f9bb0ac34e04fa4303d2",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 28,
+          "objectBytes": 527656
+        },
+        {
+          "key": "6e761628a6c3eb47e5c46b8de6c0e7be",
+          "storedIn_key": "cf6d39234735157589befa23ada806ee",
+          "instanceIndex": 1,
+          "objectBytes": 15002998
+        },
+        {
+          "key": "7738e9c5f6b1736d55348adf491dd6ac",
+          "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+          "instanceIndex": 10,
+          "objectBytes": 526800
+        },
+        {
+          "key": "77e83ae0ae59bc4d1211942cdc1a97d0",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 23,
+          "objectBytes": 527868
+        },
+        {
+          "key": "7d9696d7e01402e19d327e54f170e20c",
+          "storedIn_key": "1454c39c19e063dc9a95e5f89c65d6f2",
+          "instanceIndex": 1,
+          "objectBytes": 527822
+        },
+        {
+          "key": "7f1445dbc40f81616c0d921d2276e4fb",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 50,
+          "objectBytes": 528108
+        },
+        {
+          "key": "83866027f4e083494efc1238f1cd7b55",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 40,
+          "objectBytes": 527646
+        },
+        {
+          "key": "8a385245072cdb8ef2aff386ac462ac4",
+          "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+          "instanceIndex": 27,
+          "objectBytes": 526342
+        },
+        {
+          "key": "8ed29a8c83a3351c4a2067900f9bcee4",
+          "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+          "instanceIndex": 1,
+          "objectBytes": 527372
+        },
+        {
+          "key": "91336d5ddf56f05f13ef93a359422195",
+          "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+          "instanceIndex": 6,
+          "objectBytes": 526746
+        },
+        {
+          "key": "9430bfc107a074def24badb78f3bb550",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 9,
+          "objectBytes": 527348
+        },
+        {
+          "key": "952dc73f2e8b17d15fcff877aea24275",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 36,
+          "objectBytes": 526640
+        },
+        {
+          "key": "9666aebb2b296d5fc780a06ba66d4ea8",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 7,
+          "objectBytes": 528070
+        },
+        {
+          "key": "9852972166e9204a99831baca5fdf647",
+          "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+          "instanceIndex": 7,
+          "objectBytes": 528132
+        },
+        {
+          "key": "9d1b77cb28af1c5a2ce964b926c0993e",
+          "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+          "instanceIndex": 23,
+          "objectBytes": 526388
+        },
+        {
+          "key": "9d29ab2f6aee83f092fbd5731cf96233",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 31,
+          "objectBytes": 527174
+        },
+        {
+          "key": "a32aa39ec94e47fa45286d3033120ee1",
+          "storedIn_key": "1454c39c19e063dc9a95e5f89c65d6f2",
+          "instanceIndex": 2,
+          "objectBytes": 527480
+        },
+        {
+          "key": "a519929843dfaf68fde40c83012b5fc7",
+          "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+          "instanceIndex": 17,
+          "objectBytes": 528052
+        },
+        {
+          "key": "aa9cb15cd173dd93a115a550865f9da1",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 46,
+          "objectBytes": 527676
+        },
+        {
+          "key": "b108dadbdfabc1f036bc4f026da27c58",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 29,
+          "objectBytes": 526662
+        },
+        {
+          "key": "b5a3fd37fde71560ffe587b80ea0b902",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 8,
+          "objectBytes": 526998
+        },
+        {
+          "key": "b65c10ffd1fee13aa495d763c7870a4d",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 48,
+          "objectBytes": 526438
+        },
+        {
+          "key": "ba28ab0cc006568809acb2b766c42bce",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 32,
+          "objectBytes": 526626
+        },
+        {
+          "key": "c24c74370c5780cda1f4c4f30668693e",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 33,
+          "objectBytes": 527950
+        },
+        {
+          "key": "c3cf903e44a5b526ac3443ab1974e35c",
+          "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+          "instanceIndex": 20,
+          "objectBytes": 527134
+        },
+        {
+          "key": "c52f19bdbdf1e387c1555beffd5e363f",
+          "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+          "instanceIndex": 25,
+          "objectBytes": 526638
+        },
+        {
+          "key": "c5a8ab03363ad753c2635bce0f6d69fd",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 35,
+          "objectBytes": 526976
+        },
+        {
+          "key": "c75e55011655adb6f8b1c8c2970af06a",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 14,
+          "objectBytes": 526672
+        },
+        {
+          "key": "c8fcad19c928e32436ccafbba8a96c6b",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 19,
+          "objectBytes": 527816
+        },
+        {
+          "key": "cb7b1d800adb1cc49281e22ae397e82d",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 22,
+          "objectBytes": 527518
+        },
+        {
+          "key": "cfbb8d2b3f3d6f9d1b72b863e8b50234",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 37,
+          "objectBytes": 526364
+        },
+        {
+          "key": "d3bffcd4ab335223b641aad8a84b6511",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 6,
+          "objectBytes": 527148
+        },
+        {
+          "key": "d43b7f60c6a20ace585d30a9f8ef824c",
+          "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+          "instanceIndex": 11,
+          "objectBytes": 526914
+        },
+        {
+          "key": "d51800c876929fd4a80ed3b0283334d1",
+          "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+          "instanceIndex": 21,
+          "objectBytes": 528232
+        },
+        {
+          "key": "d977aed73cf4d7bf08e2a61ac490cfbb",
+          "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+          "instanceIndex": 8,
+          "objectBytes": 527470
+        },
+        {
+          "key": "da8b58b84c2657c33c89c24b566b3ec8",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 26,
+          "objectBytes": 527470
+        },
+        {
+          "key": "dbcd5b0f4ddc74bd6db6ad8a141b106b",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 17,
+          "objectBytes": 527472
+        },
+        {
+          "key": "e17cf3606033db86666d0763fa48d5cd",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 13,
+          "objectBytes": 528240
+        },
+        {
+          "key": "e53549579e1375f926521564a4cb1cb8",
+          "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+          "instanceIndex": 19,
+          "objectBytes": 528318
+        },
+        {
+          "key": "e5e95bba8e2cbcee7c4de3b1fdbe50fb",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 15,
+          "objectBytes": 527662
+        },
+        {
+          "key": "e7ed873d30e677828cc8314c5862ba44",
+          "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+          "instanceIndex": 9,
+          "objectBytes": 527240
+        },
+        {
+          "key": "e85bbee79c4813be2c2a2bb1f3003130",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 52,
+          "objectBytes": 527830
+        },
+        {
+          "key": "e864f4fb2308dd89c65703da86c51179",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 25,
+          "objectBytes": 527998
+        },
+        {
+          "key": "e8b9bd8f9b93160e8aa30cc3e395e21c",
+          "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+          "instanceIndex": 18,
+          "objectBytes": 526918
+        },
+        {
+          "key": "e92f782df97ff5d1417a4e54ac816594",
+          "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+          "instanceIndex": 2,
+          "objectBytes": 527126
+        },
+        {
+          "key": "e986dbe8a0581c9583930c8712ed4338",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 42,
+          "objectBytes": 526416
+        },
+        {
+          "key": "ea9bb7f0b0e13271c2ba9b826fdcba0c",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 49,
+          "objectBytes": 527592
+        },
+        {
+          "key": "f59364fd5166c56bfaa4555a49ebe65a",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 5,
+          "objectBytes": 526712
+        },
+        {
+          "key": "fbdee7e5336897e6c3158473436db25f",
+          "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+          "instanceIndex": 45,
+          "objectBytes": 526544
+        },
+        {
+          "key": "fc365b368e24c2a3318846d02991fb79",
+          "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+          "instanceIndex": 3,
+          "objectBytes": 526592
+        }
+      ],
+      "columns": [
+        {
+          "name": "key",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "storedIn_key",
+          "type": "object",
+          "is_nullable": null
+        },
+        {
+          "name": "instanceIndex",
+          "type": "int64",
+          "is_nullable": null
+        },
+        {
+          "name": "objectBytes",
+          "type": "int64",
+          "is_nullable": null
+        }
+      ],
+      "row_count": 85,
+      "affected_rows": null,
+      "execution_time": 0.03756880760192871,
+      "error": null,
+      "error_type": null,
+      "statements": [
+        {
+          "original_sql": "SELECT\n  *\nFROM (\n  SELECT\n    object_key AS key,\n    series_key AS storedIn_key,\n    instance_num AS instanceIndex,\n    object_size AS objectBytes\n  FROM dwd_dp_oss_image_info\n) AS mapped\nWHERE\n  storedIn_key IN (\n    '1454c39c19e063dc9a95e5f89c65d6f2',\n    '83eb3745ac008a87fc26cece7586f61e',\n    'cf6d39234735157589befa23ada806ee',\n    'f456ba66a4b4b2dbbfcb0f43b25dfa11',\n    'f6b3da8b146b4115d41bf516708a95c4'\n  )\nORDER BY\n  key",
+          "executed_sql": "SELECT\n  *\nFROM (\n  SELECT\n    object_key AS key,\n    series_key AS storedIn_key,\n    instance_num AS instanceIndex,\n    object_size AS objectBytes\n  FROM dwd_dp_oss_image_info\n) AS mapped\nWHERE\n  storedIn_key IN (\n    '1454c39c19e063dc9a95e5f89c65d6f2',\n    '83eb3745ac008a87fc26cece7586f61e',\n    'cf6d39234735157589befa23ada806ee',\n    'f456ba66a4b4b2dbbfcb0f43b25dfa11',\n    'f6b3da8b146b4115d41bf516708a95c4'\n  )\nORDER BY\n  key\nLIMIT 101",
+          "row_count": 85,
+          "execution_time_ms": 1.5749931335449219,
+          "data": {
+            "rows": [
+              {
+                "key": "02f2f67f5d3145fa2c2fd50c1f1e8491",
+                "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+                "instanceIndex": 22,
+                "objectBytes": 527890
+              },
+              {
+                "key": "0c3bce265ad634098f9eefbad98f5bae",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 47,
+                "objectBytes": 528072
+              },
+              {
+                "key": "12eff2759fd1dfdc4650cfc8cd308a68",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 43,
+                "objectBytes": 526808
+              },
+              {
+                "key": "142998829d1e1385ec82663970803257",
+                "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+                "instanceIndex": 15,
+                "objectBytes": 527078
+              },
+              {
+                "key": "18cf58906432084ae6275a5bd75d5baf",
+                "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+                "instanceIndex": 4,
+                "objectBytes": 527252
+              },
+              {
+                "key": "1a892de9e598dc305a0659996b9cf86a",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 2,
+                "objectBytes": 527784
+              },
+              {
+                "key": "1ad434da6d6c48dac24e143407be0c6d",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 51,
+                "objectBytes": 527486
+              },
+              {
+                "key": "1d15862854e3aa042754b47c913e9195",
+                "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+                "instanceIndex": 16,
+                "objectBytes": 528028
+              },
+              {
+                "key": "1f16b21cac2c1937e503ee07daf51f16",
+                "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+                "instanceIndex": 14,
+                "objectBytes": 527348
+              },
+              {
+                "key": "1f34f543bb823c7d0e6cd81785049278",
+                "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+                "instanceIndex": 5,
+                "objectBytes": 527942
+              },
+              {
+                "key": "1f48853707f89b75205db130004d09ae",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 39,
+                "objectBytes": 526952
+              },
+              {
+                "key": "20c43687fe1e46e9faa34c729467d041",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 34,
+                "objectBytes": 526844
+              },
+              {
+                "key": "2176ceda44ff0be69c1427f8f1ee1f79",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 20,
+                "objectBytes": 527632
+              },
+              {
+                "key": "220f2eaa2172cc901b3e20ae1639a54b",
+                "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+                "instanceIndex": 12,
+                "objectBytes": 526434
+              },
+              {
+                "key": "228324edd5987389cf0b94def632ec85",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 24,
+                "objectBytes": 527488
+              },
+              {
+                "key": "2a0b89ecaaab38f87dfc09ab237239fd",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 4,
+                "objectBytes": 527764
+              },
+              {
+                "key": "2a5995f86113cc63a27223a12f9bce2e",
+                "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+                "instanceIndex": 13,
+                "objectBytes": 528058
+              },
+              {
+                "key": "2b062ea65e9e51ed9082f199f33be19e",
+                "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+                "instanceIndex": 26,
+                "objectBytes": 527160
+              },
+              {
+                "key": "30e681d2b480f107226c5f46c2be1ebf",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 21,
+                "objectBytes": 527628
+              },
+              {
+                "key": "3f9ea162fff5734dfad63733decfa53e",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 44,
+                "objectBytes": 527058
+              },
+              {
+                "key": "433e3d1d12e3652fdf17273f131867b5",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 11,
+                "objectBytes": 526484
+              },
+              {
+                "key": "45ce6ecad0cffa931367dd15cfc605da",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 3,
+                "objectBytes": 527942
+              },
+              {
+                "key": "4876db1878b9c48d4a1f35e38b8ea17b",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 10,
+                "objectBytes": 528252
+              },
+              {
+                "key": "499dedace10335cd3d527a8c4a7708b5",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 38,
+                "objectBytes": 526744
+              },
+              {
+                "key": "4c580d5010d00618af87678db08561e8",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 12,
+                "objectBytes": 527146
+              },
+              {
+                "key": "5383c0daf90c73641d54d759a52c7cfa",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 27,
+                "objectBytes": 528268
+              },
+              {
+                "key": "5741b6dbc21903d05675013de0d33449",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 1,
+                "objectBytes": 526920
+              },
+              {
+                "key": "597f700ba2c2e510326fa7d7f61c0e0c",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 16,
+                "objectBytes": 528272
+              },
+              {
+                "key": "5c1de7a9946748356f7dafb37ed17ceb",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 30,
+                "objectBytes": 527308
+              },
+              {
+                "key": "5cd130c2654a65f2f8209272e0b31ce4",
+                "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+                "instanceIndex": 24,
+                "objectBytes": 527580
+              },
+              {
+                "key": "5ee56ccf2e737103ce1fb1282273d505",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 53,
+                "objectBytes": 526742
+              },
+              {
+                "key": "60acc62853438eb73dc6d45ac89f1f15",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 54,
+                "objectBytes": 528234
+              },
+              {
+                "key": "6148ca470b388510fd2c49de248ba625",
+                "storedIn_key": "f6b3da8b146b4115d41bf516708a95c4",
+                "instanceIndex": 1,
+                "objectBytes": 15003274
+              },
+              {
+                "key": "66484f23b9488265191b3cfa1fcc9e74",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 41,
+                "objectBytes": 527990
+              },
+              {
+                "key": "66ffb8df9b7d217ce90cd64cee915ad2",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 18,
+                "objectBytes": 527908
+              },
+              {
+                "key": "6c4d83586b35f9bb0ac34e04fa4303d2",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 28,
+                "objectBytes": 527656
+              },
+              {
+                "key": "6e761628a6c3eb47e5c46b8de6c0e7be",
+                "storedIn_key": "cf6d39234735157589befa23ada806ee",
+                "instanceIndex": 1,
+                "objectBytes": 15002998
+              },
+              {
+                "key": "7738e9c5f6b1736d55348adf491dd6ac",
+                "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+                "instanceIndex": 10,
+                "objectBytes": 526800
+              },
+              {
+                "key": "77e83ae0ae59bc4d1211942cdc1a97d0",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 23,
+                "objectBytes": 527868
+              },
+              {
+                "key": "7d9696d7e01402e19d327e54f170e20c",
+                "storedIn_key": "1454c39c19e063dc9a95e5f89c65d6f2",
+                "instanceIndex": 1,
+                "objectBytes": 527822
+              },
+              {
+                "key": "7f1445dbc40f81616c0d921d2276e4fb",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 50,
+                "objectBytes": 528108
+              },
+              {
+                "key": "83866027f4e083494efc1238f1cd7b55",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 40,
+                "objectBytes": 527646
+              },
+              {
+                "key": "8a385245072cdb8ef2aff386ac462ac4",
+                "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+                "instanceIndex": 27,
+                "objectBytes": 526342
+              },
+              {
+                "key": "8ed29a8c83a3351c4a2067900f9bcee4",
+                "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+                "instanceIndex": 1,
+                "objectBytes": 527372
+              },
+              {
+                "key": "91336d5ddf56f05f13ef93a359422195",
+                "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+                "instanceIndex": 6,
+                "objectBytes": 526746
+              },
+              {
+                "key": "9430bfc107a074def24badb78f3bb550",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 9,
+                "objectBytes": 527348
+              },
+              {
+                "key": "952dc73f2e8b17d15fcff877aea24275",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 36,
+                "objectBytes": 526640
+              },
+              {
+                "key": "9666aebb2b296d5fc780a06ba66d4ea8",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 7,
+                "objectBytes": 528070
+              },
+              {
+                "key": "9852972166e9204a99831baca5fdf647",
+                "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+                "instanceIndex": 7,
+                "objectBytes": 528132
+              },
+              {
+                "key": "9d1b77cb28af1c5a2ce964b926c0993e",
+                "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+                "instanceIndex": 23,
+                "objectBytes": 526388
+              },
+              {
+                "key": "9d29ab2f6aee83f092fbd5731cf96233",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 31,
+                "objectBytes": 527174
+              },
+              {
+                "key": "a32aa39ec94e47fa45286d3033120ee1",
+                "storedIn_key": "1454c39c19e063dc9a95e5f89c65d6f2",
+                "instanceIndex": 2,
+                "objectBytes": 527480
+              },
+              {
+                "key": "a519929843dfaf68fde40c83012b5fc7",
+                "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+                "instanceIndex": 17,
+                "objectBytes": 528052
+              },
+              {
+                "key": "aa9cb15cd173dd93a115a550865f9da1",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 46,
+                "objectBytes": 527676
+              },
+              {
+                "key": "b108dadbdfabc1f036bc4f026da27c58",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 29,
+                "objectBytes": 526662
+              },
+              {
+                "key": "b5a3fd37fde71560ffe587b80ea0b902",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 8,
+                "objectBytes": 526998
+              },
+              {
+                "key": "b65c10ffd1fee13aa495d763c7870a4d",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 48,
+                "objectBytes": 526438
+              },
+              {
+                "key": "ba28ab0cc006568809acb2b766c42bce",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 32,
+                "objectBytes": 526626
+              },
+              {
+                "key": "c24c74370c5780cda1f4c4f30668693e",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 33,
+                "objectBytes": 527950
+              },
+              {
+                "key": "c3cf903e44a5b526ac3443ab1974e35c",
+                "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+                "instanceIndex": 20,
+                "objectBytes": 527134
+              },
+              {
+                "key": "c52f19bdbdf1e387c1555beffd5e363f",
+                "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+                "instanceIndex": 25,
+                "objectBytes": 526638
+              },
+              {
+                "key": "c5a8ab03363ad753c2635bce0f6d69fd",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 35,
+                "objectBytes": 526976
+              },
+              {
+                "key": "c75e55011655adb6f8b1c8c2970af06a",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 14,
+                "objectBytes": 526672
+              },
+              {
+                "key": "c8fcad19c928e32436ccafbba8a96c6b",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 19,
+                "objectBytes": 527816
+              },
+              {
+                "key": "cb7b1d800adb1cc49281e22ae397e82d",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 22,
+                "objectBytes": 527518
+              },
+              {
+                "key": "cfbb8d2b3f3d6f9d1b72b863e8b50234",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 37,
+                "objectBytes": 526364
+              },
+              {
+                "key": "d3bffcd4ab335223b641aad8a84b6511",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 6,
+                "objectBytes": 527148
+              },
+              {
+                "key": "d43b7f60c6a20ace585d30a9f8ef824c",
+                "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+                "instanceIndex": 11,
+                "objectBytes": 526914
+              },
+              {
+                "key": "d51800c876929fd4a80ed3b0283334d1",
+                "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+                "instanceIndex": 21,
+                "objectBytes": 528232
+              },
+              {
+                "key": "d977aed73cf4d7bf08e2a61ac490cfbb",
+                "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+                "instanceIndex": 8,
+                "objectBytes": 527470
+              },
+              {
+                "key": "da8b58b84c2657c33c89c24b566b3ec8",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 26,
+                "objectBytes": 527470
+              },
+              {
+                "key": "dbcd5b0f4ddc74bd6db6ad8a141b106b",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 17,
+                "objectBytes": 527472
+              },
+              {
+                "key": "e17cf3606033db86666d0763fa48d5cd",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 13,
+                "objectBytes": 528240
+              },
+              {
+                "key": "e53549579e1375f926521564a4cb1cb8",
+                "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+                "instanceIndex": 19,
+                "objectBytes": 528318
+              },
+              {
+                "key": "e5e95bba8e2cbcee7c4de3b1fdbe50fb",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 15,
+                "objectBytes": 527662
+              },
+              {
+                "key": "e7ed873d30e677828cc8314c5862ba44",
+                "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+                "instanceIndex": 9,
+                "objectBytes": 527240
+              },
+              {
+                "key": "e85bbee79c4813be2c2a2bb1f3003130",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 52,
+                "objectBytes": 527830
+              },
+              {
+                "key": "e864f4fb2308dd89c65703da86c51179",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 25,
+                "objectBytes": 527998
+              },
+              {
+                "key": "e8b9bd8f9b93160e8aa30cc3e395e21c",
+                "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+                "instanceIndex": 18,
+                "objectBytes": 526918
+              },
+              {
+                "key": "e92f782df97ff5d1417a4e54ac816594",
+                "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+                "instanceIndex": 2,
+                "objectBytes": 527126
+              },
+              {
+                "key": "e986dbe8a0581c9583930c8712ed4338",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 42,
+                "objectBytes": 526416
+              },
+              {
+                "key": "ea9bb7f0b0e13271c2ba9b826fdcba0c",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 49,
+                "objectBytes": 527592
+              },
+              {
+                "key": "f59364fd5166c56bfaa4555a49ebe65a",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 5,
+                "objectBytes": 526712
+              },
+              {
+                "key": "fbdee7e5336897e6c3158473436db25f",
+                "storedIn_key": "f456ba66a4b4b2dbbfcb0f43b25dfa11",
+                "instanceIndex": 45,
+                "objectBytes": 526544
+              },
+              {
+                "key": "fc365b368e24c2a3318846d02991fb79",
+                "storedIn_key": "83eb3745ac008a87fc26cece7586f61e",
+                "instanceIndex": 3,
+                "objectBytes": 526592
+              }
+            ],
+            "columns": [
+              {
+                "name": "key",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "storedIn_key",
+                "type": "object",
+                "is_nullable": null
+              },
+              {
+                "name": "instanceIndex",
+                "type": "int64",
+                "is_nullable": null
+              },
+              {
+                "name": "objectBytes",
+                "type": "int64",
+                "is_nullable": null
+              }
+            ]
+          }
+        }
+      ],
+      "multi_statement_warning": null,
+      "template_warning": null
+    },
+    "tool": "execute_sql"
+  }
+}

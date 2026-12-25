@@ -1,0 +1,578 @@
+{
+  "version": "0.1",
+  "classes": {
+    "Hospital": {
+      "source": "ods_dp_registration_info",
+      "physical_pk": [
+        "organ_code",
+        "data_source",
+        "reg_id"
+      ],
+      "projection_pk": "key"
+    },
+    "Patient": {
+      "source": "ods_dp_registration_info",
+      "physical_pk": [
+        "organ_code",
+        "data_source",
+        "reg_id"
+      ],
+      "projection_pk": "key"
+    },
+    "Visit": {
+      "source": "ods_dp_registration_info",
+      "physical_pk": [
+        "organ_code",
+        "data_source",
+        "reg_id"
+      ],
+      "projection_pk": "key"
+    },
+    "Application": {
+      "source": "dwd_dp_apply_info",
+      "physical_pk": [
+        "organ_code",
+        "system_id",
+        "ris_study_id",
+        "exam_id"
+      ],
+      "projection_pk": "key"
+    },
+    "Study": {
+      "source": "dwd_dp_study_info",
+      "physical_pk": [
+        "link_id"
+      ],
+      "projection_pk": "key"
+    },
+    "Report": {
+      "source": "dwd_dp_report_info",
+      "physical_pk": [
+        "organ_code",
+        "system_id",
+        "ris_study_id",
+        "result_id"
+      ],
+      "projection_pk": "key"
+    },
+    "Series": {
+      "source": "dwd_dp_series_info",
+      "physical_pk": [
+        "organ_code",
+        "system_id",
+        "ris_study_id",
+        "pacs_series_id"
+      ],
+      "projection_pk": "key"
+    },
+    "StoredImage": {
+      "source": "dwd_dp_oss_image_info",
+      "physical_pk": [
+        "object_key"
+      ],
+      "projection_pk": "key"
+    },
+    "Settlement": {
+      "source": "ods_dp_settlement_info_duplicate",
+      "physical_pk": [
+        "organ_code",
+        "data_source",
+        "setl_hos_id"
+      ],
+      "projection_pk": "key"
+    },
+    "FeeLine": {
+      "source": "ods_dp_settlement_detail_duplicate",
+      "physical_pk": [
+        "organ_code",
+        "data_source",
+        "setl_hos_id",
+        "setl_fee_list_id"
+      ],
+      "projection_pk": "key"
+    },
+    "Refund": {
+      "source": "ods_dp_settlement_refund_duplicate",
+      "physical_pk": [
+        "organ_code",
+        "data_source",
+        "setl_hos_id"
+      ],
+      "projection_pk": "key"
+    }
+  },
+  "properties": {
+    "hospitalName": {
+      "domain": "Hospital",
+      "range": "string",
+      "type": "data",
+      "field": "organ_name",
+      "sql_type": "VARCHAR(80)",
+      "nullable": false
+    },
+    "fixedProviderCode": {
+      "domain": "Hospital",
+      "range": "string",
+      "type": "data",
+      "field": "fix_organ_code",
+      "sql_type": "VARCHAR(12)",
+      "nullable": false
+    },
+    "visitNumber": {
+      "domain": "Visit",
+      "range": "string",
+      "type": "data",
+      "field": "mdtrt_sn",
+      "sql_type": "VARCHAR(100)",
+      "nullable": false
+    },
+    "registrationNumber": {
+      "domain": "Visit",
+      "range": "string",
+      "type": "data",
+      "field": "reg_id",
+      "sql_type": "VARCHAR(32)",
+      "nullable": false
+    },
+    "department": {
+      "domain": "Visit",
+      "range": "string",
+      "type": "data",
+      "field": "reg_dept_name",
+      "sql_type": "VARCHAR(128)",
+      "nullable": false
+    },
+    "cancelled": {
+      "domain": "Visit",
+      "range": "integer",
+      "type": "data",
+      "field": "back_mark",
+      "sql_type": "INTEGER",
+      "nullable": false
+    },
+    "requestNumber": {
+      "domain": "Application",
+      "range": "string",
+      "type": "data",
+      "field": "rpt_no",
+      "sql_type": "VARCHAR(512)",
+      "nullable": false
+    },
+    "applicationId": {
+      "domain": "Application",
+      "range": "string",
+      "type": "data",
+      "field": "exam_id",
+      "sql_type": "VARCHAR(512)",
+      "nullable": false
+    },
+    "applyingDoctorCode": {
+      "domain": "Application",
+      "range": "string",
+      "type": "data",
+      "field": "app_doc_med_no",
+      "sql_type": "VARCHAR(64)",
+      "nullable": false
+    },
+    "imagingSystem": {
+      "domain": "Study",
+      "range": "string",
+      "type": "data",
+      "field": "system_id",
+      "sql_type": "VARCHAR(512)",
+      "nullable": false
+    },
+    "risNumber": {
+      "domain": "Study",
+      "range": "string",
+      "type": "data",
+      "field": "ris_study_id",
+      "sql_type": "VARCHAR(512)",
+      "nullable": false
+    },
+    "modality": {
+      "domain": "Study",
+      "range": "string",
+      "type": "data",
+      "field": "chk_modality",
+      "sql_type": "VARCHAR(512)",
+      "nullable": true
+    },
+    "examName": {
+      "domain": "Study",
+      "range": "string",
+      "type": "data",
+      "field": "proj_name",
+      "sql_type": "VARCHAR(5120)",
+      "nullable": true
+    },
+    "examPartCode": {
+      "domain": "Study",
+      "range": "string",
+      "type": "data",
+      "field": "exam_part",
+      "sql_type": "VARCHAR(128)",
+      "nullable": false
+    },
+    "deviceCode": {
+      "domain": "Study",
+      "range": "string",
+      "type": "data",
+      "field": "dev_code",
+      "sql_type": "VARCHAR(128)",
+      "nullable": false
+    },
+    "imageTotal": {
+      "domain": "Study",
+      "range": "integer",
+      "type": "data",
+      "field": "img_count",
+      "sql_type": "VARCHAR(512)",
+      "nullable": true
+    },
+    "resultId": {
+      "domain": "Report",
+      "range": "string",
+      "type": "data",
+      "field": "result_id",
+      "sql_type": "VARCHAR(512)",
+      "nullable": false
+    },
+    "reportingDoctorCode": {
+      "domain": "Report",
+      "range": "string",
+      "type": "data",
+      "field": "rpt_doc_med_no",
+      "sql_type": "VARCHAR(40)",
+      "nullable": false
+    },
+    "reportStatus": {
+      "domain": "Report",
+      "range": "string",
+      "type": "data",
+      "field": "rpt_status",
+      "sql_type": "VARCHAR(512)",
+      "nullable": true
+    },
+    "secondReviewTime": {
+      "domain": "Report",
+      "range": "string",
+      "type": "data",
+      "field": "rv2_dt",
+      "sql_type": "DATETIME",
+      "nullable": true
+    },
+    "criticalFlag": {
+      "domain": "Report",
+      "range": "integer",
+      "type": "data",
+      "field": "if_critical",
+      "sql_type": "INTEGER",
+      "nullable": true
+    },
+    "seriesNumber": {
+      "domain": "Series",
+      "range": "string",
+      "type": "data",
+      "field": "pacs_series_id",
+      "sql_type": "VARCHAR(512)",
+      "nullable": false
+    },
+    "imageCount": {
+      "domain": "Series",
+      "range": "integer",
+      "type": "data",
+      "field": "image_count",
+      "sql_type": "TEXT",
+      "nullable": true
+    },
+    "instanceIndex": {
+      "domain": "StoredImage",
+      "range": "integer",
+      "type": "data",
+      "field": "instance_num",
+      "sql_type": "INTEGER",
+      "nullable": false
+    },
+    "objectBytes": {
+      "domain": "StoredImage",
+      "range": "integer",
+      "type": "data",
+      "field": "object_size",
+      "sql_type": "BIGINT",
+      "nullable": true
+    },
+    "localNumber": {
+      "domain": "Settlement",
+      "range": "string",
+      "type": "data",
+      "field": "setl_hos_id",
+      "sql_type": "VARCHAR(256)",
+      "nullable": false
+    },
+    "billingSystem": {
+      "domain": "Settlement",
+      "range": "string",
+      "type": "data",
+      "field": "data_source",
+      "sql_type": "VARCHAR(256)",
+      "nullable": false
+    },
+    "reversalFlag": {
+      "domain": "Settlement",
+      "range": "integer",
+      "type": "data",
+      "field": "refd_setl_flag",
+      "sql_type": "INTEGER",
+      "nullable": false
+    },
+    "insured": {
+      "domain": "Settlement",
+      "range": "integer",
+      "type": "data",
+      "field": "med_pay_flag",
+      "sql_type": "INTEGER",
+      "nullable": false
+    },
+    "totalFen": {
+      "domain": "Settlement",
+      "range": "integer",
+      "type": "data",
+      "field": "medfee_sumamt",
+      "sql_type": "DECIMAL(18, 4)",
+      "nullable": false
+    },
+    "lineCount": {
+      "domain": "Settlement",
+      "range": "integer",
+      "type": "data",
+      "field": "detail_num",
+      "sql_type": "INTEGER",
+      "nullable": true
+    },
+    "recordedAt": {
+      "domain": "Settlement",
+      "range": "string",
+      "type": "data",
+      "field": "rcd_dt",
+      "sql_type": "DATETIME",
+      "nullable": true
+    },
+    "feeSerial": {
+      "domain": "FeeLine",
+      "range": "string",
+      "type": "data",
+      "field": "feedetl_sn",
+      "sql_type": "TEXT",
+      "nullable": false
+    },
+    "feeItem": {
+      "domain": "FeeLine",
+      "range": "string",
+      "type": "data",
+      "field": "hilist_name",
+      "sql_type": "TEXT",
+      "nullable": true
+    },
+    "quantity": {
+      "domain": "FeeLine",
+      "range": "decimal",
+      "type": "data",
+      "field": "cnt",
+      "sql_type": "DECIMAL(18, 4)",
+      "nullable": false
+    },
+    "priceFen": {
+      "domain": "FeeLine",
+      "range": "integer",
+      "type": "data",
+      "field": "pric",
+      "sql_type": "DECIMAL(18, 4)",
+      "nullable": false
+    },
+    "lineFen": {
+      "domain": "FeeLine",
+      "range": "integer",
+      "type": "data",
+      "field": "det_item_fee_sumamt",
+      "sql_type": "DECIMAL(18, 4)",
+      "nullable": false
+    },
+    "registeredAt": {
+      "domain": "Patient",
+      "range": "Hospital",
+      "type": "object",
+      "field": "organ_code",
+      "nullable": false,
+      "physical_fk_columns": []
+    },
+    "forPatient": {
+      "domain": "Visit",
+      "range": "Patient",
+      "type": "object",
+      "field": "empi",
+      "nullable": false,
+      "physical_fk_columns": []
+    },
+    "inVisit": {
+      "domain": "Application",
+      "range": "Visit",
+      "type": "object",
+      "field": "visit_number",
+      "nullable": false,
+      "physical_fk_columns": [
+        [
+          "organ_code",
+          "visit_number"
+        ]
+      ]
+    },
+    "requestsStudy": {
+      "domain": "Application",
+      "range": "Study",
+      "type": "object",
+      "field": "link_id",
+      "nullable": false,
+      "physical_fk_columns": [
+        [
+          "link_id",
+          "organ_code",
+          "system_id",
+          "ris_study_id"
+        ],
+        [
+          "link_id",
+          "rpt_no"
+        ]
+      ]
+    },
+    "reportsStudy": {
+      "domain": "Report",
+      "range": "Study",
+      "type": "object",
+      "field": "link_id",
+      "nullable": false,
+      "physical_fk_columns": [
+        [
+          "link_id",
+          "organ_code",
+          "system_id",
+          "ris_study_id"
+        ],
+        [
+          "link_id",
+          "rpt_no"
+        ]
+      ]
+    },
+    "seriesOf": {
+      "domain": "Series",
+      "range": "Study",
+      "type": "object",
+      "field": "link_id",
+      "nullable": false,
+      "physical_fk_columns": [
+        [
+          "link_id",
+          "organ_code",
+          "system_id",
+          "ris_study_id"
+        ]
+      ]
+    },
+    "storedIn": {
+      "domain": "StoredImage",
+      "range": "Series",
+      "type": "object",
+      "field": "series_key",
+      "nullable": false,
+      "physical_fk_columns": [
+        [
+          "series_key"
+        ]
+      ]
+    },
+    "settlesVisit": {
+      "domain": "Settlement",
+      "range": "Visit",
+      "type": "object",
+      "field": "visit_number",
+      "nullable": false,
+      "physical_fk_columns": [
+        [
+          "organ_code",
+          "visit_number"
+        ]
+      ]
+    },
+    "billedOn": {
+      "domain": "FeeLine",
+      "range": "Settlement",
+      "type": "object",
+      "field": "setl_hos_id",
+      "nullable": false,
+      "physical_fk_columns": [
+        [
+          "organ_code",
+          "data_source",
+          "setl_hos_id"
+        ]
+      ]
+    },
+    "forApplication": {
+      "domain": "FeeLine",
+      "range": "Application",
+      "type": "object",
+      "field": "rpt_no",
+      "nullable": false,
+      "physical_fk_columns": [
+        [
+          "organ_code",
+          "rpt_no"
+        ]
+      ]
+    },
+    "reversesLine": {
+      "domain": "FeeLine",
+      "range": "FeeLine",
+      "type": "object",
+      "field": "init_feedetl_sn",
+      "nullable": true,
+      "physical_fk_columns": [
+        [
+          "organ_code",
+          "data_source",
+          "init_feedetl_sn"
+        ]
+      ]
+    },
+    "original": {
+      "domain": "Refund",
+      "range": "Settlement",
+      "type": "object",
+      "field": "init_setl_hos_id",
+      "nullable": false,
+      "physical_fk_columns": [
+        [
+          "organ_code",
+          "data_source",
+          "init_setl_hos_id"
+        ]
+      ]
+    },
+    "reversal": {
+      "domain": "Refund",
+      "range": "Settlement",
+      "type": "object",
+      "field": "setl_hos_id",
+      "nullable": false,
+      "physical_fk_columns": [
+        [
+          "organ_code",
+          "data_source",
+          "setl_hos_id"
+        ]
+      ]
+    }
+  }
+}

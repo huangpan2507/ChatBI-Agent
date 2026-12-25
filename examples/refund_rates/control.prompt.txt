@@ -1,0 +1,79 @@
+请生成一条只读 SQLite 查询，可用 WITH。用户意图如下。
+{
+  "original_request": "各医院的原缴费关联率和本次冲退关联率分别是多少？",
+  "goal": "按医院分别统计原缴费关联率和本次冲退关联率",
+  "dataset_keyword": "冲退",
+  "is_report_request": true,
+  "non_report_reason": "",
+  "mode": "custom_sql",
+  "database_keyword": "",
+  "schema_name": "main",
+  "source_tables": [
+    "dim_main_medical_organ_da",
+    "SETL_REFD_INFO",
+    "SETL_INFO"
+  ],
+  "metrics": [
+    "原缴费关联率",
+    "本次冲退关联率"
+  ],
+  "dimensions": [
+    "医院"
+  ],
+  "filters": [],
+  "time_column": null,
+  "time_range": null,
+  "visualization": "table",
+  "publish_requested": false
+}
+可用接口及列
+{
+  "dim_main_medical_organ_da": {
+    "organ_code": "VARCHAR(100)",
+    "organ_name": "VARCHAR(200)"
+  },
+  "SETL_REFD_INFO": {
+    "organ_code": "VARCHAR(256)",
+    "system_id": "VARCHAR(256)",
+    "setl_hos_id": "VARCHAR(256)",
+    "init_setl_hos_id": "TEXT"
+  },
+  "SETL_INFO": {
+    "organ_code": "VARCHAR(256)",
+    "system_id": "VARCHAR(256)",
+    "setl_hos_id": "VARCHAR(256)",
+    "feedetl_sn": "TEXT"
+  }
+}
+- 一院一行，按机构代码升序。输出 organ_code, organ_name, refund_count, original_count,
+  reversal_count, original_pct, reversal_pct。百分数用 0 到 100 的数值，四舍五入到两位。
+  无退费时笔数为 0，两率为 NULL。
+- dataset_name 给出中文标题，reason 简述如何防止重复计数。
+
+只返回一个 JSON 对象，不要使用 Markdown 代码块，不要添加额外说明。
+
+JSON schema:
+{
+  "description": "Plan for a custom-SQL virtual dataset over unregistered raw tables.",
+  "properties": {
+    "dataset_name": {
+      "title": "Dataset Name",
+      "type": "string"
+    },
+    "sql": {
+      "title": "Sql",
+      "type": "string"
+    },
+    "reason": {
+      "default": "",
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "dataset_name",
+    "sql"
+  ],
+  "title": "VirtualDatasetPlan",
+  "type": "object"
+}

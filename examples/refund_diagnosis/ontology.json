@@ -1,0 +1,252 @@
+{
+  "cloud_only": {
+    "organ_code": "12320411467389527W",
+    "system_id": "HIS1",
+    "reversal_id": "2026061061000101",
+    "original_id": "2026061061000100",
+    "refund_count": 7,
+    "matched_count": 6,
+    "pct": 85.71,
+    "candidates": [
+      {
+        "rpt_no": "jz26061000101",
+        "link_id": "711a791372addb0afbe6a650f364bbe5",
+        "proj_name": "颅脑CT平扫"
+      },
+      {
+        "rpt_no": "jz26061000102",
+        "link_id": "0b05c8a072117035255c45abf41d592c",
+        "proj_name": "DR右髋关节正侧位"
+      }
+    ]
+  },
+  "source": {
+    "checked_refunds": 21,
+    "checked_fees": 274,
+    "pair": {
+      "case_id": "R12320411467389527W_2026061061000101",
+      "organ": "12320411467389527W",
+      "system": "HIS1",
+      "visit": "20260610100278",
+      "original": "2026061061000100",
+      "reversal": "2026061061000101",
+      "original_fen": 27000,
+      "reversal_fen": -8000,
+      "original_present": true,
+      "current_present": true,
+      "line_match": true,
+      "fee_ids": [
+        "3204220260610150001012"
+      ],
+      "links": [
+        "0b05c8a072117035255c45abf41d592c"
+      ]
+    },
+    "reversal_line": {
+      "org": "12320411467389527W",
+      "visit": "20260610100278",
+      "system": "HIS1",
+      "bill": "12320411467389527W_HIS1_2026061061000101",
+      "settlement": "2026061061000101",
+      "total": -8000,
+      "count": 1,
+      "flag": 1,
+      "line": "12320411467389527W_HIS1_3204220260610150001012",
+      "serial": "3204220260610150001012",
+      "title": "X线摄影成像",
+      "qty": -2,
+      "price": 4000,
+      "fen": -8000,
+      "app": "6b67f1c105266c558aeae55c67efac18",
+      "request": "jz26061000102",
+      "study": "0b05c8a072117035255c45abf41d592c",
+      "exam": "DR右髋关节正侧位",
+      "old": "12320411467389527W_HIS1_3204220260610150001002",
+      "oldSerial": "3204220260610150001002"
+    },
+    "original_line": {
+      "org": "12320411467389527W",
+      "visit": "20260610100278",
+      "system": "HIS1",
+      "bill": "12320411467389527W_HIS1_2026061061000100",
+      "settlement": "2026061061000100",
+      "total": 27000,
+      "count": 3,
+      "flag": 0,
+      "line": "12320411467389527W_HIS1_3204220260610150001002",
+      "serial": "3204220260610150001002",
+      "title": "X线摄影成像",
+      "qty": 2,
+      "price": 4000,
+      "fen": 8000,
+      "app": "6b67f1c105266c558aeae55c67efac18",
+      "request": "jz26061000102",
+      "study": "0b05c8a072117035255c45abf41d592c",
+      "exam": "DR右髋关节正侧位"
+    },
+    "study": {
+      "link_id": "0b05c8a072117035255c45abf41d592c",
+      "exam": "DR右髋关节正侧位",
+      "series_files": {
+        "10021021": 1,
+        "10021022": 1
+      },
+      "reports": [
+        "BG202606101002782"
+      ]
+    }
+  },
+  "before": {
+    "pct": 85.71,
+    "received": {
+      "original": [
+        [
+          "3204220260610150001000",
+          "jz26061000101"
+        ],
+        [
+          "3204220260610150001001",
+          "jz26061000101"
+        ],
+        [
+          "3204220260610150001002",
+          "jz26061000102"
+        ]
+      ],
+      "reversal": []
+    },
+    "flags": {
+      "original_present": true,
+      "current_present": false,
+      "line_match": true
+    },
+    "state": "gap",
+    "events": [
+      {
+        "event": "request_review",
+        "case_id": "R12320411467389527W_2026061061000101"
+      }
+    ]
+  },
+  "wrong_line": {
+    "pct": 100.0,
+    "received": {
+      "original": [
+        [
+          "3204220260610150001000",
+          "jz26061000101"
+        ],
+        [
+          "3204220260610150001001",
+          "jz26061000101"
+        ],
+        [
+          "3204220260610150001002",
+          "jz26061000102"
+        ]
+      ],
+      "reversal": [
+        [
+          "DEMO_WRONG_LINE",
+          "jz26061000102"
+        ]
+      ]
+    },
+    "flags": {
+      "original_present": true,
+      "current_present": true,
+      "line_match": false
+    },
+    "state": "check_lines",
+    "events": []
+  },
+  "after": {
+    "pct": 100.0,
+    "received": {
+      "original": [
+        [
+          "3204220260610150001000",
+          "jz26061000101"
+        ],
+        [
+          "3204220260610150001001",
+          "jz26061000101"
+        ],
+        [
+          "3204220260610150001002",
+          "jz26061000102"
+        ]
+      ],
+      "reversal": [
+        [
+          "3204220260610150001012",
+          "jz26061000102"
+        ]
+      ]
+    },
+    "flags": {
+      "original_present": true,
+      "current_present": true,
+      "line_match": true
+    },
+    "state": "matched",
+    "events": []
+  },
+  "withdrawal": {
+    "proof": {
+      "fact": "proposal(R12320411467389527W_2026061061000101)",
+      "sources": [],
+      "rules": [
+        {
+          "rule": "GAP",
+          "premises": [
+            {
+              "fact": "original(R12320411467389527W_2026061061000101)",
+              "sources": [
+                "both/SETL_INFO/R12320411467389527W_2026061061000101/original"
+              ],
+              "rules": []
+            },
+            {
+              "fact": "paired(R12320411467389527W_2026061061000101)",
+              "sources": [
+                "source/reversesLine/R12320411467389527W_2026061061000101"
+              ],
+              "rules": []
+            },
+            {
+              "fact": "missing(R12320411467389527W_2026061061000101)",
+              "sources": [
+                "gap/SETL_INFO/R12320411467389527W_2026061061000101/missing"
+              ],
+              "rules": []
+            }
+          ]
+        }
+      ]
+    },
+    "retracted": "gap/SETL_INFO/R12320411467389527W_2026061061000101/missing",
+    "removed": [
+      "missing(R12320411467389527W_2026061061000101)",
+      "proposal(R12320411467389527W_2026061061000101)"
+    ],
+    "active": [
+      "original(R12320411467389527W_2026061061000101)",
+      "paired(R12320411467389527W_2026061061000101)",
+      "present(R12320411467389527W_2026061061000101)"
+    ]
+  },
+  "shacl_counterexample": {
+    "removed": "3204220260610150001012",
+    "checks": {
+      "output/02-core.ttl": {
+        "conforms": true,
+        "violations": 0
+      },
+      "rules.ttl": {
+        "conforms": true,
+        "violations": 0
+      }
+    }
+  }
+}

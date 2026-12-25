@@ -11,20 +11,33 @@ from .models import ToolTrace
 
 
 class SupersetMcpAdapter:
+    SEARCHES = ({}, {"query": "dataset sql chart dashboard"})
+
     def __init__(
         self,
         server_name: str,
         client: MultiServerMCPClient,
         tools_by_name: dict[str, Any],
         discovered_tool_names: set[str] | None = None,
+        flat_tools: set[str] | None = None,
     ) -> None:
         self._server_name = server_name
         self._client = client
         self._tools_by_name = tools_by_name
         self._discovered_tool_names = discovered_tool_names or set()
+        self._flat_tools = flat_tools or set()
+        self.search_results = []
+
+    @property
+    def discovery(self) -> dict[str, Any]:
+        gateway = {"search_tools", "call_tool"} <= self._tools_by_name.keys()
+        return {"mode": "gateway" if gateway else "direct",
+                "tools/list": sorted(self._tools_by_name),
+                "search_tools": [r["input"] for r in self.search_results] if gateway else [],
+                "available": sorted(self._available_tool_names())}
 
     @classmethod
-    async def create(cls, config: DemoAgentConfig) -> "SupersetMcpAdapter":
+    async def create(cls, config: DemoAgentConfig, *, searches=None) -> "SupersetMcpAdapter":
         def _httpx_client_factory(
             headers: dict[str, str] | None = None,
             timeout: httpx.Timeout | None = None,
@@ -57,16 +70,24 @@ class SupersetMcpAdapter:
         tools = await client.get_tools()
         tools_by_name = {tool.name: tool for tool in tools}
         discovered_tool_names: set[str] = set()
+        flat_tools: set[str] = set()
+        results = []
         if "search_tools" in tools_by_name and "call_tool" in tools_by_name:
-            for query in (None, "dataset sql chart dashboard"):
-                payload = {} if query is None else {"query": query}
+            for payload in searches or cls.SEARCHES:
                 raw_result = await tools_by_name["search_tools"].ainvoke(payload)
                 definitions = cls._normalize_result(raw_result)
-                for item in cls._extract_tool_definitions(definitions):
+                found = cls._extract_tool_definitions(definitions)
+                results.append({"input": payload, "output": [i["name"] for i in found]})
+                for item in found:
                     name = item.get("name")
                     if isinstance(name, str):
                         discovered_tool_names.add(name)
-        return cls(config.superset_mcp_server_name, client, tools_by_name, discovered_tool_names)
+                        props = (item.get("inputSchema") or {}).get("properties", {})
+                        if props and "request" not in props:
+                            flat_tools.add(name)
+        adapter = cls(config.superset_mcp_server_name, client, tools_by_name, discovered_tool_names, flat_tools)
+        adapter.search_results = results
+        return adapter
 
     def has_any_tool(self, tool_names: tuple[str, ...]) -> bool:
         return (
@@ -83,10 +104,13 @@ class SupersetMcpAdapter:
 
     async def _invoke(self, tool_name: str, payload: dict[str, Any]) -> tuple[dict[str, Any], ToolTrace]:
         if tool_name in self._tools_by_name:
-            raw_result = await self._tools_by_name[tool_name].ainvoke(payload)
+            tool = self._tools_by_name[tool_name]
+            wrapped = "request" in getattr(tool, "args", {}) and "request" not in payload
+            raw_result = await tool.ainvoke({"request": payload} if wrapped else payload)
         elif "call_tool" in self._tools_by_name:
+            arguments = payload if tool_name in self._flat_tools else {"request": payload}
             raw_result = await self._tools_by_name["call_tool"].ainvoke(
-                {"name": tool_name, "arguments": {"request": payload}}
+                {"name": tool_name, "arguments": arguments}
             )
         else:
             available = ", ".join(sorted(self._available_tool_names()))

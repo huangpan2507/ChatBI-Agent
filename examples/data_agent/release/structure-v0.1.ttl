@@ -1,0 +1,229 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/imaging/ontology/> a owl:Ontology ;
+    owl:versionInfo "0.1" .
+
+<https://example.org/imaging/ontology/applicationId> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Application> ;
+    rdfs:range xsd:string .
+
+<https://example.org/imaging/ontology/applyingDoctorCode> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Application> ;
+    rdfs:range xsd:string .
+
+<https://example.org/imaging/ontology/billedOn> a owl:ObjectProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/FeeLine> ;
+    rdfs:range <https://example.org/imaging/ontology/Settlement> .
+
+<https://example.org/imaging/ontology/billingSystem> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Settlement> ;
+    rdfs:range xsd:string .
+
+<https://example.org/imaging/ontology/cancelled> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Visit> ;
+    rdfs:range xsd:integer .
+
+<https://example.org/imaging/ontology/criticalFlag> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Report> ;
+    rdfs:range xsd:integer .
+
+<https://example.org/imaging/ontology/department> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Visit> ;
+    rdfs:range xsd:string .
+
+<https://example.org/imaging/ontology/deviceCode> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Study> ;
+    rdfs:range xsd:string .
+
+<https://example.org/imaging/ontology/examName> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Study> ;
+    rdfs:range xsd:string .
+
+<https://example.org/imaging/ontology/examPartCode> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Study> ;
+    rdfs:range xsd:string .
+
+<https://example.org/imaging/ontology/feeItem> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/FeeLine> ;
+    rdfs:range xsd:string .
+
+<https://example.org/imaging/ontology/feeSerial> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/FeeLine> ;
+    rdfs:range xsd:string .
+
+<https://example.org/imaging/ontology/fixedProviderCode> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Hospital> ;
+    rdfs:range xsd:string .
+
+<https://example.org/imaging/ontology/forApplication> a owl:ObjectProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/FeeLine> ;
+    rdfs:range <https://example.org/imaging/ontology/Application> .
+
+<https://example.org/imaging/ontology/forPatient> a owl:ObjectProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Visit> ;
+    rdfs:range <https://example.org/imaging/ontology/Patient> .
+
+<https://example.org/imaging/ontology/hospitalName> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Hospital> ;
+    rdfs:range xsd:string .
+
+<https://example.org/imaging/ontology/imageCount> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Series> ;
+    rdfs:range xsd:integer .
+
+<https://example.org/imaging/ontology/imageTotal> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Study> ;
+    rdfs:range xsd:integer .
+
+<https://example.org/imaging/ontology/imagingSystem> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Study> ;
+    rdfs:range xsd:string .
+
+<https://example.org/imaging/ontology/inVisit> a owl:ObjectProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Application> ;
+    rdfs:range <https://example.org/imaging/ontology/Visit> .
+
+<https://example.org/imaging/ontology/instanceIndex> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/StoredImage> ;
+    rdfs:range xsd:integer .
+
+<https://example.org/imaging/ontology/insured> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Settlement> ;
+    rdfs:range xsd:integer .
+
+<https://example.org/imaging/ontology/lineCount> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Settlement> ;
+    rdfs:range xsd:integer .
+
+<https://example.org/imaging/ontology/lineFen> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/FeeLine> ;
+    rdfs:range xsd:integer .
+
+<https://example.org/imaging/ontology/localNumber> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Settlement> ;
+    rdfs:range xsd:string .
+
+<https://example.org/imaging/ontology/modality> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Study> ;
+    rdfs:range xsd:string .
+
+<https://example.org/imaging/ontology/objectBytes> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/StoredImage> ;
+    rdfs:range xsd:integer .
+
+<https://example.org/imaging/ontology/original> a owl:ObjectProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Refund> ;
+    rdfs:range <https://example.org/imaging/ontology/Settlement> .
+
+<https://example.org/imaging/ontology/priceFen> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/FeeLine> ;
+    rdfs:range xsd:integer .
+
+<https://example.org/imaging/ontology/quantity> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/FeeLine> ;
+    rdfs:range xsd:decimal .
+
+<https://example.org/imaging/ontology/recordedAt> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Settlement> ;
+    rdfs:range xsd:string .
+
+<https://example.org/imaging/ontology/registeredAt> a owl:ObjectProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Patient> ;
+    rdfs:range <https://example.org/imaging/ontology/Hospital> .
+
+<https://example.org/imaging/ontology/registrationNumber> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Visit> ;
+    rdfs:range xsd:string .
+
+<https://example.org/imaging/ontology/reportStatus> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Report> ;
+    rdfs:range xsd:string .
+
+<https://example.org/imaging/ontology/reportingDoctorCode> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Report> ;
+    rdfs:range xsd:string .
+
+<https://example.org/imaging/ontology/reportsStudy> a owl:ObjectProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Report> ;
+    rdfs:range <https://example.org/imaging/ontology/Study> .
+
+<https://example.org/imaging/ontology/requestNumber> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Application> ;
+    rdfs:range xsd:string .
+
+<https://example.org/imaging/ontology/requestsStudy> a owl:ObjectProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Application> ;
+    rdfs:range <https://example.org/imaging/ontology/Study> .
+
+<https://example.org/imaging/ontology/resultId> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Report> ;
+    rdfs:range xsd:string .
+
+<https://example.org/imaging/ontology/reversal> a owl:ObjectProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Refund> ;
+    rdfs:range <https://example.org/imaging/ontology/Settlement> .
+
+<https://example.org/imaging/ontology/reversalFlag> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Settlement> ;
+    rdfs:range xsd:integer .
+
+<https://example.org/imaging/ontology/reversesLine> a owl:ObjectProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/FeeLine> ;
+    rdfs:range <https://example.org/imaging/ontology/FeeLine> .
+
+<https://example.org/imaging/ontology/risNumber> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Study> ;
+    rdfs:range xsd:string .
+
+<https://example.org/imaging/ontology/secondReviewTime> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Report> ;
+    rdfs:range xsd:string .
+
+<https://example.org/imaging/ontology/seriesNumber> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Series> ;
+    rdfs:range xsd:string .
+
+<https://example.org/imaging/ontology/seriesOf> a owl:ObjectProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Series> ;
+    rdfs:range <https://example.org/imaging/ontology/Study> .
+
+<https://example.org/imaging/ontology/settlesVisit> a owl:ObjectProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Settlement> ;
+    rdfs:range <https://example.org/imaging/ontology/Visit> .
+
+<https://example.org/imaging/ontology/storedIn> a owl:ObjectProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/StoredImage> ;
+    rdfs:range <https://example.org/imaging/ontology/Series> .
+
+<https://example.org/imaging/ontology/totalFen> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Settlement> ;
+    rdfs:range xsd:integer .
+
+<https://example.org/imaging/ontology/visitNumber> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/imaging/ontology/Visit> ;
+    rdfs:range xsd:string .
+
+<https://example.org/imaging/ontology/Patient> a owl:Class .
+
+<https://example.org/imaging/ontology/Refund> a owl:Class .
+
+<https://example.org/imaging/ontology/Hospital> a owl:Class .
+
+<https://example.org/imaging/ontology/StoredImage> a owl:Class .
+
+<https://example.org/imaging/ontology/Series> a owl:Class .
+
+<https://example.org/imaging/ontology/Application> a owl:Class .
+
+<https://example.org/imaging/ontology/Report> a owl:Class .
+
+<https://example.org/imaging/ontology/Visit> a owl:Class .
+
+<https://example.org/imaging/ontology/FeeLine> a owl:Class .
+
+<https://example.org/imaging/ontology/Study> a owl:Class .
+
+<https://example.org/imaging/ontology/Settlement> a owl:Class .
+

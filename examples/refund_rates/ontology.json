@@ -1,0 +1,32 @@
+{
+  "checked_edges": 42,
+  "classes": 11,
+  "conforms": true,
+  "metrics": {
+    "原缴费关联率": {
+      "path": [
+        "Refund",
+        "original",
+        "Settlement"
+      ],
+      "refund_field": "init_setl_hos_id"
+    },
+    "本次冲退关联率": {
+      "path": [
+        "Refund",
+        "reversal",
+        "Settlement"
+      ],
+      "refund_field": "setl_hos_id"
+    }
+  },
+  "refunds": 21,
+  "relations": 13,
+  "sample": {
+    "key": "R12320411467389527W_2026061061000101",
+    "original_key": "12320411467389527W_HIS1_2026061061000100",
+    "reversal_key": "12320411467389527W_HIS1_2026061061000101"
+  },
+  "version": "1.0.0",
+  "wrong_path_allowed": false
+}

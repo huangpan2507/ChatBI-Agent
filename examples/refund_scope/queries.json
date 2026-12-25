@@ -1,0 +1,122 @@
+{
+  "sql/current/Study": {
+    "database_id": 1,
+    "sql": "SELECT Refund.key AS refund_id, Study.key AS study_id, Study.examName AS exam,\n       Study.key AS target_id, COUNT(*) AS raw_hits\nFROM Refund\nJOIN Settlement ON Refund.reversal_key = Settlement.key\nJOIN FeeLine ON FeeLine.billedOn_key = Settlement.key\nJOIN Application ON FeeLine.forApplication_key = Application.key\nJOIN Study ON Application.requestsStudy_key = Study.key\nGROUP BY Refund.key, Study.key, Study.examName, Study.key\nORDER BY refund_id, study_id, target_id",
+    "schema": "main"
+  },
+  "sql/current/Report": {
+    "database_id": 1,
+    "sql": "SELECT Refund.key AS refund_id, Study.key AS study_id, Study.examName AS exam,\n       Report.key AS target_id, COUNT(*) AS raw_hits\nFROM Refund\nJOIN Settlement ON Refund.reversal_key = Settlement.key\nJOIN FeeLine ON FeeLine.billedOn_key = Settlement.key\nJOIN Application ON FeeLine.forApplication_key = Application.key\nJOIN Study ON Application.requestsStudy_key = Study.key\nJOIN Report ON Report.reportsStudy_key = Study.key\nGROUP BY Refund.key, Study.key, Study.examName, Report.key\nORDER BY refund_id, study_id, target_id",
+    "schema": "main"
+  },
+  "sql/current/Series": {
+    "database_id": 1,
+    "sql": "SELECT Refund.key AS refund_id, Study.key AS study_id, Study.examName AS exam,\n       Series.key AS target_id, COUNT(*) AS raw_hits\nFROM Refund\nJOIN Settlement ON Refund.reversal_key = Settlement.key\nJOIN FeeLine ON FeeLine.billedOn_key = Settlement.key\nJOIN Application ON FeeLine.forApplication_key = Application.key\nJOIN Study ON Application.requestsStudy_key = Study.key\nJOIN Series ON Series.seriesOf_key = Study.key\nGROUP BY Refund.key, Study.key, Study.examName, Series.key\nORDER BY refund_id, study_id, target_id",
+    "schema": "main"
+  },
+  "sql/current/StoredImage": {
+    "database_id": 1,
+    "sql": "SELECT Refund.key AS refund_id, Study.key AS study_id, Study.examName AS exam,\n       StoredImage.key AS target_id, COUNT(*) AS raw_hits\nFROM Refund\nJOIN Settlement ON Refund.reversal_key = Settlement.key\nJOIN FeeLine ON FeeLine.billedOn_key = Settlement.key\nJOIN Application ON FeeLine.forApplication_key = Application.key\nJOIN Study ON Application.requestsStudy_key = Study.key\nJOIN Series ON Series.seriesOf_key = Study.key\nJOIN StoredImage ON StoredImage.storedIn_key = Series.key\nGROUP BY Refund.key, Study.key, Study.examName, StoredImage.key\nORDER BY refund_id, study_id, target_id",
+    "schema": "main"
+  },
+  "sql/original/Study": {
+    "database_id": 1,
+    "sql": "SELECT Refund.key AS refund_id, Study.key AS study_id, Study.examName AS exam,\n       Study.key AS target_id, COUNT(*) AS raw_hits\nFROM Refund\nJOIN Settlement ON Refund.original_key = Settlement.key\nJOIN FeeLine ON FeeLine.billedOn_key = Settlement.key\nJOIN Application ON FeeLine.forApplication_key = Application.key\nJOIN Study ON Application.requestsStudy_key = Study.key\nGROUP BY Refund.key, Study.key, Study.examName, Study.key\nORDER BY refund_id, study_id, target_id",
+    "schema": "main"
+  },
+  "sql/original/Report": {
+    "database_id": 1,
+    "sql": "SELECT Refund.key AS refund_id, Study.key AS study_id, Study.examName AS exam,\n       Report.key AS target_id, COUNT(*) AS raw_hits\nFROM Refund\nJOIN Settlement ON Refund.original_key = Settlement.key\nJOIN FeeLine ON FeeLine.billedOn_key = Settlement.key\nJOIN Application ON FeeLine.forApplication_key = Application.key\nJOIN Study ON Application.requestsStudy_key = Study.key\nJOIN Report ON Report.reportsStudy_key = Study.key\nGROUP BY Refund.key, Study.key, Study.examName, Report.key\nORDER BY refund_id, study_id, target_id",
+    "schema": "main"
+  },
+  "sql/original/Series": {
+    "database_id": 1,
+    "sql": "SELECT Refund.key AS refund_id, Study.key AS study_id, Study.examName AS exam,\n       Series.key AS target_id, COUNT(*) AS raw_hits\nFROM Refund\nJOIN Settlement ON Refund.original_key = Settlement.key\nJOIN FeeLine ON FeeLine.billedOn_key = Settlement.key\nJOIN Application ON FeeLine.forApplication_key = Application.key\nJOIN Study ON Application.requestsStudy_key = Study.key\nJOIN Series ON Series.seriesOf_key = Study.key\nGROUP BY Refund.key, Study.key, Study.examName, Series.key\nORDER BY refund_id, study_id, target_id",
+    "schema": "main"
+  },
+  "sql/original/StoredImage": {
+    "database_id": 1,
+    "sql": "SELECT Refund.key AS refund_id, Study.key AS study_id, Study.examName AS exam,\n       StoredImage.key AS target_id, COUNT(*) AS raw_hits\nFROM Refund\nJOIN Settlement ON Refund.original_key = Settlement.key\nJOIN FeeLine ON FeeLine.billedOn_key = Settlement.key\nJOIN Application ON FeeLine.forApplication_key = Application.key\nJOIN Study ON Application.requestsStudy_key = Study.key\nJOIN Series ON Series.seriesOf_key = Study.key\nJOIN StoredImage ON StoredImage.storedIn_key = Series.key\nGROUP BY Refund.key, Study.key, Study.examName, StoredImage.key\nORDER BY refund_id, study_id, target_id",
+    "schema": "main"
+  },
+  "sql/visit/Study": {
+    "database_id": 1,
+    "sql": "SELECT Refund.key AS refund_id, Study.key AS study_id, Study.examName AS exam,\n       Study.key AS target_id, COUNT(*) AS raw_hits\nFROM Refund\nJOIN Settlement ON Refund.reversal_key = Settlement.key\nJOIN Visit ON Settlement.settlesVisit_key = Visit.key\nJOIN Application ON Application.inVisit_key = Visit.key\nJOIN Study ON Application.requestsStudy_key = Study.key\nGROUP BY Refund.key, Study.key, Study.examName, Study.key\nORDER BY refund_id, study_id, target_id",
+    "schema": "main"
+  },
+  "sql/visit/Report": {
+    "database_id": 1,
+    "sql": "SELECT Refund.key AS refund_id, Study.key AS study_id, Study.examName AS exam,\n       Report.key AS target_id, COUNT(*) AS raw_hits\nFROM Refund\nJOIN Settlement ON Refund.reversal_key = Settlement.key\nJOIN Visit ON Settlement.settlesVisit_key = Visit.key\nJOIN Application ON Application.inVisit_key = Visit.key\nJOIN Study ON Application.requestsStudy_key = Study.key\nJOIN Report ON Report.reportsStudy_key = Study.key\nGROUP BY Refund.key, Study.key, Study.examName, Report.key\nORDER BY refund_id, study_id, target_id",
+    "schema": "main"
+  },
+  "sql/visit/Series": {
+    "database_id": 1,
+    "sql": "SELECT Refund.key AS refund_id, Study.key AS study_id, Study.examName AS exam,\n       Series.key AS target_id, COUNT(*) AS raw_hits\nFROM Refund\nJOIN Settlement ON Refund.reversal_key = Settlement.key\nJOIN Visit ON Settlement.settlesVisit_key = Visit.key\nJOIN Application ON Application.inVisit_key = Visit.key\nJOIN Study ON Application.requestsStudy_key = Study.key\nJOIN Series ON Series.seriesOf_key = Study.key\nGROUP BY Refund.key, Study.key, Study.examName, Series.key\nORDER BY refund_id, study_id, target_id",
+    "schema": "main"
+  },
+  "sql/visit/StoredImage": {
+    "database_id": 1,
+    "sql": "SELECT Refund.key AS refund_id, Study.key AS study_id, Study.examName AS exam,\n       StoredImage.key AS target_id, COUNT(*) AS raw_hits\nFROM Refund\nJOIN Settlement ON Refund.reversal_key = Settlement.key\nJOIN Visit ON Settlement.settlesVisit_key = Visit.key\nJOIN Application ON Application.inVisit_key = Visit.key\nJOIN Study ON Application.requestsStudy_key = Study.key\nJOIN Series ON Series.seriesOf_key = Study.key\nJOIN StoredImage ON StoredImage.storedIn_key = Series.key\nGROUP BY Refund.key, Study.key, Study.examName, StoredImage.key\nORDER BY refund_id, study_id, target_id",
+    "schema": "main"
+  },
+  "owl/current/Study": {
+    "database_id": 1,
+    "sql": "SELECT Refund.key AS refund_id, Study.key AS study_id, Study.examName AS exam,\n       Study.key AS target_id, COUNT(*) AS raw_hits\nFROM Refund\nJOIN Settlement ON Refund.reversal_key = Settlement.key\nJOIN FeeLine ON FeeLine.billedOn_key = Settlement.key\nJOIN Application ON FeeLine.forApplication_key = Application.key\nJOIN Study ON Application.requestsStudy_key = Study.key\nGROUP BY Refund.key, Study.key, Study.examName, Study.key\nORDER BY refund_id, study_id, target_id",
+    "schema": "main"
+  },
+  "owl/original/Study": {
+    "database_id": 1,
+    "sql": "SELECT Refund.key AS refund_id, Study.key AS study_id, Study.examName AS exam,\n       Study.key AS target_id, COUNT(*) AS raw_hits\nFROM Refund\nJOIN Settlement ON Refund.original_key = Settlement.key\nJOIN FeeLine ON FeeLine.billedOn_key = Settlement.key\nJOIN Application ON FeeLine.forApplication_key = Application.key\nJOIN Study ON Application.requestsStudy_key = Study.key\nGROUP BY Refund.key, Study.key, Study.examName, Study.key\nORDER BY refund_id, study_id, target_id",
+    "schema": "main"
+  },
+  "owl/visit/Study": {
+    "database_id": 1,
+    "sql": "SELECT Refund.key AS refund_id, Study.key AS study_id, Study.examName AS exam,\n       Study.key AS target_id, COUNT(*) AS raw_hits\nFROM Refund\nJOIN Settlement ON Refund.reversal_key = Settlement.key\nJOIN Visit ON Settlement.settlesVisit_key = Visit.key\nJOIN Application ON Application.inVisit_key = Visit.key\nJOIN Study ON Application.requestsStudy_key = Study.key\nGROUP BY Refund.key, Study.key, Study.examName, Study.key\nORDER BY refund_id, study_id, target_id",
+    "schema": "main"
+  },
+  "owl/current/Report": {
+    "database_id": 1,
+    "sql": "SELECT Refund.key AS refund_id, Study.key AS study_id, Study.examName AS exam,\n       Report.key AS target_id, COUNT(*) AS raw_hits\nFROM Refund\nJOIN Settlement ON Refund.reversal_key = Settlement.key\nJOIN FeeLine ON FeeLine.billedOn_key = Settlement.key\nJOIN Application ON FeeLine.forApplication_key = Application.key\nJOIN Study ON Application.requestsStudy_key = Study.key\nJOIN Report ON Report.reportsStudy_key = Study.key\nGROUP BY Refund.key, Study.key, Study.examName, Report.key\nORDER BY refund_id, study_id, target_id",
+    "schema": "main"
+  },
+  "owl/original/Report": {
+    "database_id": 1,
+    "sql": "SELECT Refund.key AS refund_id, Study.key AS study_id, Study.examName AS exam,\n       Report.key AS target_id, COUNT(*) AS raw_hits\nFROM Refund\nJOIN Settlement ON Refund.original_key = Settlement.key\nJOIN FeeLine ON FeeLine.billedOn_key = Settlement.key\nJOIN Application ON FeeLine.forApplication_key = Application.key\nJOIN Study ON Application.requestsStudy_key = Study.key\nJOIN Report ON Report.reportsStudy_key = Study.key\nGROUP BY Refund.key, Study.key, Study.examName, Report.key\nORDER BY refund_id, study_id, target_id",
+    "schema": "main"
+  },
+  "owl/visit/Report": {
+    "database_id": 1,
+    "sql": "SELECT Refund.key AS refund_id, Study.key AS study_id, Study.examName AS exam,\n       Report.key AS target_id, COUNT(*) AS raw_hits\nFROM Refund\nJOIN Settlement ON Refund.reversal_key = Settlement.key\nJOIN Visit ON Settlement.settlesVisit_key = Visit.key\nJOIN Application ON Application.inVisit_key = Visit.key\nJOIN Study ON Application.requestsStudy_key = Study.key\nJOIN Report ON Report.reportsStudy_key = Study.key\nGROUP BY Refund.key, Study.key, Study.examName, Report.key\nORDER BY refund_id, study_id, target_id",
+    "schema": "main"
+  },
+  "owl/current/Series": {
+    "database_id": 1,
+    "sql": "SELECT Refund.key AS refund_id, Study.key AS study_id, Study.examName AS exam,\n       Series.key AS target_id, COUNT(*) AS raw_hits\nFROM Refund\nJOIN Settlement ON Refund.reversal_key = Settlement.key\nJOIN FeeLine ON FeeLine.billedOn_key = Settlement.key\nJOIN Application ON FeeLine.forApplication_key = Application.key\nJOIN Study ON Application.requestsStudy_key = Study.key\nJOIN Series ON Series.seriesOf_key = Study.key\nGROUP BY Refund.key, Study.key, Study.examName, Series.key\nORDER BY refund_id, study_id, target_id",
+    "schema": "main"
+  },
+  "owl/original/Series": {
+    "database_id": 1,
+    "sql": "SELECT Refund.key AS refund_id, Study.key AS study_id, Study.examName AS exam,\n       Series.key AS target_id, COUNT(*) AS raw_hits\nFROM Refund\nJOIN Settlement ON Refund.original_key = Settlement.key\nJOIN FeeLine ON FeeLine.billedOn_key = Settlement.key\nJOIN Application ON FeeLine.forApplication_key = Application.key\nJOIN Study ON Application.requestsStudy_key = Study.key\nJOIN Series ON Series.seriesOf_key = Study.key\nGROUP BY Refund.key, Study.key, Study.examName, Series.key\nORDER BY refund_id, study_id, target_id",
+    "schema": "main"
+  },
+  "owl/visit/Series": {
+    "database_id": 1,
+    "sql": "SELECT Refund.key AS refund_id, Study.key AS study_id, Study.examName AS exam,\n       Series.key AS target_id, COUNT(*) AS raw_hits\nFROM Refund\nJOIN Settlement ON Refund.reversal_key = Settlement.key\nJOIN Visit ON Settlement.settlesVisit_key = Visit.key\nJOIN Application ON Application.inVisit_key = Visit.key\nJOIN Study ON Application.requestsStudy_key = Study.key\nJOIN Series ON Series.seriesOf_key = Study.key\nGROUP BY Refund.key, Study.key, Study.examName, Series.key\nORDER BY refund_id, study_id, target_id",
+    "schema": "main"
+  },
+  "owl/current/StoredImage": {
+    "database_id": 1,
+    "sql": "SELECT Refund.key AS refund_id, Study.key AS study_id, Study.examName AS exam,\n       StoredImage.key AS target_id, COUNT(*) AS raw_hits\nFROM Refund\nJOIN Settlement ON Refund.reversal_key = Settlement.key\nJOIN FeeLine ON FeeLine.billedOn_key = Settlement.key\nJOIN Application ON FeeLine.forApplication_key = Application.key\nJOIN Study ON Application.requestsStudy_key = Study.key\nJOIN Series ON Series.seriesOf_key = Study.key\nJOIN StoredImage ON StoredImage.storedIn_key = Series.key\nGROUP BY Refund.key, Study.key, Study.examName, StoredImage.key\nORDER BY refund_id, study_id, target_id",
+    "schema": "main"
+  },
+  "owl/original/StoredImage": {
+    "database_id": 1,
+    "sql": "SELECT Refund.key AS refund_id, Study.key AS study_id, Study.examName AS exam,\n       StoredImage.key AS target_id, COUNT(*) AS raw_hits\nFROM Refund\nJOIN Settlement ON Refund.original_key = Settlement.key\nJOIN FeeLine ON FeeLine.billedOn_key = Settlement.key\nJOIN Application ON FeeLine.forApplication_key = Application.key\nJOIN Study ON Application.requestsStudy_key = Study.key\nJOIN Series ON Series.seriesOf_key = Study.key\nJOIN StoredImage ON StoredImage.storedIn_key = Series.key\nGROUP BY Refund.key, Study.key, Study.examName, StoredImage.key\nORDER BY refund_id, study_id, target_id",
+    "schema": "main"
+  },
+  "owl/visit/StoredImage": {
+    "database_id": 1,
+    "sql": "SELECT Refund.key AS refund_id, Study.key AS study_id, Study.examName AS exam,\n       StoredImage.key AS target_id, COUNT(*) AS raw_hits\nFROM Refund\nJOIN Settlement ON Refund.reversal_key = Settlement.key\nJOIN Visit ON Settlement.settlesVisit_key = Visit.key\nJOIN Application ON Application.inVisit_key = Visit.key\nJOIN Study ON Application.requestsStudy_key = Study.key\nJOIN Series ON Series.seriesOf_key = Study.key\nJOIN StoredImage ON StoredImage.storedIn_key = Series.key\nGROUP BY Refund.key, Study.key, Study.examName, StoredImage.key\nORDER BY refund_id, study_id, target_id",
+    "schema": "main"
+  }
+}

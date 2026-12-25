@@ -1,0 +1,18 @@
+{
+  "original_request": "各医院的原缴费关联率和本次冲退关联率分别是多少？",
+  "goal": "按医院分别统计原缴费关联率和本次冲退关联率",
+  "dataset_keyword": "冲退",
+  "is_report_request": true,
+  "non_report_reason": "",
+  "mode": "existing_dataset",
+  "database_keyword": "",
+  "schema_name": null,
+  "source_tables": [],
+  "metrics": ["原缴费关联率", "本次冲退关联率"],
+  "dimensions": ["医院"],
+  "filters": [],
+  "time_column": null,
+  "time_range": null,
+  "visualization": "table",
+  "publish_requested": false
+}

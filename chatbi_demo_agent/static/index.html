@@ -9,7 +9,7 @@
       --bg: #f5f5f7;
       --panel: #ffffff;
       --ink: #1d1d1f;
-      --muted: #7a7a7a;
+      --muted: #65656a;
       --accent: #0066cc;
       --accent-soft: #e8f0fb;
       --hairline: #e0e0e0;
@@ -65,8 +65,16 @@
       background: var(--panel);
     }
     .composer .row { display: flex; gap: 10px; align-items: flex-end; }
+    .examples { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+    .examples button {
+      border: 1px solid #cedef4; background: var(--accent-soft); color: #0054a8;
+      padding: 7px 10px; font-size: 13px; border-radius: 8px; cursor: pointer;
+    }
+    .examples button:hover { background: #dce9fb; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     textarea {
       flex: 1;
+      min-width: 0;
       resize: none;
       border: 1px solid var(--hairline);
       border-radius: 12px;
@@ -90,7 +98,7 @@
       white-space: nowrap;
     }
     button.send:disabled { opacity: 0.5; cursor: not-allowed; }
-    .opts { margin-top: 8px; font-size: 13px; color: var(--muted); display: flex; gap: 16px; align-items: center; }
+    .opts { margin-top: 8px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; align-items: center; }
     .opts label { cursor: pointer; user-select: none; }
     .panel {
       width: 42%;
@@ -107,6 +115,7 @@
       border-radius: 12px;
       padding: 14px 16px;
       margin-bottom: 14px;
+      overflow-wrap: anywhere;
     }
     .card h3 { font-size: 14px; margin: 0 0 8px; font-weight: 600; }
     .kv { font-size: 13px; line-height: 1.7; }
@@ -126,17 +135,39 @@
       max-height: 260px; overflow-y: auto;
     }
     table.preview { width: 100%; border-collapse: collapse; font-size: 12px; }
-    table.preview th, table.preview td { border: 1px solid var(--hairline); padding: 4px 8px; text-align: left; }
+    table.preview th, table.preview td { border: 1px solid var(--hairline); padding: 4px 8px; text-align: left; white-space: nowrap; }
     table.preview th { background: #fafafc; position: sticky; top: 0; }
     .preview-wrap { max-height: 280px; overflow: auto; }
-    .steps { list-style: none; padding: 0; margin: 0; font-size: 13px; }
-    .steps li { padding: 5px 0; display: flex; gap: 8px; align-items: center; color: var(--muted); }
-    .steps li .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--hairline); flex-shrink: 0; }
-    .steps li.done { color: var(--ink); }
-    .steps li.done .dot { background: var(--ok); }
-    .steps li.active { color: var(--accent); }
-    .steps li.active .dot { background: var(--accent); animation: pulse 1s infinite; }
-    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+    details { font-size: 13px; line-height: 1.6; }
+    details + details, .hospital + .hospital { border-top: 1px solid var(--hairline); }
+    summary { cursor: pointer; padding: 8px 0; color: var(--accent); }
+    details pre.sql { white-space: pre-wrap; margin: 4px 0 10px; }
+    .hospital { padding: 12px 0; }
+    .hospital:last-child { padding-bottom: 0; }
+    .hospital strong { font-size: 14px; }
+    .hospital small { color: var(--muted); margin-left: 8px; font-size: 12px; }
+    .bar-row {
+      display: grid; grid-template-columns: 4em 1fr 5em; align-items: center;
+      gap: 8px; margin-top: 7px; font-size: 13px; font-variant-numeric: tabular-nums;
+    }
+    .track { border-radius: 3px; background: #edf0f4; overflow: hidden; }
+    .track span { display: block; background: var(--accent); height: 10px; }
+    .bar-row + .bar-row .track span { background: #008273; }
+    .bar-row > span:last-child { text-align: right; }
+    .panel-link { display: none; }
+    @media (max-width: 800px) {
+      body { height: auto; }
+      header { padding: 12px 14px; gap: 4px; flex-direction: column; }
+      .layout { display: block; }
+      .chat { border-right: 0; }
+      .messages { padding: 14px; max-height: 42vh; }
+      .msg { max-width: 95%; }
+      .composer { padding: 12px; border-bottom: 1px solid var(--hairline); }
+      .examples { display: grid; grid-template-columns: repeat(4, 1fr); }
+      .examples button { padding: 9px 2px; }
+      .panel { width: 100%; min-width: 0; max-width: none; overflow: visible; padding: 14px; }
+      .panel-link { display: inline; }
+    }
     .empty { color: var(--muted); font-size: 13px; padding: 20px 0; text-align: center; }
     .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.4); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
@@ -145,33 +176,37 @@
 <body>
   <header>
     <h1>ChatBI Demo Agent</h1>
-    <span class="sub">自然语言 → Superset 数据集 / 图表 / 看板</span>
+    <span class="sub">医保影像云 · Semantica 与 Superset MCP</span>
   </header>
 
   <div class="layout">
     <section class="chat">
-      <div class="messages" id="messages">
+      <div class="messages" id="messages" role="log" aria-label="问答记录">
         <div class="msg agent">
           <div class="who">Agent</div>
-          <div class="bubble">你好，我可以把你的自然语言需求变成 Superset 报表。例如：
-「连上 PRD 数据库，统计近七天不同检查模态下的检查单数量和报告单数量，用折线图展示」</div>
+          <div class="bubble">你可以询问指标口径、查询数据、追查冲退缺口，或让 Superset 展示报表。
+
+选择下方示例，确认问题后发送。也可以直接输入自己的问题。</div>
         </div>
       </div>
 
       <div class="composer">
+        <div class="examples" id="examples" role="group" aria-label="填入示例问题"></div>
         <div class="row">
-          <textarea id="input" placeholder="描述你想要的报表… (Enter 发送，Shift+Enter 换行)" rows="1"></textarea>
-          <button class="send" id="send">发送</button>
+          <textarea id="input" aria-label="输入问题或报表需求" placeholder="输入问题或报表需求…（Enter 发送，Shift+Enter 换行）" rows="1"></textarea>
+          <button class="send" id="send" aria-label="发送">发送</button>
         </div>
         <div class="opts">
           <label><input type="checkbox" id="readonly" /> 只读模式（不写入 Superset）</label>
+          <label><input type="checkbox" id="explore" /> 本体探索（只读）</label>
+          <a class="link panel-link" href="#panel">查看结果</a>
         </div>
       </div>
     </section>
 
-    <aside class="panel" id="panel">
+    <aside class="panel" id="panel" aria-label="运行结果" tabindex="-1">
       <h2>运行结果</h2>
-      <div class="empty" id="panel-empty">发送一个请求后，这里会显示数据集、SQL、预览数据和报表链接。</div>
+      <div class="empty" id="panel-empty">发送问题后，可在这里查看结果、执行步骤和 MCP 工具调用。</div>
       <div id="panel-content"></div>
     </aside>
   </div>
@@ -181,12 +216,45 @@
     const inputEl = document.getElementById("input");
     const sendBtn = document.getElementById("send");
     const readonlyEl = document.getElementById("readonly");
+    const exploreEl = document.getElementById("explore");
     const panelEmpty = document.getElementById("panel-empty");
     const panelContent = document.getElementById("panel-content");
 
-    const WORKFLOW_STEPS = [
-      "解析需求", "发现/构建数据集", "校验过滤条件", "生成并预览 SQL", "生成图表", "发布图表/看板"
-    ];
+    const routes = {
+      explore: ["本体探索（只读）"],
+      knowledge: ["业务问答", "本次冲退关联率怎么算？"],
+      query: ["数据查询", "各医院的原缴费关联率和本次冲退关联率分别是多少？"],
+      reasoning: ["复杂推理", "为什么常州明澜医院的本次冲退关联率只有85.71%？具体是哪一笔？对应哪项检查？是不是医院漏传了数据？"],
+      report: ["报表展示", "按医院展示原缴费关联率和本次冲退关联率对比图"],
+    };
+    async function showExamples() {
+      try {
+        const { live_imaging } = await (await fetch("/api/health")).json();
+        if (live_imaging) {
+          document.querySelector("header h1").textContent = "影像云 Data Agent";
+          document.querySelector("header .sub").textContent = "Doris · Semantica · Superset MCP";
+          routes.knowledge[1] = "核对冲退时，为什么不能直接拿原缴费结算下的所有检查？只解释业务定义。";
+          routes.query[1] = "各医院不同检查模态分别做了多少次检查？其中有二审时间的报告对应的检查各有多少次？";
+          routes.reasoning[1] = "常州市江南瑞和医院有多少笔单行部分冲退？请核对最近一笔的冲退金额是否与原费用行配平，定位检查并引用证据。";
+          routes.report[1] = "用柱状图展示各检查模态实际归档的影像对象数量，按影像对象计数。只预览，不发布看板。";
+        }
+      } catch { /* 保留默认示例 */ }
+    }
+
+    showExamples().then(() => {
+    for (const [name, example] of Object.values(routes)) {
+      if (!example) continue;
+      const button = document.createElement("button");
+      button.textContent = name;
+      button.title = example;
+      button.addEventListener("click", () => {
+        inputEl.value = example;
+        autoGrow();
+        inputEl.focus();
+      });
+      document.getElementById("examples").appendChild(button);
+    }
+    });
 
     function escapeHtml(s) {
       return String(s ?? "").replace(/[&<>"']/g, c => (
@@ -212,7 +280,7 @@
     inputEl.addEventListener("input", autoGrow);
 
     inputEl.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" && !e.shiftKey) {
+      if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
         e.preventDefault();
         submit();
       }
@@ -220,34 +288,6 @@
     sendBtn.addEventListener("click", submit);
 
     let running = false;
-    let stepTimer = null;
-
-    function startStepIndicator() {
-      panelEmpty.style.display = "none";
-      panelContent.innerHTML =
-        `<div class="card"><h3>工作流进度</h3><ul class="steps" id="steps">` +
-        WORKFLOW_STEPS.map((s, i) => `<li id="step-${i}"><span class="dot"></span>${s}</li>`).join("") +
-        `</ul></div>`;
-      // We don't have real streaming yet, so animate an approximate progression
-      // so the long-running request doesn't feel frozen. Real per-node progress
-      // is a future SSE upgrade; this is purely cosmetic.
-      let i = 0;
-      const advance = () => {
-        document.querySelectorAll(".steps li").forEach((li, idx) => {
-          li.classList.toggle("done", idx < i);
-          li.classList.toggle("active", idx === i);
-        });
-        if (i < WORKFLOW_STEPS.length - 1) {
-          i++;
-          stepTimer = setTimeout(advance, 3500);
-        }
-      };
-      advance();
-    }
-
-    function stopStepIndicator() {
-      if (stepTimer) { clearTimeout(stepTimer); stepTimer = null; }
-    }
 
     async function submit() {
       if (running) return;
@@ -261,17 +301,17 @@
       running = true;
       sendBtn.disabled = true;
       sendBtn.innerHTML = '<span class="spinner"></span>';
-      startStepIndicator();
+      panelEmpty.style.display = "none";
+      document.getElementById("panel").scrollTop = 0;
+      panelContent.innerHTML = '<div class="card kv" role="status">正在处理本次请求…</div>';
 
       try {
         const resp = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ request: text, read_only: readonlyEl.checked }),
+          body: JSON.stringify({ request: text, read_only: readonlyEl.checked, explore: exploreEl.checked }),
         });
         const data = await resp.json();
-        stopStepIndicator();
-
         if (!resp.ok) {
           addMessage("agent", data.error || "请求失败");
           renderPanelError(data);
@@ -280,8 +320,8 @@
         addMessage("agent", data.final_message || "(无返回消息)");
         renderPanel(data);
       } catch (err) {
-        stopStepIndicator();
-        addMessage("agent", "网络错误：" + err.message);
+        addMessage("agent", "请求失败，" + err.message);
+        renderPanelError({ error: err.message });
       } finally {
         running = false;
         sendBtn.disabled = false;
@@ -298,8 +338,65 @@
         `</div>`;
     }
 
-    function firstUrl(pub) {
-      return pub && (pub.dashboard_url || pub.chart_url || pub.explore_url);
+    function compareRates(rows, plan) {
+      const measures = plan?.metrics || [];
+      const maxCount = Math.max(1, ...rows.map(r => Number(r.refund_count) || 0));
+      function bar(name, raw, count) {
+        const value = (typeof raw === "number" || (typeof raw === "string" && raw.trim())) ? Number(raw) : NaN;
+        const width = count ? value / maxCount * 100 : value;
+        const valid = Number.isFinite(width) && width >= 0 && width <= 100;
+        const label = count ? value + " 笔" : value.toFixed(2) + "%";
+        return `<div class="bar-row"><span>${escapeHtml(name)}</span>` +
+          `<span class="track" aria-hidden="true"><span style="width:${valid ? width : 0}%"></span></span>` +
+          `<span>${valid ? label : "无数据"}</span></div>`;
+      }
+      return '<section class="card"><h3>' + escapeHtml(plan.title) + '</h3>' + rows.map(row =>
+        `<div class="hospital"><strong>${escapeHtml(row.organ_name)}</strong>` +
+        (row.refund_count == null ? "" : `<small>退费 ${escapeHtml(row.refund_count)} 笔</small>`) +
+        measures.map(m => bar(m.label.replace("关联率", ""), row[m.name], m.name === "refund_count")).join("") + "</div>"
+      ).join("") + "</section>";
+    }
+
+    function barPreview(plan, rows) {
+      const dimension = plan.group_by[0];
+      const metric = plan.metrics[0].name;
+      const values = rows.map(row => Number(row[metric]));
+      if (!values.every(n => Number.isFinite(n) && n >= 0)) return "";
+      const max = Math.max(1, ...values);
+      return '<section class="card"><h3>' + escapeHtml(plan.title) + '</h3>' +
+        rows.map((row, i) => `<div class="bar-row"><span>${escapeHtml(row[dimension])}</span>
+          <span class="track" aria-hidden="true"><span style="width:${values[i] / max * 100}%"></span></span>
+          <span>${values[i].toLocaleString()}</span></div>`).join("") + "</section>";
+    }
+
+    function detail(index, name, input, output, outputLabel) {
+      const format = value => escapeHtml(typeof value === "string" ? value : JSON.stringify(value, null, 2));
+      return `<details><summary>${index + 1}. ${escapeHtml(name)}</summary>` +
+        `输入<pre class="sql">${format(input)}</pre>` +
+        `${outputLabel}<pre class="sql">${format(output)}</pre></details>`;
+    }
+
+    function stepDetail({ step, input, output }, index) {
+      if (!step?.startsWith("LLM · ")) return detail(index, step, input, output, "输出");
+      const usage = output.usage || {};
+      const model = output.model || input.model;
+      return `<details><summary>${index + 1}. ${escapeHtml(step)} · ${escapeHtml(model)}` +
+        (output.error ? ' <span class="badge error">失败</span>' : "") + "</summary>" +
+        (input.model && input.model !== model ? `<div>请求模型 · ${escapeHtml(input.model)}</div>` : "") +
+        `<div>Tokens · 输入 ${escapeHtml(usage.input_tokens ?? "—")} · 输出 ${escapeHtml(usage.output_tokens ?? "—")} · 合计 ${escapeHtml(usage.total_tokens ?? "—")}</div>` +
+        `输入 · 实际提示词（含 JSON Schema）<pre class="sql">${escapeHtml(input.prompt)}</pre>` +
+        `输出 · 原始响应<pre class="sql">${escapeHtml(output.response || "未返回内容")}</pre>` +
+        (output.error ? `错误信息<pre class="sql">${escapeHtml(output.error)}</pre>` : "") +
+        "</details>";
+    }
+
+    function reportLink(label, url) {
+      if (!url) return "";
+      try {
+        if (!["http:", "https:"].includes(new URL(url, location.href).protocol)) return "";
+      } catch { return ""; }
+      return `<div class="kv"><span class="k">${label}：</span>` +
+        `<a class="link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(url)}</a></div>`;
     }
 
     function renderPanel(data) {
@@ -309,19 +406,21 @@
       // Outcome badge
       const outcome = data.outcome || "success";
       parts.push(
-        `<div class="card"><h3>状态</h3>` +
+        `<div class="card"><h3>${escapeHtml(routes[data.route]?.[0] || "运行状态")}</h3>` +
         `<span class="badge ${escapeHtml(outcome)}">${escapeHtml(outcome)}</span>` +
-        `<div class="kv" style="margin-top:8px"><span class="k">flow_mode：</span>${escapeHtml(data.flow_mode || "-")}</div>` +
+        (data.route ? ` <span class="kv">${escapeHtml(data.route)}</span>` : "") +
+        (data.route ? "" : `<div class="kv" style="margin-top:8px"><span class="k">flow_mode：</span>${escapeHtml(data.flow_mode || "-")}</div>`) +
         `</div>`
       );
+
+      const imagingRows = data.chart_preview?.imaging_rows;
+      if (Array.isArray(imagingRows) && imagingRows.length) parts.push(compareRates(imagingRows, data.chart_plan));
 
       // Publish links (already rewritten to public origin server-side)
       const pub = data.publish_result;
       if (pub && (pub.explore_url || pub.chart_url || pub.dashboard_url || pub.chart_id || pub.dashboard_id)) {
-        const linkRows = [];
-        if (pub.dashboard_url) linkRows.push(`<div class="kv"><span class="k">看板：</span><a class="link" href="${escapeHtml(pub.dashboard_url)}" target="_blank" rel="noopener">${escapeHtml(pub.dashboard_url)}</a></div>`);
-        if (pub.chart_url) linkRows.push(`<div class="kv"><span class="k">图表：</span><a class="link" href="${escapeHtml(pub.chart_url)}" target="_blank" rel="noopener">${escapeHtml(pub.chart_url)}</a></div>`);
-        if (pub.explore_url) linkRows.push(`<div class="kv"><span class="k">Explore：</span><a class="link" href="${escapeHtml(pub.explore_url)}" target="_blank" rel="noopener">${escapeHtml(pub.explore_url)}</a></div>`);
+        const linkRows = [reportLink("看板", pub.dashboard_url), reportLink("图表", pub.chart_url),
+          reportLink("Explore", pub.explore_url)].filter(Boolean);
         if (pub.chart_id != null) linkRows.push(`<div class="kv"><span class="k">Chart ID：</span>${escapeHtml(pub.chart_id)}</div>`);
         if (pub.dashboard_id != null) linkRows.push(`<div class="kv"><span class="k">Dashboard ID：</span>${escapeHtml(pub.dashboard_id)}</div>`);
         if (linkRows.length) parts.push(`<div class="card"><h3>报表链接</h3>${linkRows.join("")}</div>`);
@@ -344,17 +443,40 @@
 
       // SQL preview data table
       const rows = extractRows(data.sql_preview);
+      if (rows.length && data.chart_preview?.form_data_key && data.chart_plan?.viz_type === "bar" &&
+          data.chart_plan.metrics?.length === 1 && data.chart_plan.group_by?.length === 1) {
+        parts.push(barPreview(data.chart_plan, rows));
+      }
       if (rows.length) {
         const cols = Object.keys(rows[0]);
-        const head = cols.map(c => `<th>${escapeHtml(c)}</th>`).join("");
+        const labels = {
+          organ_name: "医院", organ_code: "机构代码", refund_count: "退费笔数",
+          original_matched: "原缴费匹配数", reversal_matched: "冲退匹配数",
+          original_pct: "原缴费关联率 (%)", reversal_pct: "本次冲退关联率 (%)",
+        };
+        const head = cols.map(c =>
+          `<th scope="col" title="${escapeHtml(c)}">${escapeHtml(Object.hasOwn(labels, c) ? labels[c] : c)}</th>`
+        ).join("");
         const body = rows.slice(0, 50).map(r =>
           `<tr>${cols.map(c => `<td>${escapeHtml(r[c])}</td>`).join("")}</tr>`
         ).join("");
         parts.push(
           `<div class="card"><h3>数据预览 (前 ${Math.min(rows.length, 50)} / ${rows.length} 行)</h3>` +
-          `<div class="preview-wrap"><table class="preview"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>` +
+          `<div class="preview-wrap" tabindex="0" role="region" aria-label="查询结果"><table class="preview"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>` +
           `</div>`
         );
+      }
+
+      if (data.steps?.length) {
+        parts.push(`<div class="card"><h3>执行步骤（${data.steps.length}）</h3>` +
+          data.steps.map(stepDetail).join("") + "</div>");
+      }
+      if (Array.isArray(data.tool_traces)) {
+        const gateway = data.steps?.some(s => s.output?.mode === "gateway");
+        parts.push(`<div class="card"><h3>MCP 业务工具调用（${data.tool_traces.length}）</h3>` +
+          (gateway ? '<div class="kv">通过 call_tool 调用。search_tools 的入参见工具发现步骤。</div>' : "") +
+          (data.tool_traces.map((t, i) => detail(i, t.tool_name, t.payload, t.response_excerpt, "返回摘要")).join("") ||
+            '<div class="kv">本次没有工具调用记录。</div>') + "</div>");
       }
 
       // SQL

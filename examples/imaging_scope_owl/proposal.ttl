@@ -1,0 +1,12 @@
+@prefix i: <https://example.org/imaging/ontology/> .
+@prefix a: <https://example.org/imaging/audit/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# 新提案（仅用于合成数据实验），不引用冲退、二审、报告或 OSS 表。
+a:PilotStudy owl:equivalentClass [
+    a owl:Restriction ; owl:onProperty i:deviceCode ; owl:hasValue "CZ02DR01"^^xsd:string
+] .
+a:ExemptItem owl:intersectionOf ( a:Material
+    [ a owl:Restriction ; owl:onProperty a:aboutStudy ; owl:someValuesFrom a:PilotStudy ] ) .

@@ -1,0 +1,70 @@
+为什么常州明澜医院的本次冲退关联率只有85.71%？具体是哪一笔？对应哪项检查？是不是医院漏传了数据？
+初查为影像云收到的数据，复核为同批源端与接收端的逐行对账。此处没有传输日志。
+请按证据用中文回答，并指出还有哪些环节不能确定。
+初查：[
+  {
+    "organ_code": "12320411467389527W",
+    "system_id": "HIS1",
+    "refund_count": 7,
+    "matched_count": 6,
+    "pct": 85.71,
+    "original_id": "2026061061000100",
+    "reversal_id": "2026061061000101",
+    "rpt_no": "jz26061000102",
+    "link_id": "0b05c8a072117035255c45abf41d592c",
+    "proj_name": "DR右髋关节正侧位"
+  },
+  {
+    "organ_code": "12320411467389527W",
+    "system_id": "HIS1",
+    "refund_count": 7,
+    "matched_count": 6,
+    "pct": 85.71,
+    "original_id": "2026061061000100",
+    "reversal_id": "2026061061000101",
+    "rpt_no": "jz26061000101",
+    "link_id": "711a791372addb0afbe6a650f364bbe5",
+    "proj_name": "颅脑CT平扫"
+  }
+]
+复核：[
+  {
+    "reversal_id": "2026061061000101",
+    "original_id": "2026061061000100",
+    "reversal_line": "3204220260610150001012",
+    "original_line": "3204220260610150001002",
+    "amount_yuan": -80,
+    "rpt_no": "jz26061000102",
+    "link_id": "0b05c8a072117035255c45abf41d592c",
+    "proj_name": "DR右髋关节正侧位",
+    "pair_ok": 1,
+    "cloud_received": 0
+  }
+]
+
+只返回一个 JSON 对象，不要使用 Markdown 代码块，不要添加额外说明。
+
+JSON schema:
+{
+  "properties": {
+    "finding": {
+      "title": "Finding",
+      "type": "string"
+    },
+    "study": {
+      "title": "Study",
+      "type": "string"
+    },
+    "attribution": {
+      "title": "Attribution",
+      "type": "string"
+    }
+  },
+  "required": [
+    "finding",
+    "study",
+    "attribution"
+  ],
+  "title": "Explanation",
+  "type": "object"
+}

@@ -4,3 +4,9 @@ langchain-mcp-adapters>=0.1
 pydantic>=2.7
 fastapi>=0.110
 uvicorn[standard]>=0.29
+semantica @ https://github.com/semantica-agi/semantica/archive/c7a1d513e31b4fbcab042661e1d75772bcfd7322.zip
+rdflib>=7.1,<8
+sqlglot>=30.41,<31
+PyMySQL>=1.1,<2
+SQLAlchemy==2.0.59
+pyshacl==0.40.2

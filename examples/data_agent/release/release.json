@@ -1,0 +1,23 @@
+{
+  "mode": "demo",
+  "source": "Doris",
+  "database": "imaging_cloud",
+  "case": "R12320411467389527W_2026061061000101",
+  "sha256": {
+    "imaging.sqlite": "5bd4354545962bc2adff3343c0d80803aabb6afda9b0303bc2f99907cb00d613",
+    "mapping.sql": "e33cef5cd79bdabaa1dc46cf8a68b9cd6bce7aed0d073cce1c317c46a58e43ea",
+    "imaging.ttl": "9de077046cca1b94d26dca4c1304f75223a75d12018a9132082692dc723290f9",
+    "rules.ttl": "b313052ba29053636db1797b56160746b140b900562a050493789f4735262a19",
+    "candidate.ttl": "f69190abf49e7919efdd356b0af8872c834450c2f352659a9dbc6689b9008613",
+    "constraints.ttl": "d47788aee791878d1b74b190772073eacc6256534c43fd6ba011f42cca9367a5",
+    "demo-v1.0.ttl": "fe41ae92c8a300cab5e9154e96e2a84b4ace0cad8fa9933356f6fb9f1ff1b515",
+    "evidence.json": "f82aeb0f3b5cf2c5a77bb2a9fa5e21aca02c27b937213b1ed017801e6817206e",
+    "projections.json": "fb74229ab312acf2d91d2198abf4f1e616a17fb8aac7468c8dc4959d8fa83e7e",
+    "review.json": "a5706733b7c4876bfec72327f2690089572247211dcf09870e67a2778543743a",
+    "schema.json": "4160562201a275335324375ad73bf359556b245b4bc7eee50df2a86bad776153",
+    "structure-v0.1.ttl": "b058017c96e3f50ef5aa7a75d32066ac05e23a6c1ad906685a95e7bfaa54e9d1",
+    "v0.1.json": "9f1989948008572d4131c4bf377f1076f509270e8f6e1188713ac618a6e2470d",
+    "validated.ttl": "31cbf28751ff61dacf658121200fe4b6d37e57f6b49ee17b1eb4e3bc65ea47b6",
+    "verification.json": "af605fd61d8d7b8831e4eb11cd3e22b563ac568e2d7264de000cf248c85e53ea"
+  }
+}

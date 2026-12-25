@@ -1,0 +1,57 @@
+{
+  "Hospital": {
+    "sql": "SELECT DISTINCT `organ_code` AS `key`, `organ_name` AS `hospitalName`, `fix_organ_code` AS `fixedProviderCode` FROM `REGISTRATION_INFO`",
+    "rows": 3,
+    "matches_sqlite": true
+  },
+  "Patient": {
+    "sql": "SELECT DISTINCT CONCAT(`organ_code`, '_', `empi`) AS `key`, `organ_code` AS `registeredAt_key` FROM `REGISTRATION_INFO`",
+    "rows": 108,
+    "matches_sqlite": true
+  },
+  "Visit": {
+    "sql": "SELECT CONCAT(`organ_code`, '_', `mdtrt_sn`) AS `key`, CONCAT(`organ_code`, '_', `empi`) AS `forPatient_key`, `mdtrt_sn` AS `visitNumber`, `reg_id` AS `registrationNumber`, `reg_dept_name` AS `department`, `back_mark` AS `cancelled` FROM `REGISTRATION_INFO`",
+    "rows": 147,
+    "matches_sqlite": true
+  },
+  "Application": {
+    "sql": "SELECT `primary_key` AS `key`, CONCAT(`organ_code`, '_', `visit_number`) AS `inVisit_key`, `link_id` AS `requestsStudy_key`, `rpt_no` AS `requestNumber`, `exam_id` AS `applicationId`, `app_doc_med_no` AS `applyingDoctorCode`, `data_store_time` AS `storedAt` FROM `dwd_dp_apply_info`",
+    "rows": 171,
+    "matches_sqlite": true
+  },
+  "Study": {
+    "sql": "SELECT `link_id` AS `key`, `system_id` AS `imagingSystem`, `ris_study_id` AS `risNumber`, `chk_modality` AS `modality`, `proj_name` AS `examName`, `exam_part` AS `examPartCode`, `dev_code` AS `deviceCode`, CAST(`img_count` AS INT) AS `imageTotal`, `data_store_time` AS `storedAt`, `chk_dt` AS `performedAt` FROM `dwd_dp_study_info`",
+    "rows": 171,
+    "matches_sqlite": true
+  },
+  "Report": {
+    "sql": "SELECT `primary_key` AS `key`, `link_id` AS `reportsStudy_key`, `result_id` AS `resultId`, `rpt_doc_med_no` AS `reportingDoctorCode`, `rpt_status` AS `reportStatus`, `rv2_dt` AS `secondReviewTime`, `if_critical` AS `criticalFlag` FROM `dwd_dp_report_info`",
+    "rows": 171,
+    "matches_sqlite": true
+  },
+  "Series": {
+    "sql": "SELECT `primary_key` AS `key`, `link_id` AS `seriesOf_key`, `pacs_series_id` AS `seriesNumber`, CAST(`image_count` AS INT) AS `imageCount` FROM `dwd_dp_series_info`",
+    "rows": 387,
+    "matches_sqlite": true
+  },
+  "StoredImage": {
+    "sql": "SELECT `object_key` AS `key`, `series_key` AS `storedIn_key`, `instance_num` AS `instanceIndex`, `object_size` AS `objectBytes` FROM `dwd_dp_oss_image_info`",
+    "rows": 8669,
+    "matches_sqlite": true
+  },
+  "Settlement": {
+    "sql": "SELECT CONCAT(`organ_code`, '_', `data_source`, '_', `setl_hos_id`) AS `key`, CONCAT(`organ_code`, '_', `visit_number`) AS `settlesVisit_key`, `setl_hos_id` AS `localNumber`, `data_source` AS `billingSystem`, `refd_setl_flag` AS `reversalFlag`, `med_pay_flag` AS `insured`, CAST(ROUND(`medfee_sumamt` * 100) AS INT) AS `totalFen`, `detail_num` AS `lineCount`, `rcd_dt` AS `recordedAt`, `data_store_time` AS `storedAt` FROM `ods_dp_settlement_info_duplicate`",
+    "rows": 186,
+    "matches_sqlite": true
+  },
+  "FeeLine": {
+    "sql": "SELECT CONCAT(`d`.`organ_code`, '_', `d`.`data_source`, '_', `d`.`feedetl_sn`) AS `key`, CONCAT(`d`.`organ_code`, '_', `d`.`data_source`, '_', `d`.`setl_hos_id`) AS `billedOn_key`, `a`.`primary_key` AS `forApplication_key`, CONCAT(`d`.`organ_code`, '_', `d`.`data_source`, '_', `d`.`init_feedetl_sn`) AS `reversesLine_key`, `d`.`feedetl_sn` AS `feeSerial`, `d`.`hilist_name` AS `feeItem`, `d`.`cnt` AS `quantity`, CAST(ROUND(`d`.`pric` * 100) AS INT) AS `priceFen`, CAST(ROUND(`d`.`det_item_fee_sumamt` * 100) AS INT) AS `lineFen`, `d`.`data_store_time` AS `storedAt` FROM `ods_dp_settlement_detail_duplicate` AS `d` LEFT JOIN `dwd_dp_apply_info` AS `a` USING (`organ_code`, `rpt_no`)",
+    "rows": 274,
+    "matches_sqlite": true
+  },
+  "Refund": {
+    "sql": "SELECT CONCAT('R', `organ_code`, '_', `setl_hos_id`) AS `key`, CONCAT(`organ_code`, '_', `system_id`, '_', `setl_hos_id`) AS `reversal_key`, CONCAT(`organ_code`, '_', `system_id`, '_', `init_setl_hos_id`) AS `original_key`, `data_store_time` AS `storedAt` FROM (SELECT *, `data_source` AS `system_id` FROM `ods_dp_settlement_refund_duplicate`) AS `ref`",
+    "rows": 21,
+    "matches_sqlite": true
+  }
+}

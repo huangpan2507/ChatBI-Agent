@@ -1,5 +1,80 @@
 # 002: chatbi-superset-mcp-demo-agent
 
+## Data Agent · 医保影像云
+
+[架构决策](data_agent/ARCHITECTURE.md) · [Doris 迁移与运行说明](examples/data_agent/README.md) · [实跑讲解](examples/data_agent/index.html)
+
+原路由保持默认行为。配置 `DATA_AGENT_RELEASE` 后，通过 `--evidence-view` 或请求字段 `evidence_view` 回放通过校验的教学快照。迁移、归纳和发布在离线进程执行。
+
+## 医保影像云 · 本体探索（只读）
+
+[对照实跑](examples/imaging_compare/index.html) · [普通表结构与 Semantica 的提示词、SQL 和结果](examples/imaging_compare/transcript.md) · [复验步骤](examples/imaging_compare/README.md)
+
+[实跑讲解](examples/imaging_explore/index.html) · [每轮提示词、模型输出、SQL 和结果](examples/imaging_explore/transcript.md) · [控制器](chatbi_demo_agent/imaging_explore.py) · [实体与字段绑定](chatbi_demo_agent/imaging_bindings.json)
+
+在网页勾选「本体探索（只读）」、CLI 加 `--explore` 或向 `/api/chat` 传 `{"request":"你的问题","explore":true}`。开启后跳过下方退费任务的分类和计划校验。Semantica 从第二讲 OWL 读取关系，ChatBI 补充允许访问的表列、连接键和工具。模型每轮选择查询、回答或澄清。ChatBI 检查 SQL，将结果或校验错误交给下一轮。最多 8 轮，每轮最多返回 100 行，结果截断时停止。工具权限只开放 `execute_sql`，不会发布报表。未开启时沿用原流程。
+
+1. 按下方安装项目依赖，配置可用的模型和 Superset MCP。用 `python examples/imaging_explore/snapshot.py /tmp/explore.sqlite --source /path/to/imaging.sqlite` 从合成教学库复制 5 张表的 27 个字段。目标须是新文件。
+2. 在 Superset 中将副本登记成独立的只读 SQLite 数据库，服务进程须能读取该路径。演示使用 `sqlite:///file:/tmp/chatbi-native/explore.sqlite?mode=ro&uri=true`，禁用 DML、CTAS、CVAS。将实际数据库 ID 赋给 `IMAGING_EXPLORE_DATABASE_ID`，设 `IMAGING_SCHEMA=main`。原有 `IMAGING_DATABASE_ID` 继续指向退费演示库。
+3. 在项目根目录用以下命令重跑。第三条只在单独的实验进程中隐藏一条关系，最后一条独立扫描原库复算。模型服务会接收问题、映射和查询结果。记录含完整提示词与数据，请只在获授权的合成教学环境使用。
+
+```bash
+python -m chatbi_demo_agent --explore --json '有二审时间的报告所对应的检查中，哪种模态的影像对象合计占用字节最多？在排名第一的模态内，哪家医院平均每次检查占用字节最多？请列出各模态及第一名模态下各医院的检查数、对象数、总字节和每次平均字节（保留两位小数），并列第一都保留。'
+python -m chatbi_demo_agent --explore --json '各模态分别有多少次检查、多少个序列？每次检查平均有几个序列，保留两位小数。'
+python -m examples.imaging_explore.omit_relation seriesOf '各模态分别有多少次检查、多少个序列？每次检查平均有几个序列，保留两位小数。'
+python examples/imaging_explore/verify.py --source /path/to/imaging.sqlite
+python -m unittest test_imaging_explore test_imaging_guard test_imaging test_imaging_model test_routes
+```
+
+校验覆盖 SQL 结构、允许的列及本体连接键。去重粒度、业务统计方式和最终文字仍可能出错。这个模式只支持当前映射和受限 SQLite 语法，对未映射的数据需要补充接入信息。
+
+## 医保影像云 · 四条主流程
+
+[大模型实跑讲解](examples/imaging_llm/index.html) · [逐轮提示词和输出](examples/imaging_llm/transcript.md) · [上一版固定规则演示](examples/imaging_routes/index.html)
+
+网页和 CLI 共用 `DemoAgentWorkflow.run`。同时配置 `OPENAI_API_KEY` 和 `IMAGING_DATABASE_ID` 后，LangGraph 的 `route_request` 优先调用大模型。Semantica 从第二讲的 `imaging.ttl` 读取业务关系。模型看到问题、指标定义和允许的关系，返回结构化意图。通用 BI 问题仍走已有数据集或自定义 SQL 流程。未同时配置这两项时，已覆盖的医保问法保留固定规则路径。模型调用失败会报告错误，不会切换到旧分类器或 SQL 模板。
+
+1. [imaging_model.py](chatbi_demo_agent/imaging_model.py) 定义意图、计划和 SQL 的提示词及输出契约。模型决定所需指标、医院范围、操作目标、关联和查询写法。应用规定可用操作、依赖关系、可见字段和可用图形，本体核验操作所引用的业务关系。口径问答和打开已有看板无需生成 SQL。
+2. [imaging_guard.py](chatbi_demo_agent/imaging_guard.py) 用 SQLGlot 检查只读语法树、表列、结果别名和参数。模型生成带命名参数的 SQLite 语句。应用绑定医院名和上一轮缺口键。校验未通过会把错误交给模型修正。只读权限仍须由数据库和 Superset 强制执行。
+3. [imaging_routes.py](chatbi_demo_agent/imaging_routes.py) 调用真实 MCP，核对分子、分母和百分比，按需查询源端明细。原始明细不需要送回模型。Python 核对原费用引用、项目、量价和金额，Semantica 推出检查位置和待核查结论。报表用 `query_dataset` 比较已登记数据集和模型查询的逐院结果，一致才申请预览链接。
+
+| 任务 | 问题示例 | Superset MCP 业务工具 |
+|---|---|---|
+| 业务问答 | 本次冲退关联率怎么算？ | 无，直接读本体和口径 |
+| 数据查询 | 各医院的原缴费关联率和本次冲退关联率分别是多少？ | `execute_sql` |
+| 复杂推理 | 为什么常州明澜医院的本次冲退关联率只有 85.71%？是不是医院漏传？ | 先查汇总，有缺口再查缺口单，每笔再查一次来源证据，本例共三次 `execute_sql` |
+| 报表展示 | 按医院展示原缴费关联率和本次冲退关联率对比图 | `execute_sql` → `get_dataset_info` → `query_dataset` → `get_chart_type_schema` → `generate_explore_link` |
+| 报表展示 · 已有看板 | 打开医保影像云关联率看板 | `list_dashboards` → `get_dashboard_info` |
+
+本次实测的 Superset 网关通过 `tools/list` 暴露入口。适配器执行两次 `search_tools`，按返回的 `inputSchema` 将业务参数直接放入 `call_tool.arguments` 或嵌入 `arguments.request`。详情见 `steps`，`tool_traces` 单独统计业务工具。知识问答不初始化 MCP。演示记录包含合成流水和 SQL，使用其他数据库时请控制这些输出的访问权限。
+
+### 复现
+
+在仓库根目录安装 `requirements.txt`。本次使用 Python 3.12 和课程指定的 Semantica 提交。前端“执行步骤”与 CLI 的 `--json` 返回实际应用提示词、JSON Schema、模型回复、服务上报的用量与校验结果。记录中可能包含输入原文和业务键，仅用于获授权的环境。本次保存的都是合成数据。
+
+```bash
+python -m chatbi_demo_agent '本次冲退关联率怎么算？' --json
+python -m unittest test_imaging test_routes test_imaging_model test_imaging_guard
+python -m examples.imaging_llm.verify /path/to/complete-imaging.sqlite
+```
+
+1. 用 `python examples/imaging_routes/snapshot.py /tmp/imaging-gap.sqlite --source /path/to/imaging.sqlite` 从合成教学库创建隔离副本。目标须为新文件。脚本只复制六张表的必要列，在副本的接收表中去掉明澜的一行。用另一个目标文件加 `--complete` 可生成未去行的对照批次。
+2. 在隔离的 Superset 实例中把副本登记成只读数据源，保证 MCP 账号可以在该库执行查询。复制 `.env.example` 为 `.env`，填写 `SUPERSET_MCP_URL`、所需鉴权、`IMAGING_DATABASE_ID` 和 `IMAGING_SCHEMA`。SQLite 的 schema 为 `main`。ID 由实际 Superset 实例分配。
+3. 填写 `OPENAI_API_KEY`、`OPENAI_MODEL`，按实际服务设置 `OPENAI_BASE_URL` 和 `OPENAI_USE_RESPONSES_API`。本次用已配置的兼容服务，返回模型名为 `gpt-5.6-sol`，关闭响应存储。用 `--require-model` 可在无密钥时直接停止。
+4. 如需 Explore 链接，用下方第一条命令输出的 SQL 在同库登记参考数据集，填写 `IMAGING_DATASET_ID`。每家医院一行，院名唯一。单院筛选、未绑定数据集或 `DEMO_READ_ONLY=true` 时仅展示本地预览。医保分支不自动保存图表和看板。
+5. 启动网页或运行演示。已有看板检索可选，传入 `--dashboard 医保影像云关联率` 前需有可访问的同名看板。预览和看板 URL 仅在相应 Superset 实例和权限下可用。
+
+```bash
+python -c 'from chatbi_demo_agent.imaging import ImagingOntology; print(ImagingOntology().rate_sql())'
+python -m examples.imaging_routes.demo --require-model
+python -m examples.imaging_routes.demo --require-model --dashboard 医保影像云关联率
+python -m uvicorn chatbi_demo_agent.server:app --host 127.0.0.1 --port 8000
+```
+
+当前覆盖整批退费笔数、两种结算关联率及单院冲退缺口核查。第二讲的 `imaging.ttl` 约束关系，`imaging.py` 提供字段映射、统计口径、对账条件和 R1、R2。Semantica 在每笔缺口内维护证明。跨请求会重新取证，不持久化推理历史。多次 SQL 应使用同一稳定批次，汇总与缺口不一致时停止推断。缺少源端证据时保留“无法确认”的结论。
+
+## 原有通用 BI 流程
+
 ## Question
 Given a Superset MCP service exposed over HTTP, when we build a report-focused demo agent, then it should drive a single fixed workflow (instead of a free-running tool loop) whose write side — persisting charts/dashboards — is gated by a single `DEMO_READ_ONLY` switch.
 
@@ -87,7 +162,7 @@ cp .env.example .env
 python -m chatbi_demo_agent "请帮我生成一个华东区域月销售额趋势图的预览"
 ```
 
-Required env vars:
+Required for the general LLM workflow:
 - `OPENAI_API_KEY`
 - `OPENAI_MODEL`
 - `SUPERSET_MCP_URL`

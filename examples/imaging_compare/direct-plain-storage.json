@@ -1,0 +1,116 @@
+{
+  "source": "plain",
+  "semantica_loaded": false,
+  "question": "有二审时间的报告所对应的检查中，哪种模态的影像对象合计占用字节最多？在排名第一的模态内，哪家医院平均每次检查占用字节最多？请列出各模态及第一名模态下各医院的检查数、对象数、总字节和每次平均字节（保留两位小数），并列第一都保留。",
+  "steps": [
+    {
+      "step": "LLM · 直接生成",
+      "input": {
+        "model": "gpt-5.6-sol",
+        "prompt": "请根据下面的表结构、字段注释和连接关系回答问题。只生成解决问题所需的 SQLite 只读 SQL。每个数组元素是一条可独立执行的 SELECT 或 WITH 查询。你决定查询数量和写法。结果列要有清楚的名称。不要猜测数据值。\n{\"问题\": \"有二审时间的报告所对应的检查中，哪种模态的影像对象合计占用字节最多？在排名第一的模态内，哪家医院平均每次检查占用字节最多？请列出各模态及第一名模态下各医院的检查数、对象数、总字节和每次平均字节（保留两位小数），并列第一都保留。\", \"数据目录\": {\"entities\": {\"dwd_dp_apply_info\": {\"key\": \"primary_key\", \"label\": \"影像申请\", \"description\": \"申请唯一键来自卫健侧四列主键摘要。院内申请单号用于对接医保。\", \"fields\": {\"primary_key\": \"申请主键\", \"link_id\": \"检查键\", \"organ_code\": \"机构代码\", \"rpt_no\": \"申请单号\", \"apply_dt\": \"申请时间\", \"app_dpt_name\": \"申请科室\"}, \"table\": \"dwd_dp_apply_info\", \"types\": {\"primary_key\": \"VARCHAR(512)\", \"link_id\": \"VARCHAR(512)\", \"organ_code\": \"VARCHAR(512)\", \"rpt_no\": \"VARCHAR(512)\", \"apply_dt\": \"DATETIME\", \"app_dpt_name\": \"VARCHAR(512)\"}}, \"dwd_dp_study_info\": {\"key\": \"link_id\", \"label\": \"影像检查\", \"description\": \"检查主键为 link_id。系统内 RIS 号不跨系统唯一。\", \"fields\": {\"link_id\": \"检查键\", \"organ_code\": \"机构代码\", \"organ_name\": \"检查机构名称\", \"chk_modality\": \"模态\", \"proj_name\": \"项目名称\", \"img_count\": \"总图像数\", \"chk_dt\": \"检查时间\"}, \"table\": \"dwd_dp_study_info\", \"types\": {\"link_id\": \"VARCHAR(512)\", \"organ_code\": \"VARCHAR(512)\", \"organ_name\": \"VARCHAR(512)\", \"chk_modality\": \"VARCHAR(512)\", \"proj_name\": \"VARCHAR(5120)\", \"img_count\": \"VARCHAR(512)\", \"chk_dt\": \"DATETIME\"}}, \"dwd_dp_report_info\": {\"key\": \"primary_key\", \"label\": \"检查报告\", \"description\": \"保留报告身份和审核状态。二审字段可缺省。\", \"fields\": {\"primary_key\": \"报告主键\", \"link_id\": \"检查键\", \"organ_code\": \"机构代码\", \"rpt_dt\": \"报告时间\", \"rv_dt\": \"审核时间\", \"rv2_dt\": \"二审时间\"}, \"table\": \"dwd_dp_report_info\", \"types\": {\"primary_key\": \"VARCHAR(512)\", \"link_id\": \"VARCHAR(512)\", \"organ_code\": \"VARCHAR(512)\", \"rpt_dt\": \"DATETIME\", \"rv_dt\": \"DATETIME\", \"rv2_dt\": \"DATETIME\"}}, \"dwd_dp_series_info\": {\"key\": \"primary_key\", \"label\": \"影像序列\", \"description\": \"检查下的序列，使用四列主键摘要标识。\", \"fields\": {\"primary_key\": \"序列主键\", \"link_id\": \"检查键\", \"organ_code\": \"机构代码\", \"image_count\": \"序列张数\"}, \"table\": \"dwd_dp_series_info\", \"types\": {\"primary_key\": \"TEXT\", \"link_id\": \"VARCHAR(512)\", \"organ_code\": \"VARCHAR(512)\", \"image_count\": \"TEXT\"}}, \"dwd_dp_oss_image_info\": {\"key\": \"object_key\", \"label\": \"影像存储对象\", \"description\": \"仅使用 OSS 元数据。\", \"fields\": {\"object_key\": \"对象主键\", \"series_key\": \"序列键\", \"object_size\": \"文件字节数\", \"instance_num\": \"图像序号\"}, \"table\": \"dwd_dp_oss_image_info\", \"types\": {\"object_key\": \"TEXT\", \"series_key\": \"TEXT\", \"object_size\": \"BIGINT\", \"instance_num\": \"INT\"}}}, \"relations\": {\"fk_report_study\": {\"from\": \"dwd_dp_report_info\", \"to\": \"dwd_dp_study_info\", \"keys\": [[\"organ_code\", \"organ_code\"], [\"link_id\", \"link_id\"]], \"label\": \"报告对应检查\"}, \"fk_apply_study\": {\"from\": \"dwd_dp_apply_info\", \"to\": \"dwd_dp_study_info\", \"keys\": [[\"organ_code\", \"organ_code\"], [\"link_id\", \"link_id\"]], \"label\": \"申请的检查\"}, \"fk_series_study\": {\"from\": \"dwd_dp_series_info\", \"to\": \"dwd_dp_study_info\", \"keys\": [[\"organ_code\", \"organ_code\"], [\"link_id\", \"link_id\"]], \"label\": \"序列所属检查\"}, \"fk_image_series\": {\"from\": \"dwd_dp_oss_image_info\", \"to\": \"dwd_dp_series_info\", \"keys\": [[\"series_key\", \"primary_key\"]], \"label\": \"对象所属序列\"}}}}\n\n只返回一个 JSON 对象，不要使用 Markdown 代码块，不要添加额外说明。\n\nJSON schema:\n{\n  \"properties\": {\n    \"queries\": {\n      \"items\": {\n        \"type\": \"string\"\n      },\n      \"title\": \"Queries\",\n      \"type\": \"array\"\n    }\n  },\n  \"required\": [\n    \"queries\"\n  ],\n  \"title\": \"Queries\",\n  \"type\": \"object\"\n}"
+      },
+      "output": {
+        "response": "{\"queries\":[\"WITH eligible_studies AS (\\n  SELECT\\n    s.organ_code,\\n    s.organ_name,\\n    s.link_id,\\n    s.chk_modality\\n  FROM dwd_dp_study_info AS s\\n  WHERE EXISTS (\\n    SELECT 1\\n    FROM dwd_dp_report_info AS r\\n    WHERE r.organ_code = s.organ_code\\n      AND r.link_id = s.link_id\\n      AND r.rv2_dt IS NOT NULL\\n  )\\n), study_storage AS (\\n  SELECT\\n    es.organ_code,\\n    es.link_id,\\n    COUNT(i.object_key) AS object_count,\\n    COALESCE(SUM(i.object_size), 0) AS total_bytes\\n  FROM eligible_studies AS es\\n  LEFT JOIN dwd_dp_series_info AS se\\n    ON se.organ_code = es.organ_code\\n   AND se.link_id = es.link_id\\n  LEFT JOIN dwd_dp_oss_image_info AS i\\n    ON i.series_key = se.primary_key\\n  GROUP BY es.organ_code, es.link_id\\n), modality_stats AS (\\n  SELECT\\n    es.chk_modality AS modality,\\n    COUNT(*) AS study_count,\\n    SUM(ss.object_count) AS object_count,\\n    SUM(ss.total_bytes) AS total_bytes,\\n    ROUND(1.0 * SUM(ss.total_bytes) / COUNT(*), 2) AS avg_bytes_per_study\\n  FROM eligible_studies AS es\\n  JOIN study_storage AS ss\\n    ON ss.organ_code = es.organ_code\\n   AND ss.link_id = es.link_id\\n  GROUP BY es.chk_modality\\n), ranked AS (\\n  SELECT\\n    modality,\\n    study_count,\\n    object_count,\\n    total_bytes,\\n    avg_bytes_per_study,\\n    DENSE_RANK() OVER (ORDER BY total_bytes DESC) AS byte_rank\\n  FROM modality_stats\\n)\\nSELECT\\n  modality AS \\\"模态\\\",\\n  study_count AS \\\"检查数\\\",\\n  object_count AS \\\"对象数\\\",\\n  total_bytes AS \\\"总字节\\\",\\n  avg_bytes_per_study AS \\\"每次平均字节\\\",\\n  byte_rank AS \\\"总字节排名\\\",\\n  CASE WHEN byte_rank = 1 THEN 1 ELSE 0 END AS \\\"是否第一\\\"\\nFROM ranked\\nORDER BY byte_rank, modality;\",\"WITH eligible_studies AS (\\n  SELECT\\n    s.organ_code,\\n    s.organ_name,\\n    s.link_id,\\n    s.chk_modality\\n  FROM dwd_dp_study_info AS s\\n  WHERE EXISTS (\\n    SELECT 1\\n    FROM dwd_dp_report_info AS r\\n    WHERE r.organ_code = s.organ_code\\n      AND r.link_id = s.link_id\\n      AND r.rv2_dt IS NOT NULL\\n  )\\n), study_storage AS (\\n  SELECT\\n    es.organ_code,\\n    es.link_id,\\n    COUNT(i.object_key) AS object_count,\\n    COALESCE(SUM(i.object_size), 0) AS total_bytes\\n  FROM eligible_studies AS es\\n  LEFT JOIN dwd_dp_series_info AS se\\n    ON se.organ_code = es.organ_code\\n   AND se.link_id = es.link_id\\n  LEFT JOIN dwd_dp_oss_image_info AS i\\n    ON i.series_key = se.primary_key\\n  GROUP BY es.organ_code, es.link_id\\n), modality_totals AS (\\n  SELECT\\n    es.chk_modality AS modality,\\n    SUM(ss.total_bytes) AS total_bytes\\n  FROM eligible_studies AS es\\n  JOIN study_storage AS ss\\n    ON ss.organ_code = es.organ_code\\n   AND ss.link_id = es.link_id\\n  GROUP BY es.chk_modality\\n), top_modalities AS (\\n  SELECT modality\\n  FROM (\\n    SELECT\\n      modality,\\n      DENSE_RANK() OVER (ORDER BY total_bytes DESC) AS byte_rank\\n    FROM modality_totals\\n  )\\n  WHERE byte_rank = 1\\n), hospital_stats AS (\\n  SELECT\\n    es.chk_modality AS modality,\\n    es.organ_code,\\n    es.organ_name,\\n    COUNT(*) AS study_count,\\n    SUM(ss.object_count) AS object_count,\\n    SUM(ss.total_bytes) AS total_bytes,\\n    1.0 * SUM(ss.total_bytes) / COUNT(*) AS avg_bytes_raw\\n  FROM eligible_studies AS es\\n  JOIN top_modalities AS tm\\n    ON tm.modality IS es.chk_modality\\n  JOIN study_storage AS ss\\n    ON ss.organ_code = es.organ_code\\n   AND ss.link_id = es.link_id\\n  GROUP BY es.chk_modality, es.organ_code, es.organ_name\\n), ranked AS (\\n  SELECT\\n    modality,\\n    organ_code,\\n    organ_name,\\n    study_count,\\n    object_count,\\n    total_bytes,\\n    avg_bytes_raw,\\n    DENSE_RANK() OVER (\\n      PARTITION BY modality\\n      ORDER BY avg_bytes_raw DESC\\n    ) AS avg_byte_rank\\n  FROM hospital_stats\\n)\\nSELECT\\n  modality AS \\\"第一名模态\\\",\\n  organ_code AS \\\"医院代码\\\",\\n  organ_name AS \\\"医院名称\\\",\\n  study_count AS \\\"检查数\\\",\\n  object_count AS \\\"对象数\\\",\\n  total_bytes AS \\\"总字节\\\",\\n  ROUND(avg_bytes_raw, 2) AS \\\"每次平均字节\\\",\\n  avg_byte_rank AS \\\"平均字节排名\\\",\\n  CASE WHEN avg_byte_rank = 1 THEN 1 ELSE 0 END AS \\\"是否第一\\\"\\nFROM ranked\\nORDER BY modality, avg_byte_rank, organ_code, organ_name;\"]}",
+        "model": "gpt-5.6-sol",
+        "usage": {
+          "input_tokens": 1270,
+          "output_tokens": 1530,
+          "total_tokens": 2800,
+          "input_token_details": {
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "reasoning": 324
+          }
+        }
+      }
+    },
+    {
+      "step": "SQLite",
+      "input": "WITH eligible_studies AS (\n  SELECT\n    s.organ_code,\n    s.organ_name,\n    s.link_id,\n    s.chk_modality\n  FROM dwd_dp_study_info AS s\n  WHERE EXISTS (\n    SELECT 1\n    FROM dwd_dp_report_info AS r\n    WHERE r.organ_code = s.organ_code\n      AND r.link_id = s.link_id\n      AND r.rv2_dt IS NOT NULL\n  )\n), study_storage AS (\n  SELECT\n    es.organ_code,\n    es.link_id,\n    COUNT(i.object_key) AS object_count,\n    COALESCE(SUM(i.object_size), 0) AS total_bytes\n  FROM eligible_studies AS es\n  LEFT JOIN dwd_dp_series_info AS se\n    ON se.organ_code = es.organ_code\n   AND se.link_id = es.link_id\n  LEFT JOIN dwd_dp_oss_image_info AS i\n    ON i.series_key = se.primary_key\n  GROUP BY es.organ_code, es.link_id\n), modality_stats AS (\n  SELECT\n    es.chk_modality AS modality,\n    COUNT(*) AS study_count,\n    SUM(ss.object_count) AS object_count,\n    SUM(ss.total_bytes) AS total_bytes,\n    ROUND(1.0 * SUM(ss.total_bytes) / COUNT(*), 2) AS avg_bytes_per_study\n  FROM eligible_studies AS es\n  JOIN study_storage AS ss\n    ON ss.organ_code = es.organ_code\n   AND ss.link_id = es.link_id\n  GROUP BY es.chk_modality\n), ranked AS (\n  SELECT\n    modality,\n    study_count,\n    object_count,\n    total_bytes,\n    avg_bytes_per_study,\n    DENSE_RANK() OVER (ORDER BY total_bytes DESC) AS byte_rank\n  FROM modality_stats\n)\nSELECT\n  modality AS \"模态\",\n  study_count AS \"检查数\",\n  object_count AS \"对象数\",\n  total_bytes AS \"总字节\",\n  avg_bytes_per_study AS \"每次平均字节\",\n  byte_rank AS \"总字节排名\",\n  CASE WHEN byte_rank = 1 THEN 1 ELSE 0 END AS \"是否第一\"\nFROM ranked\nORDER BY byte_rank, modality;",
+      "output": {
+        "rows": [
+          {
+            "模态": "CT",
+            "检查数": 12,
+            "对象数": 1470,
+            "总字节": 775162328,
+            "每次平均字节": 64596860.67,
+            "总字节排名": 1,
+            "是否第一": 1
+          },
+          {
+            "模态": "DR",
+            "检查数": 11,
+            "对象数": 19,
+            "总字节": 285057558,
+            "每次平均字节": 25914323.45,
+            "总字节排名": 2,
+            "是否第一": 0
+          },
+          {
+            "模态": "MR",
+            "检查数": 4,
+            "对象数": 243,
+            "总字节": 72402622,
+            "每次平均字节": 18100655.5,
+            "总字节排名": 3,
+            "是否第一": 0
+          },
+          {
+            "模态": "US",
+            "检查数": 3,
+            "对象数": 24,
+            "总字节": 56696832,
+            "每次平均字节": 18898944.0,
+            "总字节排名": 4,
+            "是否第一": 0
+          }
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "step": "SQLite",
+      "input": "WITH eligible_studies AS (\n  SELECT\n    s.organ_code,\n    s.organ_name,\n    s.link_id,\n    s.chk_modality\n  FROM dwd_dp_study_info AS s\n  WHERE EXISTS (\n    SELECT 1\n    FROM dwd_dp_report_info AS r\n    WHERE r.organ_code = s.organ_code\n      AND r.link_id = s.link_id\n      AND r.rv2_dt IS NOT NULL\n  )\n), study_storage AS (\n  SELECT\n    es.organ_code,\n    es.link_id,\n    COUNT(i.object_key) AS object_count,\n    COALESCE(SUM(i.object_size), 0) AS total_bytes\n  FROM eligible_studies AS es\n  LEFT JOIN dwd_dp_series_info AS se\n    ON se.organ_code = es.organ_code\n   AND se.link_id = es.link_id\n  LEFT JOIN dwd_dp_oss_image_info AS i\n    ON i.series_key = se.primary_key\n  GROUP BY es.organ_code, es.link_id\n), modality_totals AS (\n  SELECT\n    es.chk_modality AS modality,\n    SUM(ss.total_bytes) AS total_bytes\n  FROM eligible_studies AS es\n  JOIN study_storage AS ss\n    ON ss.organ_code = es.organ_code\n   AND ss.link_id = es.link_id\n  GROUP BY es.chk_modality\n), top_modalities AS (\n  SELECT modality\n  FROM (\n    SELECT\n      modality,\n      DENSE_RANK() OVER (ORDER BY total_bytes DESC) AS byte_rank\n    FROM modality_totals\n  )\n  WHERE byte_rank = 1\n), hospital_stats AS (\n  SELECT\n    es.chk_modality AS modality,\n    es.organ_code,\n    es.organ_name,\n    COUNT(*) AS study_count,\n    SUM(ss.object_count) AS object_count,\n    SUM(ss.total_bytes) AS total_bytes,\n    1.0 * SUM(ss.total_bytes) / COUNT(*) AS avg_bytes_raw\n  FROM eligible_studies AS es\n  JOIN top_modalities AS tm\n    ON tm.modality IS es.chk_modality\n  JOIN study_storage AS ss\n    ON ss.organ_code = es.organ_code\n   AND ss.link_id = es.link_id\n  GROUP BY es.chk_modality, es.organ_code, es.organ_name\n), ranked AS (\n  SELECT\n    modality,\n    organ_code,\n    organ_name,\n    study_count,\n    object_count,\n    total_bytes,\n    avg_bytes_raw,\n    DENSE_RANK() OVER (\n      PARTITION BY modality\n      ORDER BY avg_bytes_raw DESC\n    ) AS avg_byte_rank\n  FROM hospital_stats\n)\nSELECT\n  modality AS \"第一名模态\",\n  organ_code AS \"医院代码\",\n  organ_name AS \"医院名称\",\n  study_count AS \"检查数\",\n  object_count AS \"对象数\",\n  total_bytes AS \"总字节\",\n  ROUND(avg_bytes_raw, 2) AS \"每次平均字节\",\n  avg_byte_rank AS \"平均字节排名\",\n  CASE WHEN avg_byte_rank = 1 THEN 1 ELSE 0 END AS \"是否第一\"\nFROM ranked\nORDER BY modality, avg_byte_rank, organ_code, organ_name;",
+      "output": {
+        "rows": [
+          {
+            "第一名模态": "CT",
+            "医院代码": "12320412467489135P",
+            "医院名称": "常州市江南瑞和医院",
+            "检查数": 4,
+            "对象数": 581,
+            "总字节": 306383756,
+            "每次平均字节": 76595939.0,
+            "平均字节排名": 1,
+            "是否第一": 1
+          },
+          {
+            "第一名模态": "CT",
+            "医院代码": "12320400467295183K",
+            "医院名称": "常州市澄湖医院",
+            "检查数": 4,
+            "对象数": 539,
+            "总字节": 284211680,
+            "每次平均字节": 71052920.0,
+            "平均字节排名": 2,
+            "是否第一": 0
+          },
+          {
+            "第一名模态": "CT",
+            "医院代码": "12320411467389527W",
+            "医院名称": "常州明澜医院",
+            "检查数": 4,
+            "对象数": 350,
+            "总字节": 184566892,
+            "每次平均字节": 46141723.0,
+            "平均字节排名": 3,
+            "是否第一": 0
+          }
+        ],
+        "truncated": false
+      }
+    }
+  ]
+}

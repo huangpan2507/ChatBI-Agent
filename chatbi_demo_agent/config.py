@@ -66,16 +66,18 @@ class DemoAgentConfig:
     # it blindly. Disabled -> filters pass through as-is.
     resolve_filters: bool = True
     distinct_sample_limit: int = 200
+    # Explicit binding prevents the imaging templates from guessing a production database.
+    imaging_database_id: int | None = None
+    imaging_schema: str | None = None
+    imaging_dataset_id: int | None = None
+    imaging_explore_database_id: int | None = None
+    data_agent_release: str | None = None
+    data_agent_database: str | None = None
 
     @classmethod
     def from_env(cls) -> "DemoAgentConfig":
         api_key = os.environ.get("OPENAI_API_KEY", "").strip()
-        if not api_key:
-            raise ValueError("OPENAI_API_KEY is required")
-
         superset_mcp_url = os.environ.get("SUPERSET_MCP_URL", "").strip()
-        if not superset_mcp_url:
-            raise ValueError("SUPERSET_MCP_URL is required")
 
         return cls(
             openai_api_key=api_key,
@@ -103,4 +105,10 @@ class DemoAgentConfig:
             sql_fix_max_attempts=int(os.environ.get("DEMO_SQL_FIX_MAX_ATTEMPTS", "3")),
             resolve_filters=_parse_bool(os.environ.get("DEMO_RESOLVE_FILTERS"), default=True),
             distinct_sample_limit=int(os.environ.get("DEMO_DISTINCT_SAMPLE_LIMIT", "200")),
+            imaging_database_id=int(os.environ["IMAGING_DATABASE_ID"]) if os.getenv("IMAGING_DATABASE_ID") else None,
+            imaging_schema=os.getenv("IMAGING_SCHEMA") or None,
+            imaging_dataset_id=int(os.environ["IMAGING_DATASET_ID"]) if os.getenv("IMAGING_DATASET_ID") else None,
+            imaging_explore_database_id=int(os.getenv("IMAGING_EXPLORE_DATABASE_ID") or 0) or None,
+            data_agent_release=os.getenv("DATA_AGENT_RELEASE") or None,
+            data_agent_database=os.getenv("DATA_AGENT_DATABASE") or None,
         )
